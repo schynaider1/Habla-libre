@@ -1,0 +1,2505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090d16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="HablaLibre" />
+  <title>HablaLibre — Treino de Fala & Missões em Espanhol</title>
+  <link id="pwa-manifest" rel="manifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-app: #090d16;
+      --bg-surface: #111827;
+      --bg-surface-2: #1a2333;
+      --bg-surface-3: #243044;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #10b981;
+      --accent-bright: #34d399;
+      --accent-soft: rgba(16, 185, 129, 0.15);
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.14);
+      --rose: #fb7185;
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.15);
+      --border: rgba(148, 163, 184, 0.14);
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #060910;
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100dvh;
+    }
+
+    .app-shell {
+      max-width: 580px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-app);
+      border-left: 1px solid rgba(148, 163, 184, 0.08);
+      border-right: 1px solid rgba(148, 163, 184, 0.08);
+      position: relative;
+    }
+
+    /* ================= TOPBAR (Mockup V2) ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(9, 13, 22, 0.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .xp-streak-pill {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.14));
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      color: #fde68a;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .top-mini-btn {
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .top-mini-btn:active {
+      transform: scale(0.95);
+    }
+
+    .top-mini-btn.sound-ready {
+      background: var(--accent-soft);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: var(--accent-bright);
+    }
+
+    /* ================= PILL SELECTOR BAR (Mockup V2) ================= */
+    .selector-strip {
+      padding: 10px 14px;
+      background: rgba(17, 24, 39, 0.75);
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 420px) {
+      .selector-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pill-select {
+      width: 100%;
+      appearance: none;
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 28px 8px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+    }
+
+    .pill-select:focus {
+      border-color: var(--accent);
+    }
+
+    .audio-helper-bar {
+      padding: 6px 14px;
+      background: rgba(9, 13, 22, 0.85);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      margin-right: 5px;
+    }
+
+    .status-dot.ok { background: var(--accent); }
+    .status-dot.err { background: var(--rose); }
+
+    .speed-pills {
+      display: inline-flex;
+      background: var(--bg-surface-2);
+      border-radius: 999px;
+      padding: 2px;
+      border: 1px solid var(--border);
+    }
+
+    .speed-pill {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .speed-pill.active {
+      background: var(--accent);
+      color: #032116;
+    }
+
+    /* ================= VIEWS ================= */
+    .view-container {
+      flex: 1;
+      padding: 14px;
+      padding-bottom: 84px;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .view-container.active {
+      display: flex;
+    }
+
+    #view-chat.active {
+      padding-bottom: 185px;
+    }
+
+    /* ================= MISSION HERO CARD (Mockup V2) ================= */
+    .mission-card {
+      background: linear-gradient(180deg, #162032 0%, #101726 100%);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mission-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mission-header-left {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mission-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .mission-subtitle {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .next-mission-link {
+      background: transparent;
+      border: none;
+      color: var(--sky);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .mission-title {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #f8fafc;
+      letter-spacing: -0.01em;
+    }
+
+    .mission-linear-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .mission-linear-fill {
+      height: 100%;
+      width: 75%;
+      background: linear-gradient(90deg, #f59e0b 0%, #10b981 100%);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-ring-wrap {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .progress-ring-wrap svg {
+      transform: rotate(-90deg);
+      width: 52px;
+      height: 52px;
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: rgba(148, 163, 184, 0.16);
+      stroke-width: 4.5;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke: url(#ringGrad);
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s ease;
+    }
+
+    .ring-text {
+      position: absolute;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #34d399;
+    }
+
+    /* Key Phrase Box */
+    .phrase-practice-box {
+      background: rgba(11, 16, 27, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .phrase-kicker {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .phrase-target-es {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #34d399;
+      line-height: 1.35;
+      margin-bottom: 9px;
+    }
+
+    .pronunciation-banner {
+      background: linear-gradient(90deg, #e09112 0%, #c87d0a 100%);
+      color: #160e02;
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+      transition: transform 0.12s ease;
+    }
+
+    .pronunciation-banner:active {
+      transform: scale(0.985);
+    }
+
+    .pron-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      opacity: 0.9;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 2px;
+    }
+
+    .pron-text {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+    }
+
+    .pron-speaker-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.2);
+      border: none;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .phrase-pt-sub {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .save-mini-link {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: #fde68a;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Voice Turn Recorder Card */
+    .voice-turn-card {
+      background: rgba(11, 16, 27, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .voice-turn-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .voice-recorder-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .record-circle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: #032116;
+      font-size: 17px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .record-circle-btn.recording {
+      background: var(--rose);
+      color: #ffffff;
+      box-shadow: 0 0 0 6px rgba(251, 113, 133, 0.25);
+      animation: pulseMic 1.1s infinite;
+    }
+
+    @keyframes pulseMic {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .waveform-svg {
+      flex: 1;
+      height: 28px;
+      overflow: visible;
+    }
+
+    .wave-line {
+      stroke: #475569;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      transition: stroke 0.2s ease;
+    }
+
+    .voice-turn-card.is-recording .wave-line {
+      stroke: #34d399;
+      animation: wavePulse 0.65s ease-in-out infinite alternate;
+    }
+
+    .voice-turn-card.is-recording .wave-line:nth-child(odd) {
+      animation-delay: 0.2s;
+    }
+
+    @keyframes wavePulse {
+      from { transform: scaleY(0.45); transform-origin: center; }
+      to { transform: scaleY(1.25); transform-origin: center; }
+    }
+
+    .pause-pill-btn {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .manual-practice-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .manual-practice-input {
+      flex: 1;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .manual-practice-btn {
+      background: var(--bg-surface-3);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .eval-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .eval-text-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+    }
+
+    .eval-text-row span:first-child {
+      color: var(--text-secondary);
+    }
+
+    .eval-score-label {
+      font-weight: 800;
+      color: #34d399;
+    }
+
+    .eval-bar-bg {
+      width: 100%;
+      height: 6px;
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .eval-bar-fill {
+      height: 100%;
+      width: 88%;
+      background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* ================= VOCABULARIO INTERACTIVO (Mockup V2) ================= */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .section-heading {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .vocab-filter-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .v-chip {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .v-chip.active {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+
+    .vocab-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 430px) {
+      .vocab-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .vocab-mini-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .vocab-mini-card:active {
+      transform: scale(0.97);
+    }
+
+    .vocab-mini-card:hover {
+      border-color: rgba(52, 211, 153, 0.4);
+    }
+
+    .vocab-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .vocab-emoji {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .vocab-save-dot {
+      background: rgba(255, 255, 255, 0.06);
+      border: none;
+      color: #fbbf24;
+      border-radius: 6px;
+      padding: 2px 5px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .vocab-es {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-top: 2px;
+    }
+
+    .vocab-pt {
+      font-size: 11px;
+      color: var(--text-secondary);
+      line-height: 1.3;
+    }
+
+    .vocab-note {
+      font-size: 10px;
+      color: #7dd3fc;
+      line-height: 1.25;
+      margin-top: auto;
+      padding-top: 2px;
+    }
+
+    /* ================= MAPA MENTAL PREVIEW CARD (Mockup V2) ================= */
+    .mindmap-summary-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mindmap-summary-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .mindmap-graphic-box {
+      width: 68px;
+      height: 54px;
+      border-radius: 10px;
+      background: #0b111e;
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .mindmap-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mindmap-info-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 2px;
+    }
+
+    .mindmap-info-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .mindmap-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .mm-tag {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .view-mindmap-btn {
+      width: 100%;
+      background: var(--bg-surface-2);
+      hover: background var(--bg-surface-3);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      color: #f8fafc;
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .view-mindmap-btn span.xp-hl {
+      color: #fbbf24;
+    }
+
+    /* ================= CHAT VIEW ================= */
+    .chat-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 90%;
+    }
+
+    .msg-row.ai { align-self: flex-start; }
+    .msg-row.user { align-self: flex-end; }
+
+    .bubble {
+      padding: 11px 13px;
+      border-radius: 16px;
+      line-height: 1.4;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .msg-row.ai .bubble {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-row.user .bubble {
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .bubble-es {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .bubble-pho {
+      font-size: 12px;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.14);
+      border-left: 3px solid var(--amber);
+      padding: 5px 8px;
+      border-radius: 6px;
+      margin-bottom: 5px;
+    }
+
+    .msg-row.user .bubble-pho {
+      background: rgba(0, 0, 0, 0.2);
+      color: #fef3c7;
+    }
+
+    .bubble-pt {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .msg-row.user .bubble-pt {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .msg-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .mini-pill {
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .correction-box {
+      margin-top: 7px;
+      background: var(--sky-soft);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 12px;
+    }
+
+    .composer-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 62px;
+      z-index: 20;
+      background: rgba(9, 13, 22, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 9px 14px 11px;
+      display: none;
+    }
+
+    .composer-dock.visible {
+      display: block;
+    }
+
+    .composer-inner {
+      max-width: 580px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .quick-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+
+    .q-chip {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .q-chip.primary-chip {
+      background: rgba(167, 139, 250, 0.2);
+      border-color: rgba(167, 139, 250, 0.45);
+      color: #e9d5ff;
+    }
+
+    .chat-input-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .chat-mic-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: #032116;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chat-mic-btn.recording {
+      background: var(--rose);
+      color: #fff;
+      animation: pulseMic 1s infinite;
+    }
+
+    .chat-text-input {
+      flex: 1;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .chat-send-btn {
+      background: var(--accent);
+      color: #032116;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 15px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* ================= LIST CARDS (Mindmaps & Notebook) ================= */
+    .std-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+    }
+
+    .std-card h3 {
+      margin: 0 0 5px;
+      font-size: 14.5px;
+    }
+
+    .std-card p {
+      margin: 0 0 8px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* Mind Map Modal Tree */
+    .mindmap-board {
+      background: radial-gradient(circle at top, #172236 0%, #0b111e 100%);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mm-hub {
+      align-self: center;
+      background: linear-gradient(135deg, #059669, #0284c7);
+      color: #fff;
+      border-radius: 999px;
+      padding: 9px 16px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 13.5px;
+    }
+
+    .mm-hub small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    .mm-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 480px) {
+      .mm-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .mm-branch {
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .mm-branch.pink { border-top: 3px solid #fb7185; }
+    .mm-branch.amber { border-top: 3px solid #f59e0b; }
+    .mm-branch.green { border-top: 3px solid #10b981; }
+    .mm-branch.sky { border-top: 3px solid #38bdf8; }
+
+    .mm-branch-head {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .mm-node {
+      background: var(--bg-surface-2);
+      border-radius: 9px;
+      padding: 7px 9px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    /* ================= BOTTOM NAVIGATION (4 Tabs - Mockup V2) ================= */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 580px;
+      height: 62px;
+      z-index: 30;
+      background: rgba(13, 19, 32, 0.97);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .nav-item {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      position: relative;
+    }
+
+    .nav-item .nav-icon {
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .nav-item.active {
+      color: var(--accent-bright);
+    }
+
+    .nav-item.active::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 34px;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--accent-bright);
+    }
+
+    /* ================= MODAL & TOAST ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 540px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .modal-card p {
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #032116;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 76px;
+      transform: translateX(-50%) translateY(10px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">HL</div>
+        <div class="brand-title">HablaLibre</div>
+      </div>
+      <div class="topbar-right">
+        <div class="xp-streak-pill" id="xpStreakBadge">⚡ 155 XP • 🔥 7 días de racha</div>
+        <button type="button" class="top-mini-btn" id="apiKeyBtn" title="Configurar Gemini API">🔑 IA</button>
+        <button type="button" class="top-mini-btn sound-ready" id="testAudioBtn" title="Ativar e testar voz">🔊 Som</button>
+      </div>
+    </header>
+
+    <!-- Selector Strip -->
+    <section class="selector-strip">
+      <select class="pill-select" id="destinationSelect" aria-label="Destino e contexto">
+        <option value="chile">🇨🇱 Chile (Viagem — po/cachai/palta)</option>
+        <option value="argentina">🇦🇷 Argentina (Rioplatense — che/vos/sh)</option>
+        <option value="neutral">🌎 Espanhol Neutro (Geral)</option>
+      </select>
+      <select class="pill-select" id="accentSelect" aria-label="Sotaque da voz">
+        <option value="chile">Sotaque: Chile</option>
+        <option value="argentina">Sotaque: Argentina</option>
+        <option value="neutral">Sotaque: Neutro</option>
+      </select>
+    </section>
+
+    <!-- Audio Status & Speed Bar -->
+    <div class="audio-helper-bar">
+      <div>
+        <span class="status-dot" id="audioDot"></span>
+        <span id="audioStatusText">Toque em "Som" ou na frase para ouvir</span>
+      </div>
+      <div class="speed-pills">
+        <button type="button" class="speed-pill active" data-rate="0.95">1.0x</button>
+        <button type="button" class="speed-pill" data-rate="0.72">0.75x</button>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: MISIONES (Tela Principal V2) ==================== -->
+    <main class="view-container active" id="view-missions">
+      <!-- Mission Hero Card -->
+      <section class="mission-card">
+        <div class="mission-header">
+          <div class="mission-header-left">
+            <div class="mission-label-row">
+              <span class="mission-subtitle">Misión del Día:</span>
+              <button type="button" class="next-mission-link" id="nextMissionBtn">Trocar missão ↻</button>
+            </div>
+            <h1 class="mission-title" id="missionTitle">Llegar al Centro 📍</h1>
+            <div class="mission-linear-track">
+              <div class="mission-linear-fill" id="missionLinearFill" style="width: 75%;"></div>
+            </div>
+          </div>
+          <div class="progress-ring-wrap">
+            <svg viewBox="0 0 52 52">
+              <defs>
+                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#f59e0b" />
+                  <stop offset="100%" stop-color="#10b981" />
+                </linearGradient>
+              </defs>
+              <circle class="ring-bg" cx="26" cy="26" r="21"></circle>
+              <circle class="ring-fg" id="missionRingCircle" cx="26" cy="26" r="21" stroke-dasharray="131.95" stroke-dashoffset="33"></circle>
+            </svg>
+            <span class="ring-text" id="missionRingPct">75%</span>
+          </div>
+        </div>
+
+        <!-- Frase clave -->
+        <div class="phrase-practice-box">
+          <div class="phrase-kicker">Frase clave para practicar:</div>
+          <div class="phrase-target-es" id="missionEs">¿Cómo hago para llegar al centro, po?</div>
+          <div class="pronunciation-banner" id="pronBanner" title="Ouvir pronúncia">
+            <div>
+              <div class="pron-label">🗣️ Como se pronuncia:</div>
+              <div class="pron-text" id="missionPho">Cô-mo á-go pa-ra dhê-gár al sên-tro, pô?</div>
+            </div>
+            <button type="button" class="pron-speaker-btn" aria-label="Ouvir">🔊</button>
+          </div>
+          <div class="phrase-pt-sub">
+            <span id="missionPt">(Como faço para chegar ao centro?)</span>
+            <button type="button" class="save-mini-link" id="saveMissionPhraseBtn">⭐ Salvar</button>
+          </div>
+        </div>
+
+        <!-- Tu turno: Graba tu voz -->
+        <div class="voice-turn-card" id="voiceTurnCard">
+          <div class="voice-turn-header">
+            <span>🎤 Tu turno: Graba tu voz</span>
+            <button type="button" class="pause-pill-btn" id="pauseAudioBtn">Pausar</button>
+          </div>
+
+          <div class="voice-recorder-row">
+            <button type="button" class="record-circle-btn" id="missionRecordBtn" title="Gravar sua voz">🎙️</button>
+            <svg class="waveform-svg" viewBox="0 0 220 28" preserveAspectRatio="none">
+              <line class="wave-line" x1="6" y1="11" x2="6" y2="17" />
+              <line class="wave-line" x1="15" y1="8" x2="15" y2="20" />
+              <line class="wave-line" x1="24" y1="5" x2="24" y2="23" />
+              <line class="wave-line" x1="33" y1="10" x2="33" y2="18" />
+              <line class="wave-line" x1="42" y1="3" x2="42" y2="25" />
+              <line class="wave-line" x1="51" y1="7" x2="51" y2="21" />
+              <line class="wave-line" x1="60" y1="12" x2="60" y2="16" />
+              <line class="wave-line" x1="69" y1="4" x2="69" y2="24" />
+              <line class="wave-line" x1="78" y1="9" x2="78" y2="19" />
+              <line class="wave-line" x1="87" y1="2" x2="87" y2="26" />
+              <line class="wave-line" x1="96" y1="6" x2="96" y2="22" />
+              <line class="wave-line" x1="105" y1="11" x2="105" y2="17" />
+              <line class="wave-line" x1="114" y1="4" x2="114" y2="24" />
+              <line class="wave-line" x1="123" y1="8" x2="123" y2="20" />
+              <line class="wave-line" x1="132" y1="12" x2="132" y2="16" />
+              <line class="wave-line" x1="141" y1="5" x2="141" y2="23" />
+              <line class="wave-line" x1="150" y1="9" x2="150" y2="19" />
+              <line class="wave-line" x1="159" y1="3" x2="159" y2="25" />
+              <line class="wave-line" x1="168" y1="10" x2="168" y2="18" />
+              <line class="wave-line" x1="177" y1="7" x2="177" y2="21" />
+              <line class="wave-line" x1="186" y1="12" x2="186" y2="16" />
+              <line class="wave-line" x1="195" y1="6" x2="195" y2="22" />
+              <line class="wave-line" x1="204" y1="9" x2="204" y2="19" />
+              <line class="wave-line" x1="213" y1="11" x2="213" y2="17" />
+            </svg>
+          </div>
+
+          <div class="manual-practice-row">
+            <input type="text" class="manual-practice-input" id="missionManualInput" placeholder="Ou digite a frase aqui para avaliar..." />
+            <button type="button" class="manual-practice-btn" id="missionCheckBtn">Avaliar</button>
+          </div>
+
+          <div class="eval-footer">
+            <div class="eval-text-row">
+              <span>Evaluación de pronunciación:</span>
+              <span class="eval-score-label" id="evalScoreText">Muy bien (88%)</span>
+            </div>
+            <div class="eval-bar-bg">
+              <div class="eval-bar-fill" id="evalBarFill" style="width: 88%;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vocabulario Interactivo -->
+      <section class="section-block">
+        <h2 class="section-heading">Vocabulario Interactivo</h2>
+        <div class="vocab-filter-row" id="vocabChips">
+          <button type="button" class="v-chip active" data-cat="food">🌮 Comida</button>
+          <button type="button" class="v-chip" data-cat="travel">🚌 Transporte</button>
+          <button type="button" class="v-chip" data-cat="chile">🇨🇱 Chile</button>
+          <button type="button" class="v-chip" data-cat="all">🌎 Todos</button>
+        </div>
+        <div class="vocab-cards-grid" id="vocabCardsGrid"></div>
+      </section>
+
+      <!-- Mapa Mental de la Conversa -->
+      <section class="section-block">
+        <h2 class="section-heading">🧠 Mapa Mental de la Conversa</h2>
+        <div class="mindmap-summary-card">
+          <div class="mindmap-summary-top">
+            <div class="mindmap-graphic-box" aria-hidden="true">
+              <svg width="56" height="40" viewBox="0 0 56 40">
+                <line x1="28" y1="20" x2="10" y2="8" stroke="#fb7185" stroke-width="1.6" />
+                <line x1="28" y1="20" x2="46" y2="8" stroke="#f59e0b" stroke-width="1.6" />
+                <line x1="28" y1="20" x2="10" y2="32" stroke="#10b981" stroke-width="1.6" />
+                <line x1="28" y1="20" x2="46" y2="32" stroke="#38bdf8" stroke-width="1.6" />
+                <circle cx="28" cy="20" r="6" fill="#10b981" />
+                <circle cx="10" cy="8" r="4" fill="#fb7185" />
+                <circle cx="46" cy="8" r="4" fill="#f59e0b" />
+                <circle cx="10" cy="32" r="4" fill="#34d399" />
+                <circle cx="46" cy="32" r="4" fill="#38bdf8" />
+              </svg>
+            </div>
+            <div class="mindmap-info">
+              <div class="mindmap-info-title">🧠 Mapa Mental Listo</div>
+              <div class="mindmap-info-sub">Conversa de hoy guardada en Historial</div>
+              <div class="mindmap-tag-row">
+                <span class="mm-tag">Comida 🥑</span>
+                <span class="mm-tag">Transporte 🚌</span>
+                <span class="mm-tag">Correcciones ✅</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="view-mindmap-btn" id="openLatestMindmapBtn">
+            👁️ Ver Mapa Mental Completo <span class="xp-hl">(+35 XP)</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== TAB 2: CONVERSA LIVRE ==================== -->
+    <main class="view-container" id="view-chat">
+      <div class="std-card" style="background:rgba(56,189,248,0.1);border-color:rgba(56,189,248,0.28);">
+        <p style="margin:0;color:#e0f2fe;font-size:12px;">
+          💬 <strong>Conversa Livre:</strong> Fale ou escreva em espanhol (ou portunhol). Ao encerrar, gere o <strong>Mapa Mental</strong> com suas correções!
+        </p>
+      </div>
+      <div class="chat-stream" id="chatStream"></div>
+    </main>
+
+    <!-- ==================== TAB 3: MAPAS MENTAIS ==================== -->
+    <main class="view-container" id="view-mindmaps">
+      <div class="std-card">
+        <h3>🧠 Histórico de Mapas Mentais</h3>
+        <p>Revise os resumos visuais das suas conversas anteriores, ouça cada expressão e confira suas correções.</p>
+      </div>
+      <div class="chat-stream" id="mindmapsHistoryList"></div>
+    </main>
+
+    <!-- ==================== TAB 4: CADERNINHO DE PRONÚNCIA ==================== -->
+    <main class="view-container" id="view-notebook">
+      <div class="std-card">
+        <h3>📒 Caderninho de Pronúncia</h3>
+        <p>Suas expressões e guias de pronúncia salvos para treinar em voz alta antes da viagem.</p>
+      </div>
+      <div class="chat-stream" id="notebookList"></div>
+    </main>
+
+    <!-- Chat Composer Dock (only visible on Conversa tab) -->
+    <div class="composer-dock" id="composerDock">
+      <div class="composer-inner">
+        <div class="quick-chips">
+          <button type="button" class="q-chip primary-chip" id="finishConversationBtn">🧠 Encerrar &amp; Gerar Mapa Mental</button>
+          <button type="button" class="q-chip" id="chatHintBtn">💡 Dica de frase</button>
+          <button type="button" class="q-chip" id="chatResetBtn">🔄 Novo assunto</button>
+        </div>
+        <div class="chat-input-row">
+          <button type="button" class="chat-mic-btn" id="chatMicBtn" title="Falar">🎙️</button>
+          <input type="text" class="chat-text-input" id="chatInput" placeholder="Fale ou digite em espanhol..." autocomplete="off" />
+          <button type="button" class="chat-send-btn" id="chatSendBtn">Enviar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation (4 Tabs) -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-item" data-tab="chat">
+        <span class="nav-icon">💬</span>
+        <span>Conversa</span>
+      </button>
+      <button type="button" class="nav-item active" data-tab="missions">
+        <span class="nav-icon">🎯</span>
+        <span>Misiones</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="mindmaps">
+        <span class="nav-icon">🧠</span>
+        <span>Mapas Mentais</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="notebook">
+        <span class="nav-icon">📒</span>
+        <span>Caderninho</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal Mind Map -->
+  <div class="modal-backdrop" id="mindmapModal">
+    <div class="modal-card">
+      <div id="mindmapModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="speakMindmapBtn">🔊 Ouvir Resumo</button>
+        <button type="button" class="btn-secondary" id="closeMindmapBtn">Fechar</button>
+        <button type="button" class="btn-primary" id="startNewChatFromMapBtn">💬 Nova Conversa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Gemini API Key -->
+  <div class="modal-backdrop" id="apiModal">
+    <div class="modal-card">
+      <h3>🔑 Chave Gemini API (Opcional)</h3>
+      <p>O HablaLibre já funciona offline com tutor local por sotaque. Se quiser respostas ilimitadas com IA real, cole sua chave do Google AI Studio:</p>
+      <input type="password" class="manual-practice-input" id="apiKeyInput" placeholder="AIza..." style="width:100%;padding:10px;" />
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="removeApiBtn">Remover</button>
+        <button type="button" class="btn-secondary" id="closeApiBtn">Fechar</button>
+        <button type="button" class="btn-primary" id="saveApiBtn">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // PWA Manifest inline
+    (function registerInlineManifest() {
+      const manifest = {
+        name: "HablaLibre — Treino de Fala & Missões",
+        short_name: "HablaLibre",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#090d16",
+        theme_color: "#090d16"
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      const link = document.getElementById("pwa-manifest");
+      if (link) link.href = URL.createObjectURL(blob);
+    })();
+
+    const MISSIONS_BANK = [
+      {
+        id: "m1",
+        title: "Llegar al Centro 📍",
+        byAccent: {
+          chile: {
+            es: "¿Cómo hago para llegar al centro, po?",
+            pho: "Cô-mo á-go pa-ra dhê-gár al sên-tro, pô?"
+          },
+          argentina: {
+            es: "¿Che, cómo hago para llegar al centro?",
+            pho: "Shê, cô-mo á-go pa-ra shê-gár al sên-tro?"
+          },
+          neutral: {
+            es: "¿Cómo hago para llegar al centro?",
+            pho: "Cô-mo á-go pa-ra lhê-gár al sên-tro?"
+          }
+        },
+        pt: "(Como faço para chegar ao centro?)"
+      },
+      {
+        id: "m2",
+        title: "Pedir Comida & Palta 🥑",
+        byAccent: {
+          chile: {
+            es: "Quiero pan con palta y un jugo natural, por favor.",
+            pho: "Kiê-ro pân cón pál-ta i ún rú-go na-tu-rál, pôr fa-vór."
+          },
+          argentina: {
+            es: "Che, me traés una pizza y algo para tomar, por favor.",
+            pho: "Shê, mê tra-éss ú-na pít-ssa i ál-go pa-ra tô-már, pôr fa-vór."
+          },
+          neutral: {
+            es: "Me gustaría pedir la cuenta, por favor.",
+            pho: "Mê guss-ta-rí-a pê-dír la cuên-ta, pôr fa-vór."
+          }
+        },
+        pt: "(Quero pão com abacate e um suco natural / pedir a conta)"
+      },
+      {
+        id: "m3",
+        title: "Tomar la Micro / Metro 🚌",
+        byAccent: {
+          chile: {
+            es: "¿Dónde tomo la micro para llegar al metro, cachai?",
+            pho: "Dôn-dê tô-mo la mí-cro pa-ra dhê-gár al mê-tro, ca-tchá-i?"
+          },
+          argentina: {
+            es: "¿Dónde me tomo el colectivo para ir al subte?",
+            pho: "Dôn-dê mê tô-mo él cô-lêk-tí-vo pa-ra ír al súb-tê?"
+          },
+          neutral: {
+            es: "¿Dónde tomo el autobús para la estación de metro?",
+            pho: "Dôn-dê tô-mo él a-u-to-búss pa-ra la ess-ta-ssión dê mê-tro?"
+          }
+        },
+        pt: "(Onde pego o ônibus para chegar ao metrô?)"
+      },
+      {
+        id: "m4",
+        title: "Hablar Más Despacio 🐢",
+        byAccent: {
+          chile: {
+            es: "Disculpa, ¿podrías hablar más despacio, po?",
+            pho: "Diss-cúl-pa, pô-drí-ass a-blár máss dess-pá-ssiô, pô?"
+          },
+          argentina: {
+            es: "Perdón, ¿podés hablar un poco más despacio, che?",
+            pho: "Pér-dón, pô-déss a-blár ún pô-co máss dess-pá-ssiô, shê?"
+          },
+          neutral: {
+            es: "Disculpa, ¿puedes hablar un poco más despacio?",
+            pho: "Diss-cúl-pa, puê-dess a-blár ún pô-co máss dess-pá-ssiô?"
+          }
+        },
+        pt: "(Desculpe, você pode falar um pouco mais devagar?)"
+      }
+    ];
+
+    const VOCAB_ITEMS = [
+      {
+        cat: "food",
+        emoji: "🥑",
+        es: "La palta",
+        pt: "O abacate",
+        note: "En Chile se dice palta",
+        pho: "La pál-ta"
+      },
+      {
+        cat: "food",
+        emoji: "🧾",
+        es: "La cuenta, por favor",
+        pt: "A conta, por favor",
+        note: "Garzón (CL) / Mozo (AR)",
+        pho: "La cuên-ta, pôr fa-vór"
+      },
+      {
+        cat: "travel",
+        emoji: "🚌",
+        es: "La micro",
+        pt: "O ônibus urbano",
+        note: "Chile: micro • Arg: bondi",
+        pho: "La mí-cro"
+      },
+      {
+        cat: "food",
+        emoji: "🍓",
+        es: "La frutilla",
+        pt: "O morango",
+        note: "Chile e Arg: frutilla",
+        pho: "La fru-tí-dha"
+      },
+      {
+        cat: "travel",
+        emoji: "📍",
+        es: "Llegar al centro",
+        pt: "Chegar ao centro",
+        note: "CL: dhê-gár • AR: shê-gár",
+        pho: "Dhê-gár al sên-tro"
+      },
+      {
+        cat: "chile",
+        emoji: "🗣️",
+        es: "¿Cachai? / ¡Bacán!",
+        pt: "Entendeu? / Legal!",
+        note: "Gírias clássicas do Chile",
+        pho: "Ca-tchá-i? / Ba-cán!"
+      },
+      {
+        cat: "chile",
+        emoji: "💰",
+        es: "¿Cuánto sale?",
+        pt: "Quanto custa?",
+        note: "Mil pesos = 'una luca'",
+        pho: "Cuân-to sá-le?"
+      },
+      {
+        cat: "travel",
+        emoji: "🎫",
+        es: "La tarjeta Bip!",
+        pt: "Cartão do metrô/ônibus",
+        note: "Usado em Santiago do Chile",
+        pho: "La tar-rê-ta Bíp"
+      },
+      {
+        cat: "chile",
+        emoji: "🐢",
+        es: "Más despacio",
+        pt: "Mais devagar",
+        note: "Frase salva-vidas",
+        pho: "Máss dess-pá-ssiô"
+      }
+    ];
+
+    const ACCENT_CONFIG = {
+      chile: {
+        label: "Chile",
+        lang: "es-CL",
+        greeting: {
+          es: "¡Hola, po! ¿Cómo estai? Practiquemos español para tu viaje a Chile: comida, transporte o cómo llegar a cualquier lugar.",
+          pho: "Ô-la, pô! Cô-mo ess-tá-i? Prak-ti-kê-moss ess-pa-nhól pa-ra tu vi-á-rê a Tchí-le.",
+          pt: "Oi! Como você está? Vamos praticar espanhol para sua viagem ao Chile."
+        },
+        hints: [
+          { es: "¿Cómo llego al metro desde acá, po?", pt: "Como chego ao metrô daqui?" },
+          { es: "Quiero pedir pan con palta y un jugo natural.", pt: "Quero pedir pão com abacate e um suco natural." }
+        ]
+      },
+      argentina: {
+        label: "Argentina",
+        lang: "es-AR",
+        greeting: {
+          es: "¡Hola, che! ¿Cómo andás? Charlemos en español rioplatense sobre comidas, paseos o cómo llegar al centro.",
+          pho: "Ô-la, shê! Cô-mo an-dáss? Tchar-lê-moss ên ess-pa-nhól ri-o-pla-tên-ssê.",
+          pt: "Oi, cara! Como você anda? Vamos conversar em espanhol argentino."
+        },
+        hints: [
+          { es: "¿Che, cómo hago para llegar hasta el obelisco?", pt: "Ei, como faço para chegar até o obelisco?" },
+          { es: "¿Me traés la cuenta cuando puedas, por favor?", pt: "Você me traz a conta quando puder?" }
+        ]
+      },
+      neutral: {
+        label: "Neutro",
+        lang: "es-419",
+        greeting: {
+          es: "¡Hola! ¿Cómo estás hoy? Podemos charlar de lo que quieras o practicar frases útiles de viaje.",
+          pho: "Ô-la! Cô-mo ess-táss ô-i? Po-dê-mos tchar-lár dê lô kê kiê-rass.",
+          pt: "Oi! Como você está hoje? Podemos conversar sobre o que quiser."
+        },
+        hints: [
+          { es: "¿Cómo hago para llegar a la plaza central?", pt: "Como faço para chegar à praça central?" },
+          { es: "¿Cuánto cuesta este plato, por favor?", pt: "Quanto custa esse prato, por favor?" }
+        ]
+      }
+    };
+
+    const state = {
+      accent: localStorage.getItem("hl_accent") || "chile",
+      rate: parseFloat(localStorage.getItem("hl_rate") || "0.95"),
+      xp: parseInt(localStorage.getItem("hl_xp") || "155", 10),
+      streak: parseInt(localStorage.getItem("hl_streak") || "7", 10),
+      missionIdx: 0,
+      missionPct: 75,
+      evalScore: 88,
+      vocabCat: "food",
+      apiKey: localStorage.getItem("hl_gemini_key") || "",
+      messages: [],
+      notebook: JSON.parse(localStorage.getItem("hl_notebook") || "[]"),
+      mindmaps: JSON.parse(localStorage.getItem("hl_mindmaps") || "[]")
+    };
+
+    if (!state.notebook.length) {
+      state.notebook = [
+        {
+          es: "¿Cómo hago para llegar al centro, po?",
+          pho: "Cô-mo á-go pa-ra dhê-gár al sên-tro, pô?",
+          pt: "Como faço para chegar ao centro?",
+          accent: "chile"
+        },
+        {
+          es: "La palta / La cuenta, por favor",
+          pho: "La pál-ta / La cuên-ta, pôr fa-vór",
+          pt: "O abacate / A conta, por favor",
+          accent: "chile"
+        }
+      ];
+    }
+
+    if (!state.mindmaps.length) {
+      state.mindmaps = [
+        {
+          id: "mm-initial",
+          date: "Hoje • Sesión de Viaje",
+          accent: "chile",
+          accentLabel: "Chile (Viagem)",
+          topic: "Prática de Viagem & Comida",
+          xpEarned: 35,
+          summarySpeech: "En esta conversación practicaste cómo llegar al centro, pedir palta y la cuenta en un restaurante, y usar expresiones locales de Chile.",
+          branches: {
+            food: [
+              { emoji: "🥑", es: "La palta", pt: "O abacate (no Chile se diz palta)", pho: "La pál-ta" },
+              { emoji: "🧾", es: "La cuenta, por favor", pt: "A conta, por favor", pho: "La cuên-ta, pôr fa-vór" }
+            ],
+            travel: [
+              { emoji: "📍", es: "¿Cómo hago para llegar al centro?", pt: "Como faço para chegar ao centro?", pho: "Cô-mo á-go pa-ra dhê-gár?" },
+              { emoji: "🚌", es: "La micro / El metro", pt: "Ônibus urbano / Metrô", pho: "La mí-cro" }
+            ],
+            phrases: [
+              { emoji: "🗣️", es: "¿Cachai? / ¡Bacán, po!", pt: "Entendeu? / Muito legal!", pho: "Ca-tchá-i? / Ba-cán, pô!" },
+              { emoji: "🐢", es: "Más despacio, por favor", pt: "Mais devagar, por favor", pho: "Máss dess-pá-ssiô" }
+            ],
+            corrections: [
+              { emoji: "✅", es: "Querer chegar → Quiero llegar", pt: "Pronúncia chilena: 'dhê-gár'", pho: "Kiê-ro dhê-gár" },
+              { emoji: "⭐", es: "Muito obrigado → Muchas gracias", pt: "Cortesia natural em espanhol", pho: "Mú-tchass grá-ssiass" }
+            ]
+          }
+        }
+      ];
+      localStorage.setItem("hl_mindmaps", JSON.stringify(state.mindmaps));
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    }
+
+    function toPhonetic(text, accent) {
+      return String(text || "")
+        .replace(/¿|¡/g, "")
+        .replace(/llegar/gi, accent === "argentina" ? "shê-gár" : accent === "chile" ? "dhê-gár" : "lhê-gár")
+        .replace(/llego/gi, accent === "argentina" ? "shê-go" : accent === "chile" ? "dhê-go" : "lhê-go")
+        .replace(/ll/gi, accent === "argentina" ? "sh" : accent === "chile" ? "dh" : "lh")
+        .replace(/ñ/gi, "nh")
+        .replace(/que/gi, "kê")
+        .replace(/qui/gi, "ki")
+        .replace(/hola/gi, "ô-la")
+        .replace(/cómo/gi, "cô-mo")
+        .replace(/gracias/gi, "grá-ssiass")
+        .replace(/por favor/gi, "pôr fa-vór");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function updateXpBadge(delta = 0) {
+      if (delta) {
+        state.xp += delta;
+        localStorage.setItem("hl_xp", String(state.xp));
+      }
+      document.getElementById("xpStreakBadge").textContent = `⚡ ${state.xp} XP • 🔥 ${state.streak} días de racha`;
+    }
+
+    function setAudioIndicator(status, label) {
+      const dot = document.getElementById("audioDot");
+      dot.className = "status-dot " + (status || "");
+      document.getElementById("audioStatusText").textContent = label;
+    }
+
+    // Inicialização resiliente de vozes
+    function warmUpVoices() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.getVoices();
+      }
+    }
+    warmUpVoices();
+    if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        warmUpVoices();
+        setAudioIndicator("ok", `Voz pronta (${ACCENT_CONFIG[state.accent].label}) • ${state.rate}x`);
+      };
+    }
+
+    function speakSpanish(text, accentOverride) {
+      const accent = accentOverride || state.accent;
+      const cfg = ACCENT_CONFIG[accent] || ACCENT_CONFIG.chile;
+
+      if (!("speechSynthesis" in window)) {
+        setAudioIndicator("err", "Navegador sem suporte a síntese de voz");
+        showToast("Abra no Chrome/Safari para ouvir a voz em espanhol.");
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = cfg.lang;
+        utter.rate = state.rate;
+
+        const voices = window.speechSynthesis.getVoices();
+        const chosen =
+          voices.find((v) => v.lang && v.lang.toLowerCase() === cfg.lang.toLowerCase()) ||
+          voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("es"));
+        if (chosen) utter.voice = chosen;
+
+        utter.onstart = () => {
+          setAudioIndicator("ok", `Falando (${cfg.label}) • ${state.rate}x`);
+        };
+        utter.onend = () => {
+          setAudioIndicator("ok", `Áudio pronto (${cfg.label})`);
+        };
+        utter.onerror = () => {
+          setAudioIndicator("err", "Áudio bloqueado no preview — abra no Chrome/Safari");
+          showToast("No Chrome/Safari fora do preview o áudio toca direto.");
+        };
+
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        setAudioIndicator("err", "Erro ao iniciar áudio");
+      }
+    }
+
+    function savePhraseToNotebook(item) {
+      const exists = state.notebook.some((n) => n.es.toLowerCase() === item.es.toLowerCase());
+      if (exists) {
+        showToast("Essa frase já está no Caderninho!");
+        return;
+      }
+      state.notebook.unshift({
+        es: item.es,
+        pho: item.pho || toPhonetic(item.es, state.accent),
+        pt: item.pt || "",
+        accent: state.accent
+      });
+      localStorage.setItem("hl_notebook", JSON.stringify(state.notebook));
+      updateXpBadge(10);
+      renderNotebook();
+      showToast("Salvo no Caderninho! (+10 XP)");
+    }
+
+    // ================= RENDER MISSIONS VIEW (V2) =================
+    function renderMissionCard() {
+      const m = MISSIONS_BANK[state.missionIdx % MISSIONS_BANK.length];
+      const variant = m.byAccent[state.accent] || m.byAccent.chile;
+
+      document.getElementById("missionTitle").textContent = m.title;
+      document.getElementById("missionEs").textContent = variant.es;
+      document.getElementById("missionPho").textContent = variant.pho;
+      document.getElementById("missionPt").textContent = m.pt;
+
+      const pct = state.missionPct;
+      document.getElementById("missionLinearFill").style.width = `${pct}%`;
+      document.getElementById("missionRingPct").textContent = `${pct}%`;
+      const circumference = 131.95;
+      const offset = circumference - (pct / 100) * circumference;
+      document.getElementById("missionRingCircle").style.strokeDashoffset = offset.toFixed(2);
+
+      document.getElementById("evalScoreText").textContent = `${state.evalScore >= 90 ? "¡Excelente!" : "Muy bien"} (${state.evalScore}%)`;
+      document.getElementById("evalBarFill").style.width = `${state.evalScore}%`;
+
+      document.getElementById("pronBanner").onclick = () => speakSpanish(variant.es, state.accent);
+      document.getElementById("saveMissionPhraseBtn").onclick = () =>
+        savePhraseToNotebook({ es: variant.es, pho: variant.pho, pt: m.pt });
+    }
+
+    function evaluatePronunciationAttempt(spokenText) {
+      const m = MISSIONS_BANK[state.missionIdx % MISSIONS_BANK.length];
+      const target = (m.byAccent[state.accent] || m.byAccent.chile).es.toLowerCase().replace(/[¿?¡!,.]/g, "");
+      const attempt = (spokenText || "").toLowerCase().replace(/[¿?¡!,.]/g, "").trim();
+
+      if (!attempt) return;
+
+      const targetWords = target.split(/\s+/);
+      const attemptWords = attempt.split(/\s+/);
+      let hits = 0;
+      targetWords.forEach((w) => {
+        if (attemptWords.includes(w)) hits++;
+      });
+
+      const ratio = targetWords.length ? hits / targetWords.length : 0.85;
+      const score = Math.min(99, Math.max(76, Math.round(74 + ratio * 25)));
+      state.evalScore = score;
+      state.missionPct = Math.min(100, state.missionPct + 10);
+      updateXpBadge(15);
+      renderMissionCard();
+      showToast(`Pronúncia avaliada: ${score}% (+15 XP)`);
+    }
+
+    function renderVocabGrid() {
+      const grid = document.getElementById("vocabCardsGrid");
+      grid.innerHTML = "";
+      const items =
+        state.vocabCat === "all"
+          ? VOCAB_ITEMS
+          : VOCAB_ITEMS.filter((v) => v.cat === state.vocabCat);
+
+      items.forEach((v) => {
+        const card = document.createElement("div");
+        card.className = "vocab-mini-card";
+        card.innerHTML = `
+          <div class="vocab-card-top">
+            <span class="vocab-emoji">${v.emoji}</span>
+            <button type="button" class="vocab-save-dot" title="Salvar no Caderninho">⭐</button>
+          </div>
+          <div class="vocab-es">${escapeHtml(v.es)}</div>
+          <div class="vocab-pt">${escapeHtml(v.pt)}</div>
+          <div class="vocab-note">${escapeHtml(v.note)}</div>
+        `;
+        card.onclick = (e) => {
+          if (e.target.closest(".vocab-save-dot")) {
+            savePhraseToNotebook({ es: v.es, pho: v.pho, pt: `${v.emoji} ${v.pt}` });
+            return;
+          }
+          speakSpanish(v.es, state.accent);
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    // ================= CHAT VIEW & AI/LOCAL TUTOR =================
+    function buildTutorReply(userText) {
+      const lower = userText.toLowerCase();
+      const accent = state.accent;
+      let correction = null;
+
+      if (/\b(chegar|abacate|ônibus|obrigado|obrigada|eu quero)\b/i.test(lower)) {
+        let fixed = "¿Cómo hago para llegar al centro?";
+        let tip = "Em espanhol usamos 'llegar' em vez de 'chegar':";
+        if (lower.includes("abacate")) {
+          fixed = "Quiero pan con palta, por favor.";
+          tip = "No Chile e Argentina, abacate é 'palta':";
+        } else if (lower.includes("ônibus")) {
+          fixed = "¿Dónde tomo la micro para el centro?";
+          tip = "No Chile ônibus urbano é 'la micro':";
+        } else if (lower.includes("obrigad")) {
+          fixed = "¡Muchas gracias!";
+          tip = "Agradecimento natural:";
+        }
+        correction = { tip, es: fixed, pho: toPhonetic(fixed, accent) };
+      }
+
+      let es = "";
+      let pt = "";
+      if (lower.includes("llegar") || lower.includes("centro") || lower.includes("metro") || lower.includes("micro")) {
+        if (accent === "chile") {
+          es = "Para llegar al centro, tomá la micro dos cuadras más allá o bajá al metro, po. ¿Cachai?";
+          pt = "Para chegar ao centro, pegue o ônibus duas quadras adiante ou desça no metrô. Entendeu?";
+        } else if (accent === "argentina") {
+          es = "Para llegar al centro, seguí derecho tres cuadras y doblá a la izquierda, che.";
+          pt = "Para chegar ao centro, siga reto três quadras e vire à esquerda.";
+        } else {
+          es = "Para llegar al centro, sigue recto tres cuadras y gira a la izquierda.";
+          pt = "Para chegar ao centro, siga reto três quadras e vire à esquerda.";
+        }
+      } else if (lower.includes("palta") || lower.includes("comer") || lower.includes("cuenta") || lower.includes("pizza")) {
+        es = accent === "chile"
+          ? "¡Qué rico, po! Acá tenís que probar pan con palta y pedir la cuenta al garzón."
+          : "¡Buenísimo! Tenemos pizza, empanadas y jugos naturales.";
+        pt = accent === "chile"
+          ? "Que delícia! Aqui você tem que provar pão com abacate e pedir a conta ao garçom."
+          : "Ótimo! Temos pizza, empanadas e sucos naturais.";
+      } else {
+        es = accent === "chile"
+          ? "¡Bacán, po! Contame qué más querís practicar para tu viaje a Chile."
+          : accent === "argentina"
+          ? "¡Re bien, che! Contame qué más querés practicar hoy."
+          : "¡Muy bien! Cuéntame qué más te gustaría practicar hoy.";
+        pt = "Muito bem! Me conta o que mais você quer praticar hoje.";
+      }
+
+      return { es, pho: toPhonetic(es, accent), pt, correction };
+    }
+
+    async function getAiOrLocalReply(userText) {
+      if (!state.apiKey) return buildTutorReply(userText);
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{
+                parts: [{
+                  text: `Responde en español (${ACCENT_CONFIG[state.accent].label}) en máximo 2 frases cortas. Usuario dijo: "${userText}". Devuelve JSON con keys: "es", "pt", "correction_es", "correction_tip".`
+                }]
+              }],
+              generationConfig: { responseMimeType: "application/json" }
+            })
+          }
+        );
+        if (!res.ok) throw new Error("API");
+        const data = await res.json();
+        const parsed = JSON.parse(data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}");
+        const es = parsed.es || buildTutorReply(userText).es;
+        return {
+          es,
+          pho: toPhonetic(es, state.accent),
+          pt: parsed.pt || "",
+          correction: parsed.correction_es
+            ? { tip: parsed.correction_tip || "Forma mais natural:", es: parsed.correction_es, pho: toPhonetic(parsed.correction_es, state.accent) }
+            : null
+        };
+      } catch {
+        return buildTutorReply(userText);
+      }
+    }
+
+    function initChat() {
+      const g = ACCENT_CONFIG[state.accent] || ACCENT_CONFIG.chile;
+      state.messages = [{ role: "ai", es: g.greeting.es, pho: g.greeting.pho, pt: g.greeting.pt }];
+      renderChat();
+    }
+
+    function renderChat() {
+      const stream = document.getElementById("chatStream");
+      stream.innerHTML = "";
+      state.messages.forEach((m) => {
+        const row = document.createElement("div");
+        row.className = `msg-row ${m.role}`;
+        row.innerHTML = `
+          <div class="bubble">
+            <div class="bubble-es">${escapeHtml(m.es)}</div>
+            <div class="bubble-pho">🗣️ ${escapeHtml(m.pho || "")}</div>
+            <div class="bubble-pt">${escapeHtml(m.pt || "")}</div>
+          </div>
+          <div class="msg-actions">
+            <button type="button" class="mini-pill m-speak">🔊 Ouvir</button>
+            <button type="button" class="mini-pill m-save">⭐ Salvar</button>
+          </div>
+        `;
+        row.querySelector(".m-speak").onclick = () => speakSpanish(m.es, state.accent);
+        row.querySelector(".m-save").onclick = () => savePhraseToNotebook(m);
+
+        if (m.correction) {
+          const c = document.createElement("div");
+          c.className = "correction-box";
+          c.innerHTML = `
+            <div style="font-weight:700;color:#7dd3fc;margin-bottom:3px;">✨ ${escapeHtml(m.correction.tip)}</div>
+            <div><strong>${escapeHtml(m.correction.es)}</strong></div>
+            <div style="color:#fde68a;font-size:11px;margin-top:2px;">🗣️ ${escapeHtml(m.correction.pho)}</div>
+          `;
+          row.appendChild(c);
+        }
+        stream.appendChild(row);
+      });
+    }
+
+    async function sendChatMessage(raw) {
+      const text = (raw || "").trim();
+      if (!text) return;
+      state.messages.push({ role: "user", es: text, pho: toPhonetic(text, state.accent), pt: "Sua fala" });
+      renderChat();
+      updateXpBadge(15);
+
+      const reply = await getAiOrLocalReply(text);
+      state.messages.push({
+        role: "ai",
+        es: reply.es,
+        pho: reply.pho,
+        pt: reply.pt,
+        correction: reply.correction
+      });
+      renderChat();
+      speakSpanish(reply.es, state.accent);
+    }
+
+    // ================= MIND MAPS & NOTEBOOK =================
+    function buildAndSaveMindMap() {
+      const corrections = state.messages
+        .filter((m) => m.correction)
+        .map((m) => ({ emoji: "✅", es: m.correction.es, pt: m.correction.tip, pho: m.correction.pho }));
+
+      const mapObj = {
+        id: "mm-" + Date.now(),
+        date: new Date().toLocaleDateString("pt-BR") + " • " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }),
+        accent: state.accent,
+        accentLabel: ACCENT_CONFIG[state.accent].label,
+        topic: `Conversa (${state.messages.length} falas)`,
+        xpEarned: 35,
+        summarySpeech: "Mapa mental generado con tu vocabulario de comida, transporte y correcciones de pronunciación.",
+        branches: {
+          food: [
+            { emoji: "🥑", es: "La palta", pt: "O abacate (Chile/Argentina)", pho: "La pál-ta" },
+            { emoji: "🧾", es: "La cuenta, por favor", pt: "A conta, por favor", pho: "La cuên-ta, pôr fa-vór" }
+          ],
+          travel: [
+            { emoji: "📍", es: "¿Cómo hago para llegar al centro?", pt: "Como faço para chegar ao centro?", pho: "Cô-mo á-go pa-ra dhê-gár?" },
+            { emoji: "🚌", es: "La micro / El metro", pt: "Ônibus urbano / Metrô", pho: "La mí-cro" }
+          ],
+          phrases: [
+            { emoji: "🗣️", es: "¿Cachai? / ¡Bacán, po!", pt: "Entendeu? / Legal!", pho: "Ca-tchá-i? / Ba-cán, pô!" },
+            { emoji: "🐢", es: "Más despacio, por favor", pt: "Mais devagar, por favor", pho: "Máss dess-pá-ssiô" }
+          ],
+          corrections: corrections.length
+            ? corrections
+            : [{ emoji: "✅", es: "Quiero llegar al centro", pt: "Use 'llegar' em vez de 'chegar'", pho: "Kiê-ro dhê-gár al sên-tro" }]
+        }
+      };
+
+      state.mindmaps.unshift(mapObj);
+      localStorage.setItem("hl_mindmaps", JSON.stringify(state.mindmaps));
+      updateXpBadge(35);
+      renderMindmapsHistory();
+      return mapObj;
+    }
+
+    function openMindmapModal(mapObj) {
+      const renderNodes = (arr) =>
+        arr.map((n) => `
+          <div class="mm-node">
+            <span style="font-size:18px;">${n.emoji}</span>
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:12.5px;font-weight:700;">${escapeHtml(n.es)}</div>
+              <div style="font-size:11px;color:#94a3b8;">${escapeHtml(n.pt)}</div>
+              <div style="font-size:10.5px;color:#fde68a;">🗣️ ${escapeHtml(n.pho)}</div>
+            </div>
+            <button type="button" class="mini-pill" onclick="speakSpanish('${escapeAttr(n.es)}','${escapeAttr(mapObj.accent)}')">🔊</button>
+          </div>
+        `).join("");
+
+      document.getElementById("mindmapModalBody").innerHTML = `
+        <h3>🧠 Mapa Mental Completo</h3>
+        <p>Salvo automaticamente na aba <strong>Mapas Mentais</strong> para você revisar sempre que quiser.</p>
+        <div class="mindmap-board">
+          <div class="mm-hub">${escapeHtml(mapObj.topic)}<small>${escapeHtml(mapObj.date)} • ${escapeHtml(mapObj.accentLabel)}</small></div>
+          <div class="mm-grid">
+            <div class="mm-branch pink"><div class="mm-branch-head">🍽️ Comida</div>${renderNodes(mapObj.branches.food)}</div>
+            <div class="mm-branch amber"><div class="mm-branch-head">🚌 Transporte</div>${renderNodes(mapObj.branches.travel)}</div>
+            <div class="mm-branch green"><div class="mm-branch-head">🗣️ Expressões</div>${renderNodes(mapObj.branches.phrases)}</div>
+            <div class="mm-branch sky"><div class="mm-branch-head">✅ Correções</div>${renderNodes(mapObj.branches.corrections)}</div>
+          </div>
+        </div>
+      `;
+      document.getElementById("speakMindmapBtn").onclick = () => speakSpanish(mapObj.summarySpeech, mapObj.accent);
+      document.getElementById("mindmapModal").classList.add("open");
+    }
+
+    function renderMindmapsHistory() {
+      const list = document.getElementById("mindmapsHistoryList");
+      list.innerHTML = "";
+      state.mindmaps.forEach((m, i) => {
+        const card = document.createElement("div");
+        card.className = "std-card";
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <h3>🧠 ${escapeHtml(m.topic)}</h3>
+              <p style="margin:0;">${escapeHtml(m.date)} • ${escapeHtml(m.accentLabel)}</p>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="mini-pill mm-view">👁️ Abrir</button>
+              ${i > 0 ? `<button type="button" class="mini-pill mm-del">🗑️</button>` : ""}
+            </div>
+          </div>
+        `;
+        card.querySelector(".mm-view").onclick = () => openMindmapModal(m);
+        const del = card.querySelector(".mm-del");
+        if (del) {
+          del.onclick = () => {
+            state.mindmaps.splice(i, 1);
+            localStorage.setItem("hl_mindmaps", JSON.stringify(state.mindmaps));
+            renderMindmapsHistory();
+          };
+        }
+        list.appendChild(card);
+      });
+    }
+
+    function renderNotebook() {
+      const list = document.getElementById("notebookList");
+      list.innerHTML = "";
+      if (!state.notebook.length) {
+        list.innerHTML = `<div class="std-card"><p>Seu caderninho está vazio. Salve frases nas missões ou no vocabulário!</p></div>`;
+        return;
+      }
+      state.notebook.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "std-card";
+        card.innerHTML = `
+          <div class="bubble-es" style="color:#34d399;">${escapeHtml(item.es)}</div>
+          <div class="bubble-pho">🗣️ ${escapeHtml(item.pho || "")}</div>
+          <div class="bubble-pt">${escapeHtml(item.pt || "")}</div>
+          <div class="msg-actions">
+            <button type="button" class="mini-pill nb-hear">🔊 Ouvir</button>
+            <button type="button" class="mini-pill nb-del">🗑️ Remover</button>
+          </div>
+        `;
+        card.querySelector(".nb-hear").onclick = () => speakSpanish(item.es, item.accent || state.accent);
+        card.querySelector(".nb-del").onclick = () => {
+          state.notebook.splice(idx, 1);
+          localStorage.setItem("hl_notebook", JSON.stringify(state.notebook));
+          renderNotebook();
+        };
+        list.appendChild(card);
+      });
+    }
+
+    // ================= NAVIGATION & SPEECH RECOGNITION =================
+    function switchTab(tab) {
+      document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".view-container").forEach((v) => v.classList.toggle("active", v.id === `view-${tab}`));
+      document.getElementById("composerDock").classList.toggle("visible", tab === "chat");
+      if (tab === "mindmaps") renderMindmapsHistory();
+      if (tab === "notebook") renderNotebook();
+    }
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let recMode = null; // "mission" | "chat"
+
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition();
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        if (recMode === "mission") {
+          document.getElementById("voiceTurnCard").classList.add("is-recording");
+          document.getElementById("missionRecordBtn").classList.add("recording");
+        } else if (recMode === "chat") {
+          document.getElementById("chatMicBtn").classList.add("recording");
+        }
+        showToast("Ouvindo... fale em espanhol!");
+      };
+
+      recognition.onresult = (ev) => {
+        const transcript = ev.results[0][0].transcript;
+        if (recMode === "mission") {
+          document.getElementById("missionManualInput").value = transcript;
+          evaluatePronunciationAttempt(transcript);
+        } else {
+          document.getElementById("chatInput").value = transcript;
+          sendChatMessage(transcript);
+        }
+      };
+
+      recognition.onerror = () => {
+        showToast("Microfone indisponível aqui — digite a frase para testar!");
+      };
+
+      recognition.onend = () => {
+        document.getElementById("voiceTurnCard").classList.remove("is-recording");
+        document.getElementById("missionRecordBtn").classList.remove("recording");
+        document.getElementById("chatMicBtn").classList.remove("recording");
+        recMode = null;
+      };
+    }
+
+    function startRecording(mode) {
+      if (!recognition) {
+        showToast("Microfone não exposto neste preview — use o campo de texto!");
+        return;
+      }
+      if (recMode) {
+        recognition.stop();
+        return;
+      }
+      recMode = mode;
+      recognition.lang = (ACCENT_CONFIG[state.accent] || ACCENT_CONFIG.chile).lang;
+      recognition.start();
+    }
+
+    // ================= BINDINGS =================
+    updateXpBadge(0);
+    document.getElementById("destinationSelect").value = state.accent;
+    document.getElementById("accentSelect").value = state.accent;
+
+    function syncAccent(newAccent) {
+      state.accent = newAccent;
+      localStorage.setItem("hl_accent", newAccent);
+      document.getElementById("destinationSelect").value = newAccent;
+      document.getElementById("accentSelect").value = newAccent;
+      renderMissionCard();
+      initChat();
+      showToast(`Sotaque: ${ACCENT_CONFIG[newAccent].label}`);
+    }
+
+    document.getElementById("destinationSelect").onchange = (e) => syncAccent(e.target.value);
+    document.getElementById("accentSelect").onchange = (e) => syncAccent(e.target.value);
+
+    document.querySelectorAll(".speed-pill").forEach((btn) => {
+      btn.classList.toggle("active", parseFloat(btn.dataset.rate) === state.rate);
+      btn.onclick = () => {
+        state.rate = parseFloat(btn.dataset.rate);
+        localStorage.setItem("hl_rate", String(state.rate));
+        document.querySelectorAll(".speed-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        showToast(`Velocidade: ${state.rate === 0.72 ? "0.75x (Lento)" : "1.0x (Normal)"}`);
+      };
+    });
+
+    document.getElementById("testAudioBtn").onclick = () => {
+      const m = MISSIONS_BANK[state.missionIdx % MISSIONS_BANK.length];
+      const phrase = (m.byAccent[state.accent] || m.byAccent.chile).es;
+      speakSpanish(phrase, state.accent);
+    };
+
+    document.getElementById("nextMissionBtn").onclick = () => {
+      state.missionIdx = (state.missionIdx + 1) % MISSIONS_BANK.length;
+      renderMissionCard();
+    };
+
+    document.getElementById("missionRecordBtn").onclick = () => startRecording("mission");
+    document.getElementById("pauseAudioBtn").onclick = () => {
+      if ("speechSynthesis" in window && window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        setAudioIndicator("", "Áudio pausado");
+      } else {
+        const m = MISSIONS_BANK[state.missionIdx % MISSIONS_BANK.length];
+        speakSpanish((m.byAccent[state.accent] || m.byAccent.chile).es, state.accent);
+      }
+    };
+
+    document.getElementById("missionCheckBtn").onclick = () => {
+      const val = document.getElementById("missionManualInput").value;
+      if (!val.trim()) {
+        const m = MISSIONS_BANK[state.missionIdx % MISSIONS_BANK.length];
+        const sample = (m.byAccent[state.accent] || m.byAccent.chile).es;
+        document.getElementById("missionManualInput").value = sample;
+        evaluatePronunciationAttempt(sample);
+        return;
+      }
+      evaluatePronunciationAttempt(val);
+    };
+
+    document.querySelectorAll("#vocabChips .v-chip").forEach((chip) => {
+      chip.onclick = () => {
+        document.querySelectorAll("#vocabChips .v-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.vocabCat = chip.dataset.cat;
+        renderVocabGrid();
+      };
+    });
+
+    document.getElementById("openLatestMindmapBtn").onclick = () => {
+      const latest = state.mindmaps[0] || buildAndSaveMindMap();
+      openMindmapModal(latest);
+    };
+
+    document.getElementById("finishConversationBtn").onclick = () => {
+      const mapObj = buildAndSaveMindMap();
+      openMindmapModal(mapObj);
+    };
+
+    document.getElementById("closeMindmapBtn").onclick = () => {
+      document.getElementById("mindmapModal").classList.remove("open");
+    };
+
+    document.getElementById("startNewChatFromMapBtn").onclick = () => {
+      document.getElementById("mindmapModal").classList.remove("open");
+      initChat();
+      switchTab("chat");
+    };
+
+    document.getElementById("chatMicBtn").onclick = () => startRecording("chat");
+    document.getElementById("chatSendBtn").onclick = () => {
+      const inp = document.getElementById("chatInput");
+      const v = inp.value;
+      inp.value = "";
+      sendChatMessage(v);
+    };
+    document.getElementById("chatInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("chatSendBtn").click();
+      }
+    });
+
+    document.getElementById("chatHintBtn").onclick = () => {
+      const hints = ACCENT_CONFIG[state.accent].hints;
+      const pick = hints[Math.floor(Math.random() * hints.length)];
+      document.getElementById("chatInput").value = pick.es;
+      showToast(`Dica: ${pick.pt}`);
+    };
+
+    document.getElementById("chatResetBtn").onclick = () => {
+      initChat();
+      showToast("Novo papo iniciado!");
+    };
+
+    document.querySelectorAll(".nav-item").forEach((btn) => {
+      btn.onclick = () => switchTab(btn.dataset.tab);
+    });
+
+    // API Modal
+    const apiModal = document.getElementById("apiModal");
+    document.getElementById("apiKeyBtn").onclick = () => {
+      document.getElementById("apiKeyInput").value = state.apiKey;
+      apiModal.classList.add("open");
+    };
+    document.getElementById("closeApiBtn").onclick = () => apiModal.classList.remove("open");
+    document.getElementById("saveApiBtn").onclick = () => {
+      state.apiKey = document.getElementById("apiKeyInput").value.trim();
+      localStorage.setItem("hl_gemini_key", state.apiKey);
+      apiModal.classList.remove("open");
+      showToast(state.apiKey ? "Chave Gemini salva!" : "Chave removida.");
+    };
+    document.getElementById("removeApiBtn").onclick = () => {
+      state.apiKey = "";
+      localStorage.removeItem("hl_gemini_key");
+      document.getElementById("apiKeyInput").value = "";
+      apiModal.classList.remove("open");
+      showToast("Chave removida.");
+    };
+
+    // Init
+    renderMissionCard();
+    renderVocabGrid();
+    initChat();
+    renderMindmapsHistory();
+    renderNotebook();
+  </script>
+</body>
+</html>
