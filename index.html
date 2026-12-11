@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b1815" />
+  <meta name="theme-color" content="#081511" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -11,16 +11,16 @@
   <title>HablaLibre — Espanhol na Prática</title>
   <style>
     :root {
-      --bg-main: #07110e;
-      --bg-card: #10221c;
+      --bg-main: #06100d;
+      --bg-card: #0f211b;
       --bg-card-2: #162e26;
       --text-main: #eef7f2;
       --text-muted: #9eb9ae;
       --accent: #22c55e;
       --accent-dark: #15803d;
-      --gold: #f59e0b;
+      --gold: #facc15;
       --danger: #ef4444;
-      --border: rgba(255, 255, 255, 0.1);
+      --border: rgba(255, 255, 255, 0.11);
       --nav-height: 68px;
     }
 
@@ -54,7 +54,7 @@
       justify-content: space-between;
       gap: 10px;
       padding: 10px 14px;
-      background: rgba(11, 24, 21, 0.92);
+      background: rgba(9, 21, 18, 0.94);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -65,7 +65,7 @@
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -81,8 +81,8 @@
       color: var(--text-main);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.85rem;
+      padding: 6px 11px;
+      font-size: 0.82rem;
       font-weight: 600;
       outline: none;
     }
@@ -107,7 +107,7 @@
       flex-wrap: wrap;
       gap: 8px;
       padding: 8px 14px;
-      background: #0d1d18;
+      background: #0c1b16;
       border-bottom: 1px solid var(--border);
       font-size: 0.8rem;
       color: var(--text-muted);
@@ -116,7 +116,7 @@
     .status-badges {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
@@ -147,6 +147,7 @@
       flex-direction: column;
     }
 
+    /* TRILHA COM PERSPECTIVA NO CHAO E VAGA-LUMES */
     .trail-header-bar {
       display: flex;
       align-items: center;
@@ -162,13 +163,13 @@
     .trail-world {
       position: relative;
       width: 100%;
-      min-height: 640px;
+      min-height: 620px;
       height: calc(100dvh - 180px);
-      background-color: #0b1815;
+      background-color: #081410;
       background-image:
-        linear-gradient(180deg, rgba(6, 13, 18, 0.34) 0%, rgba(6, 13, 18, 0.12) 45%, rgba(6, 13, 18, 0.45) 100%),
+        radial-gradient(ellipse at 50% 88%, rgba(34, 197, 94, 0.22) 0%, rgba(12, 34, 26, 0.55) 46%, rgba(5, 12, 10, 0.92) 100%),
         url('fundo-trilha.jpg'),
-        radial-gradient(circle at 50% 25%, #193830 0%, #091310 100%);
+        linear-gradient(180deg, #071310 0%, #0e2820 55%, #123326 100%);
       background-size: cover;
       background-position: center bottom;
       background-repeat: no-repeat;
@@ -178,8 +179,62 @@
 
     @media (min-width: 700px) {
       .trail-world {
-        min-height: 520px;
-        height: 540px;
+        min-height: 510px;
+        height: 525px;
+      }
+    }
+
+    .trail-ground-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .fireflies-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      overflow: hidden;
+    }
+
+    .firefly {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fef9c3 0%, #fde047 45%, rgba(250, 204, 21, 0) 75%);
+      box-shadow: 0 0 12px 4px rgba(253, 224, 71, 0.72), 0 0 22px 8px rgba(163, 230, 53, 0.35);
+      opacity: 0.85;
+      animation: fireflyDrift var(--dur, 7s) ease-in-out infinite alternate, fireflyGlow var(--glow, 2.2s) ease-in-out infinite alternate;
+    }
+
+    @keyframes fireflyDrift {
+      0% {
+        transform: translate(0px, 0px) scale(0.85);
+      }
+      35% {
+        transform: translate(var(--dx1, 38px), var(--dy1, -46px)) scale(1.15);
+      }
+      70% {
+        transform: translate(var(--dx2, -32px), var(--dy2, -88px)) scale(0.95);
+      }
+      100% {
+        transform: translate(var(--dx3, 44px), var(--dy3, -125px)) scale(1.2);
+      }
+    }
+
+    @keyframes fireflyGlow {
+      0% {
+        opacity: 0.28;
+        filter: brightness(0.8);
+      }
+      100% {
+        opacity: 1;
+        filter: brightness(1.45);
       }
     }
 
@@ -187,18 +242,18 @@
       position: absolute;
       top: 12px;
       left: 12px;
-      z-index: 20;
+      z-index: 22;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(9, 20, 17, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(8, 19, 16, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       color: #ffffff;
       border-radius: 999px;
       padding: 7px 13px;
       font-size: 0.82rem;
       font-weight: 700;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
       cursor: pointer;
     }
 
@@ -210,82 +265,97 @@
 
     .trail-node {
       position: absolute;
-      transform: translate(-50%, -50%);
+      transform: translate(-50%, -50%) scale(var(--depth-scale, 1));
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       background: transparent;
       border: none;
       cursor: pointer;
       z-index: 10;
     }
 
-    .node-circle {
-      width: 54px;
-      height: 54px;
+    .node-pad {
+      width: 64px;
+      height: 42px;
       border-radius: 50%;
-      background: rgba(16, 34, 28, 0.92);
+      background: radial-gradient(circle at 35% 30%, #244b3d 0%, #10241d 75%, #08130f 100%);
       border: 3px solid #86efac;
+      transform: perspective(220px) rotateX(46deg);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.35rem;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 0 #091712, 0 12px 20px rgba(0, 0, 0, 0.65);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .trail-node.completed .node-circle {
-      border-color: #facc15;
-      box-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
+    .trail-node:active .node-pad {
+      transform: perspective(220px) rotateX(46deg) translateY(3px);
+    }
+
+    .trail-node.completed .node-pad {
+      border-color: var(--gold);
+      background: radial-gradient(circle at 35% 30%, #4d3f12 0%, #231d08 80%);
+      box-shadow: 0 8px 0 #1c1605, 0 0 18px rgba(250, 204, 21, 0.5);
+    }
+
+    .node-icon-float {
+      font-size: 1.35rem;
+      margin-bottom: -14px;
+      z-index: 2;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.65));
     }
 
     .node-label {
-      background: rgba(8, 17, 14, 0.88);
+      background: rgba(7, 16, 13, 0.9);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 999px;
       padding: 2px 9px;
       font-size: 0.74rem;
       font-weight: 700;
       white-space: nowrap;
+      margin-top: -2px;
     }
 
     .node-progress {
       font-size: 0.68rem;
-      font-weight: 700;
+      font-weight: 800;
       color: #fde047;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.72);
       border-radius: 999px;
       padding: 1px 7px;
     }
 
     .chest-btn {
       position: absolute;
-      transform: translate(-50%, -50%);
-      background: rgba(127, 29, 29, 0.92);
+      transform: translate(-50%, -50%) perspective(240px) rotateX(22deg);
+      background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%);
       color: #fef2f2;
       border: 2px solid #fca5a5;
       border-radius: 12px;
-      padding: 4px 8px;
+      padding: 5px 9px;
       font-size: 0.72rem;
       font-weight: 800;
       cursor: pointer;
       z-index: 12;
-      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 6px 0 #450a0a, 0 10px 16px rgba(0, 0, 0, 0.5);
     }
 
     .chest-btn.opened {
-      background: rgba(20, 83, 45, 0.85);
+      background: rgba(20, 83, 45, 0.88);
       border-color: #86efac;
-      opacity: 0.85;
+      box-shadow: 0 4px 0 #052e16;
+      opacity: 0.88;
     }
 
     .panda-walker {
       position: absolute;
-      transform: translate(-50%, -82%);
-      z-index: 15;
+      transform: translate(-50%, -86%);
+      z-index: 16;
       pointer-events: none;
-      transition: left 0.45s ease, top 0.45s ease;
+      transition: left 0.48s cubic-bezier(0.22, 1, 0.36, 1), top 0.48s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -296,11 +366,21 @@
       color: #0b1815;
       font-size: 0.72rem;
       font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 10px;
-      margin-bottom: 4px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      margin-bottom: 2px;
       white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
+    }
+
+    .panda-body-bob {
+      animation: pandaIdleBounce 2.2s ease-in-out infinite;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.55));
+    }
+
+    @keyframes pandaIdleBounce {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
     }
 
     .stage-drawer {
@@ -327,8 +407,8 @@
     }
 
     .grammar-tip-box {
-      background: rgba(34, 197, 94, 0.08);
-      border: 1px solid rgba(34, 197, 94, 0.25);
+      background: rgba(34, 197, 94, 0.09);
+      border: 1px solid rgba(34, 197, 94, 0.28);
       border-radius: 12px;
       padding: 10px 12px;
       font-size: 0.82rem;
@@ -366,6 +446,7 @@
       cursor: pointer;
     }
 
+    /* CONVERSA & CHAMADA AO VIVO */
     .chat-container {
       flex: 1;
       display: flex;
@@ -378,7 +459,7 @@
       background: radial-gradient(circle at top, #183a30 0%, #0c1d18 100%);
       border: 1px solid rgba(34, 197, 94, 0.35);
       border-radius: 18px;
-      padding: 16px;
+      padding: 18px 16px;
       display: none;
       flex-direction: column;
       align-items: center;
@@ -395,8 +476,8 @@
     }
 
     .panda-anim-wrap {
-      width: 92px;
-      height: 92px;
+      width: 112px;
+      height: 124px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -409,7 +490,7 @@
 
     @keyframes pandaFloat {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-4px) rotate(-1.5deg); }
+      50% { transform: translateY(-5px) rotate(-1.5deg); }
     }
 
     @keyframes pandaTalk {
@@ -448,9 +529,15 @@
     }
 
     .live-caption {
-      font-size: 0.92rem;
-      font-weight: 600;
+      font-size: 0.94rem;
+      font-weight: 700;
       color: #f0fdf4;
+      max-width: 520px;
+    }
+
+    .live-translation {
+      font-size: 0.82rem;
+      color: #a7f3d0;
       max-width: 520px;
     }
 
@@ -622,6 +709,7 @@
       <button type="button" class="chip-btn" id="liveCallToggleBtn">📹 Iniciar Chamada</button>
     </div>
 
+    <!-- ABA 1: TRILHA -->
     <section class="view-panel active" id="view-trilha">
       <div class="trail-header-bar">
         <span>🎋 Nível 1 • Floresta de Bambu</span>
@@ -629,23 +717,83 @@
       </div>
 
       <div class="trail-world" id="trailWorld">
+        <!-- Caminho de terra em perspectiva no chão -->
+        <svg class="trail-ground-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="earthPathGrad" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#6b4f35" stop-opacity="0.72"/>
+              <stop offset="55%" stop-color="#4e3926" stop-opacity="0.58"/>
+              <stop offset="100%" stop-color="#36281b" stop-opacity="0.38"/>
+            </linearGradient>
+          </defs>
+          <path
+            d="M 52 84 C 34 78, 22 72, 28 66 C 36 59, 64 58, 58 53 C 51 47, 32 46, 38 41 C 43 36, 20 34, 25 28 C 30 23, 48 23, 54 19"
+            fill="none"
+            stroke="url(#earthPathGrad)"
+            stroke-width="6.5"
+            stroke-linecap="round"
+          />
+          <path
+            d="M 52 84 C 34 78, 22 72, 28 66 C 36 59, 64 58, 58 53 C 51 47, 32 46, 38 41 C 43 36, 20 34, 25 28 C 30 23, 48 23, 54 19"
+            fill="none"
+            stroke="#d9f99d"
+            stroke-opacity="0.35"
+            stroke-width="0.9"
+            stroke-dasharray="2.2 2.2"
+            stroke-linecap="round"
+          />
+        </svg>
+
+        <!-- Camada de vaga-lumes flutuando -->
+        <div class="fireflies-layer" id="firefliesLayer"></div>
+
         <button type="button" class="mission-strip-fixed" id="missionStripBtn" title="Toque para alternar entre meta de 3 ou 5 missões diárias">
           <span>🎯 Missões diárias: <strong id="missionProgressText">0/3</strong></span>
           <span class="mission-strip-sub" id="missionGoalLabel">(meta 3 • trocar)</span>
         </button>
 
-        <div class="panda-walker" id="pandaWalker" style="left: 50%; top: 76%;">
+        <!-- Pandinha de corpo inteiro caminhando na trilha -->
+        <div class="panda-walker" id="pandaWalker" style="left: 52%; top: 80%;">
           <div class="panda-speech" id="pandaSpeech">¡Hola! ¿Listo?</div>
-          <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true">
-            <circle cx="16" cy="18" r="9" fill="#111827"/>
-            <circle cx="48" cy="18" r="9" fill="#111827"/>
-            <ellipse cx="32" cy="36" rx="21" ry="18" fill="#ffffff" stroke="#111827" stroke-width="2.5"/>
-            <ellipse cx="24" cy="34" rx="5.5" ry="7" transform="rotate(-12 24 34)" fill="#111827"/>
-            <ellipse cx="40" cy="34" rx="5.5" ry="7" transform="rotate(12 40 34)" fill="#111827"/>
-            <circle cx="24.5" cy="33" r="2" fill="#ffffff"/>
-            <circle cx="39.5" cy="33" r="2" fill="#ffffff"/>
-            <ellipse cx="32" cy="40" rx="3.5" ry="2.5" fill="#111827"/>
-            <path d="M28 44Q32 48 36 44" stroke="#111827" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <svg class="panda-body-bob" width="64" height="76" viewBox="0 0 90 108" aria-hidden="true">
+            <!-- Sombra no chão -->
+            <ellipse cx="45" cy="100" rx="22" ry="5.5" fill="rgba(0,0,0,0.45)"/>
+            <!-- Perninhas -->
+            <rect x="27" y="78" width="13" height="19" rx="6.5" fill="#18222f"/>
+            <rect x="50" y="78" width="13" height="19" rx="6.5" fill="#18222f"/>
+            <ellipse cx="33.5" cy="95" rx="6.5" ry="3.5" fill="#334155"/>
+            <ellipse cx="56.5" cy="95" rx="6.5" ry="3.5" fill="#334155"/>
+            <!-- Bracinhos -->
+            <ellipse cx="21" cy="64" rx="7" ry="13" transform="rotate(18 21 64)" fill="#18222f"/>
+            <ellipse cx="69" cy="64" rx="7" ry="13" transform="rotate(-18 69 64)" fill="#18222f"/>
+            <!-- Tronco / barriguinha -->
+            <ellipse cx="45" cy="67" rx="22" ry="21" fill="#ffffff" stroke="#18222f" stroke-width="2.5"/>
+            <path d="M25 56 Q45 64 65 56" stroke="#18222f" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <ellipse cx="45" cy="70" rx="13" ry="12" fill="#f1f5f9"/>
+            <!-- Orelhas -->
+            <circle cx="23" cy="20" r="10" fill="#18222f"/>
+            <circle cx="67" cy="20" r="10" fill="#18222f"/>
+            <circle cx="24" cy="21" r="4.5" fill="#334155"/>
+            <circle cx="66" cy="21" r="4.5" fill="#334155"/>
+            <!-- Cabeça -->
+            <ellipse cx="45" cy="36" rx="25" ry="21" fill="#ffffff" stroke="#18222f" stroke-width="2.5"/>
+            <!-- Manchas dos olhos -->
+            <ellipse cx="35" cy="35" rx="6.5" ry="8.5" transform="rotate(-14 35 35)" fill="#18222f"/>
+            <ellipse cx="55" cy="35" rx="6.5" ry="8.5" transform="rotate(14 55 35)" fill="#18222f"/>
+            <!-- Olhos -->
+            <circle cx="36" cy="34" r="2.6" fill="#ffffff"/>
+            <circle cx="54" cy="34" r="2.6" fill="#ffffff"/>
+            <circle cx="36.8" cy="33.2" r="1" fill="#38bdf8"/>
+            <circle cx="54.8" cy="33.2" r="1" fill="#38bdf8"/>
+            <!-- Bochechas -->
+            <ellipse cx="28" cy="42" rx="4" ry="2.3" fill="#fda4af" opacity="0.75"/>
+            <ellipse cx="62" cy="42" rx="4" ry="2.3" fill="#fda4af" opacity="0.75"/>
+            <!-- Nariz e sorriso -->
+            <ellipse cx="45" cy="41" rx="4" ry="2.8" fill="#18222f"/>
+            <path d="M40 46 Q45 51 50 46" stroke="#18222f" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+            <!-- Broto de bambu na mão direita -->
+            <rect x="69" y="48" width="4" height="22" rx="2" transform="rotate(14 69 48)" fill="#22c55e"/>
+            <path d="M72 52 Q79 49 78 55 Q74 56 72 52 Z" fill="#4ade80"/>
           </svg>
         </div>
       </div>
@@ -668,6 +816,7 @@
       </div>
     </section>
 
+    <!-- ABA 2: CONVERSA -->
     <section class="view-panel" id="view-conversa">
       <div class="chat-container">
         <div class="live-stage" id="liveStage">
@@ -675,16 +824,26 @@
             CHAMADA AO VIVO COM O PANDINHA
           </div>
           <div class="panda-anim-wrap" id="livePandaWrap">
-            <svg width="86" height="86" viewBox="0 0 64 64" aria-hidden="true">
-              <circle cx="16" cy="18" r="9" fill="#111827"/>
-              <circle cx="48" cy="18" r="9" fill="#111827"/>
-              <ellipse cx="32" cy="36" rx="22" ry="19" fill="#ffffff" stroke="#111827" stroke-width="2.5"/>
-              <ellipse cx="23" cy="34" rx="6" ry="7.5" transform="rotate(-12 23 34)" fill="#111827"/>
-              <ellipse cx="41" cy="34" rx="6" ry="7.5" transform="rotate(12 41 34)" fill="#111827"/>
-              <circle cx="23.5" cy="33" r="2.2" fill="#ffffff"/>
-              <circle cx="40.5" cy="33" r="2.2" fill="#ffffff"/>
-              <ellipse cx="32" cy="40" rx="3.8" ry="2.6" fill="#111827"/>
-              <path id="liveMouthPath" d="M27 44Q32 49 37 44" stroke="#111827" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <svg width="96" height="114" viewBox="0 0 90 108" aria-hidden="true">
+              <ellipse cx="45" cy="100" rx="22" ry="5.5" fill="rgba(0,0,0,0.45)"/>
+              <rect x="27" y="78" width="13" height="19" rx="6.5" fill="#18222f"/>
+              <rect x="50" y="78" width="13" height="19" rx="6.5" fill="#18222f"/>
+              <ellipse cx="21" cy="64" rx="7" ry="13" transform="rotate(18 21 64)" fill="#18222f"/>
+              <ellipse cx="69" cy="64" rx="7" ry="13" transform="rotate(-18 69 64)" fill="#18222f"/>
+              <ellipse cx="45" cy="67" rx="22" ry="21" fill="#ffffff" stroke="#18222f" stroke-width="2.5"/>
+              <path d="M25 56 Q45 64 65 56" stroke="#18222f" stroke-width="7" fill="none" stroke-linecap="round"/>
+              <ellipse cx="45" cy="70" rx="13" ry="12" fill="#f1f5f9"/>
+              <circle cx="23" cy="20" r="10" fill="#18222f"/>
+              <circle cx="67" cy="20" r="10" fill="#18222f"/>
+              <ellipse cx="45" cy="36" rx="25" ry="21" fill="#ffffff" stroke="#18222f" stroke-width="2.5"/>
+              <ellipse cx="35" cy="35" rx="6.5" ry="8.5" transform="rotate(-14 35 35)" fill="#18222f"/>
+              <ellipse cx="55" cy="35" rx="6.5" ry="8.5" transform="rotate(14 55 35)" fill="#18222f"/>
+              <circle cx="36" cy="34" r="2.6" fill="#ffffff"/>
+              <circle cx="54" cy="34" r="2.6" fill="#ffffff"/>
+              <ellipse cx="28" cy="42" rx="4" ry="2.3" fill="#fda4af" opacity="0.75"/>
+              <ellipse cx="62" cy="42" rx="4" ry="2.3" fill="#fda4af" opacity="0.75"/>
+              <ellipse cx="45" cy="41" rx="4" ry="2.8" fill="#18222f"/>
+              <path d="M40 46 Q45 51 50 46" stroke="#18222f" stroke-width="2.3" fill="none" stroke-linecap="round"/>
             </svg>
           </div>
           <div class="sound-bars active" id="soundBars">
@@ -696,6 +855,9 @@
           </div>
           <div class="live-caption" id="liveCaption">
             ¡Hola! ¿Cómo andás hoy? Hablamos tranqui en español.
+          </div>
+          <div class="live-translation" id="liveTranslation">
+            Oi! Como você está hoje? Conversamos numa boa em espanhol.
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
             <button type="button" class="secondary-btn" id="replayLiveBtn">🔊 Ouvir de novo</button>
@@ -723,6 +885,7 @@
       </div>
     </section>
 
+    <!-- ABA 3: MAPAS -->
     <section class="view-panel" id="view-mapas">
       <div class="info-section">
         <div class="info-card">
@@ -734,6 +897,7 @@
       </div>
     </section>
 
+    <!-- ABA 4: FRASES -->
     <section class="view-panel" id="view-frases">
       <div class="info-section">
         <div class="info-card">
@@ -743,6 +907,7 @@
       </div>
     </section>
 
+    <!-- ABA 5: CADERNINHO -->
     <section class="view-panel" id="view-caderninho">
       <div class="info-section">
         <div class="info-card">
@@ -801,6 +966,7 @@
           icon: '👋',
           x: 52,
           y: 80,
+          scale: 1.04,
           done: 0,
           target: 3,
           desc: 'Cumprimentar e puxar assunto natural.',
@@ -813,6 +979,7 @@
           icon: '🚌',
           x: 28,
           y: 66,
+          scale: 0.99,
           done: 0,
           target: 3,
           desc: 'Pedir parada e falar da viagem.',
@@ -824,7 +991,8 @@
           name: 'No Restaurante',
           icon: '🍽️',
           x: 58,
-          y: 54,
+          y: 53,
+          scale: 0.95,
           done: 0,
           target: 3,
           desc: 'Pedir comida e tirar dúvidas do cardápio.',
@@ -836,7 +1004,8 @@
           name: 'Na Cidade',
           icon: '🏙️',
           x: 38,
-          y: 42,
+          y: 41,
+          scale: 0.91,
           done: 0,
           target: 3,
           desc: 'Pedir direções e caminhar pelo bairro.',
@@ -848,7 +1017,8 @@
           name: 'No Hotel',
           icon: '🏨',
           x: 25,
-          y: 29,
+          y: 28,
+          scale: 0.87,
           done: 0,
           target: 3,
           desc: 'Check-in, quarto e horários.',
@@ -860,7 +1030,8 @@
           name: 'Emergências',
           icon: '🚨',
           x: 54,
-          y: 20,
+          y: 19,
+          scale: 0.83,
           done: 0,
           target: 3,
           desc: 'Pedir ajuda rápida com clareza.',
@@ -870,7 +1041,7 @@
       ],
       chests: [
         { id: 'c1', label: '🎁 Abrir', x: 78, y: 71, opened: false, reward: 5 },
-        { id: 'c2', label: '🎁 Abrir', x: 20, y: 47, opened: false, reward: 5 },
+        { id: 'c2', label: '🎁 Abrir', x: 18, y: 47, opened: false, reward: 5 },
         { id: 'c3', label: '🎁 Abrir', x: 78, y: 34, opened: false, reward: 8 }
       ],
       messages: [
@@ -887,11 +1058,24 @@
       chile: {
         label: 'Chile',
         hello: '¡Hola, po! ¿Cómo andái? ¿Cachái que acá hablamos al tiro?',
+        helloPt: 'Oi! Como você anda? Tá ligado que aqui a gente fala na hora?',
         replies: [
-          (msg) => `¡Bacán! Sobre "${msg}", acá decimos "po" para dar naturalidade. ¿Qué hiciste hoy antes de hablar conmigo?`,
-          (msg) => `¡Buena! Pensando en "${msg}", en Chile se dice mucho "¿cachái?" cuando querés saber si la otra persona siguió la idea. ¿Qué plan tenés después?`,
-          (msg) => `¡Qué buena onda lo de "${msg}"! Cuando algo es rápido acá decimos "al tiro". ¿Cómo te sentís resolviendo eso en español?`,
-          (msg) => `Interesante lo que contás de "${msg}". Cambiemos de ángulo: si tuvieras que explicárselo a alguien en la calle, ¿por dónde empezarías?`
+          (msg) => ({
+            es: `¡Bacán! Sobre "${msg}", acá decimos "po" para dar naturalidade. ¿Qué hiciste hoy antes de hablar conmigo?`,
+            pt: `Legal! Sobre "${msg}", aqui dizemos "po" para dar naturalidade. O que você fez hoje antes de falar comigo?`
+          }),
+          (msg) => ({
+            es: `¡Buena! Pensando en "${msg}", en Chile se dice mucho "¿cachái?" cuando querés saber si la otra persona siguió la idea. ¿Qué plan tenés después?`,
+            pt: `Boa! Pensando em "${msg}", no Chile se diz muito "cachái?" quando você quer saber se a outra pessoa entendeu a ideia. Qual plano você tem depois?`
+          }),
+          (msg) => ({
+            es: `¡Qué buena onda lo de "${msg}"! Cuando algo es rápido acá decimos "al tiro". ¿Cómo te sentís resolviendo eso en español?`,
+            pt: `Que massa isso de "${msg}"! Quando algo é rápido aqui dizemos "al tiro" (na hora). Como você se sente resolvendo isso em espanhol?`
+          }),
+          (msg) => ({
+            es: `Interesante lo que contás de "${msg}". Cambiemos de ángulo: si tuvieras que explicárselo a alguien en la calle, ¿por dónde empezarías?`,
+            pt: `Interessante o que você conta de "${msg}". Vamos mudar de ângulo: se tivesse que explicar isso para alguém na rua, por onde começaria?`
+          })
         ],
         phrases: [
           ['¿Cachái lo que digo?', 'Entende o que eu tô dizendo?'],
@@ -902,11 +1086,24 @@
       argentina: {
         label: 'Argentina',
         hello: '¡Hola, che! ¿Todo tranqui por ahí? Contame qué querés practicar hoy.',
+        helloPt: 'Oi, cara! Tudo tranquilo por aí? Me conta o que você quer praticar hoje.',
         replies: [
-          (msg) => `¡Buenísimo, che! Con respecto a "${msg}", acá usamos mucho "tranqui" cuando todo está calmado. ¿Cómo viene tu día por ahí?`,
-          (msg) => `¡Qué copado eso de "${msg}"! En Argentina hablamos de "vos" en el día a día. Si hoy tuvieras que pedir algo en un bar, ¿qué dirías primero?`,
-          (msg) => `Me gusta ese tema de "${msg}". Para no quedarnos en lo mismo, contame algo distinto que te haya pasado esta semana.`,
-          (msg) => `¡Dale, che! Sobre "${msg}", probá decirlo en una oración corta y natural, como se lo contarías a un amigo.`
+          (msg) => ({
+            es: `¡Buenísimo, che! Con respecto a "${msg}", acá usamos mucho "tranqui" cuando todo está calmado. ¿Cómo viene tu día por ahí?`,
+            pt: `Muito bom, cara! Sobre "${msg}", aqui usamos muito "tranqui" quando está tudo calmo. Como está indo o seu dia por aí?`
+          }),
+          (msg) => ({
+            es: `¡Qué copado eso de "${msg}"! En Argentina hablamos de "vos" en el día a día. Si hoy tuvieras que pedir algo en un bar, ¿qué dirías primero?`,
+            pt: `Que da hora isso de "${msg}"! Na Argentina falamos "vos" no dia a dia. Se hoje você tivesse que pedir algo num bar, o que diria primeiro?`
+          }),
+          (msg) => ({
+            es: `Me gusta ese tema de "${msg}". Para no quedarnos en lo mismo, contame algo distinto que te haya pasado esta semana.`,
+            pt: `Gosto desse assunto de "${msg}". Para não ficarmos no mesmo, me conta algo diferente que aconteceu com você nesta semana.`
+          }),
+          (msg) => ({
+            es: `¡Dale, che! Sobre "${msg}", probá decirlo en una oración corta y natural, como se lo contarías a un amigo.`,
+            pt: `Fechado, cara! Sobre "${msg}", tenta dizer isso numa frase curta e natural, como você contaria para um amigo.`
+          })
         ],
         phrases: [
           ['¿Todo tranqui por ahí?', 'Tudo tranquilo por aí?'],
@@ -915,6 +1112,34 @@
         ]
       }
     };
+
+    function buildFireflies() {
+      const layer = document.getElementById('firefliesLayer');
+      layer.innerHTML = '';
+      const count = 18;
+      for (let i = 0; i < count; i++) {
+        const f = document.createElement('span');
+        f.className = 'firefly';
+        f.style.left = (8 + Math.random() * 84).toFixed(1) + '%';
+        f.style.top = (18 + Math.random() * 72).toFixed(1) + '%';
+        const dx1 = ((Math.random() - 0.5) * 110).toFixed(0) + 'px';
+        const dy1 = (-25 - Math.random() * 55).toFixed(0) + 'px';
+        const dx2 = ((Math.random() - 0.5) * 130).toFixed(0) + 'px';
+        const dy2 = (-55 - Math.random() * 75).toFixed(0) + 'px';
+        const dx3 = ((Math.random() - 0.5) * 140).toFixed(0) + 'px';
+        const dy3 = (-80 - Math.random() * 90).toFixed(0) + 'px';
+        f.style.setProperty('--dx1', dx1);
+        f.style.setProperty('--dy1', dy1);
+        f.style.setProperty('--dx2', dx2);
+        f.style.setProperty('--dy2', dy2);
+        f.style.setProperty('--dx3', dx3);
+        f.style.setProperty('--dy3', dy3);
+        f.style.setProperty('--dur', (5.5 + Math.random() * 4.5).toFixed(1) + 's');
+        f.style.setProperty('--glow', (1.4 + Math.random() * 1.6).toFixed(1) + 's');
+        f.style.animationDelay = (-Math.random() * 5).toFixed(1) + 's';
+        layer.appendChild(f);
+      }
+    }
 
     function showToast(text) {
       const el = document.getElementById('toastBanner');
@@ -982,8 +1207,10 @@
         btn.className = 'trail-node' + (st.done >= st.target ? ' completed' : '');
         btn.style.left = st.x + '%';
         btn.style.top = st.y + '%';
+        btn.style.setProperty('--depth-scale', st.scale || 1);
         btn.innerHTML = `
-          <div class="node-circle">${st.icon}</div>
+          <span class="node-icon-float">${st.icon}</span>
+          <div class="node-pad"></div>
           <span class="node-label">${st.name}</span>
           <span class="node-progress">${Math.min(st.done, st.target)}/${st.target}</span>
         `;
@@ -1052,9 +1279,9 @@
 
         if (m.pt && state.showTrans) {
           const tLine = document.createElement('div');
-          tLine.style.fontSize = '0.8rem';
-          tLine.style.color = 'var(--text-muted)';
-          tLine.style.marginTop = '2px';
+          tLine.style.fontSize = '0.82rem';
+          tLine.style.color = '#bbf7d0';
+          tLine.style.marginTop = '3px';
           tLine.textContent = 'Tradução: ' + m.pt;
           card.appendChild(tLine);
         }
@@ -1095,20 +1322,21 @@
       incrementMission();
 
       const pack = slangPack[state.dialect];
-      const botEs = pickFreshReply(pack, clean);
+      const replyObj = pickFreshReply(pack, clean);
 
       state.messages.push({
         sender: 'bot',
-        es: botEs,
-        pron: botEs.toLowerCase(),
-        pt: 'Resposta variada no modo de conversa.'
+        es: replyObj.es,
+        pron: replyObj.es.toLowerCase(),
+        pt: replyObj.pt
       });
 
-      document.getElementById('liveCaption').textContent = botEs;
+      document.getElementById('liveCaption').textContent = replyObj.es;
+      document.getElementById('liveTranslation').textContent = replyObj.pt;
       renderTopAndMissions();
       renderTrail();
       renderChat();
-      speakText(botEs);
+      speakText(replyObj.es);
     }
 
     function setLiveCall(active) {
@@ -1178,17 +1406,20 @@
       state.topic = st.name;
       document.getElementById('topicSelect').value = st.name;
       document.getElementById('stageDrawer').classList.remove('open');
-      const intro = `Vamos praticar "${st.name}"! ${slangPack[state.dialect].hello}`;
+      const pack = slangPack[state.dialect];
+      const introEs = `Vamos praticar "${st.name}"! ${pack.hello}`;
+      const introPt = `Vamos praticar "${st.name}"! ${pack.helloPt}`;
       state.messages.push({
         sender: 'bot',
-        es: intro,
-        pron: intro.toLowerCase(),
-        pt: `Cenário iniciado: ${st.name}.`
+        es: introEs,
+        pron: introEs.toLowerCase(),
+        pt: introPt
       });
-      document.getElementById('liveCaption').textContent = intro;
+      document.getElementById('liveCaption').textContent = introEs;
+      document.getElementById('liveTranslation').textContent = introPt;
       switchTab('conversa');
       renderChat();
-      speakText(intro);
+      speakText(introEs);
     });
 
     document.getElementById('dialectSelect').addEventListener('change', (e) => {
@@ -1270,6 +1501,7 @@
       showToast('Ouvindo... fale e depois toque em Enviar.');
     });
 
+    buildFireflies();
     renderTopAndMissions();
     renderTrail();
     renderChat();
