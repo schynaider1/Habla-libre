@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -10,6 +11,7 @@
   <meta name="apple-mobile-web-app-title" content="HablaLibre" />
   <title>HablaLibre — Espanhol na Prática</title>
   <style>
+    /* ================= DESIGN TOKENS & BASE LAYOUT ================= */
     :root {
       --bg-main: #06100d;
       --bg-card: #0f211b;
@@ -19,9 +21,9 @@
       --accent: #22c55e;
       --accent-dark: #15803d;
       --gold: #facc15;
-      --danger: #ef4444;
+      --gold-deep: #b45309;
       --border: rgba(255, 255, 255, 0.11);
-      --nav-height: 68px;
+      --nav-height: 62px;
     }
 
     * {
@@ -34,7 +36,7 @@
       padding: 0;
       background: var(--bg-main);
       color: var(--text-main);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       min-height: 100dvh;
       overflow-x: hidden;
     }
@@ -43,18 +45,26 @@
       max-width: 920px;
       margin: 0 auto;
       min-height: 100dvh;
-      padding-bottom: calc(var(--nav-height) + 18px);
+      padding-bottom: calc(var(--nav-height) + 6px);
       display: flex;
       flex-direction: column;
+      position: relative;
     }
 
+    .app-shell.locked-trail-view {
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* ================= HEADER & CONTROLS ================= */
     .top-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      background: rgba(9, 21, 18, 0.94);
+      gap: 8px;
+      padding: 7px 11px;
+      background: rgba(9, 21, 18, 0.96);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -65,13 +75,13 @@
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .brand-title {
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 0.95rem;
       letter-spacing: 0.2px;
       color: #ffffff;
     }
@@ -81,8 +91,8 @@
       color: var(--text-main);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 0.82rem;
+      padding: 4px 9px;
+      font-size: 0.75rem;
       font-weight: 600;
       outline: none;
     }
@@ -90,14 +100,15 @@
     .bamboo-counter {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background: rgba(34, 197, 94, 0.14);
       border: 1px solid rgba(34, 197, 94, 0.35);
       color: #dcfce7;
       border-radius: 999px;
-      padding: 6px 12px;
+      padding: 4px 10px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.82rem;
+      flex-shrink: 0;
     }
 
     .status-strip {
@@ -105,18 +116,18 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px;
-      padding: 8px 14px;
+      gap: 5px;
+      padding: 5px 11px;
       background: #0c1b16;
       border-bottom: 1px solid var(--border);
-      font-size: 0.8rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
     }
 
     .status-badges {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
@@ -125,8 +136,8 @@
       color: var(--text-main);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.78rem;
+      padding: 3px 8px;
+      font-size: 0.71rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -137,9 +148,12 @@
       color: #bbf7d0;
     }
 
+    /* ================= VIEWS ================= */
     .view-panel {
       display: none;
       flex: 1;
+      position: relative;
+      min-height: 0;
     }
 
     .view-panel.active {
@@ -147,41 +161,35 @@
       flex-direction: column;
     }
 
-    /* TRILHA COM PERSPECTIVA NO CHAO E VAGA-LUMES */
+    /* ================= TRAIL WITH PERSPECTIVE, LANTERNS & EMBLEMS ================= */
     .trail-header-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
+      gap: 8px;
+      padding: 6px 11px;
       background: #10241e;
       border-bottom: 1px solid var(--border);
-      font-size: 0.88rem;
+      font-size: 0.76rem;
       font-weight: 700;
+      flex-shrink: 0;
     }
 
     .trail-world {
       position: relative;
       width: 100%;
-      min-height: 620px;
-      height: calc(100dvh - 180px);
-      background-color: #081410;
+      flex: 1;
+      min-height: 360px;
+      background-color: #07130f;
       background-image:
-        radial-gradient(ellipse at 50% 88%, rgba(34, 197, 94, 0.22) 0%, rgba(12, 34, 26, 0.55) 46%, rgba(5, 12, 10, 0.92) 100%),
+        radial-gradient(ellipse at 50% 82%, rgba(34, 197, 94, 0.18) 0%, rgba(11, 30, 23, 0.62) 48%, rgba(5, 12, 10, 0.94) 100%),
         url('fundo-trilha.jpg'),
-        linear-gradient(180deg, #071310 0%, #0e2820 55%, #123326 100%);
+        linear-gradient(180deg, #06120e 0%, #0d241c 52%, #112e23 100%);
       background-size: cover;
       background-position: center bottom;
       background-repeat: no-repeat;
       overflow: hidden;
       user-select: none;
-    }
-
-    @media (min-width: 700px) {
-      .trail-world {
-        min-height: 510px;
-        height: 525px;
-      }
     }
 
     .trail-ground-svg {
@@ -193,169 +201,208 @@
       z-index: 2;
     }
 
-    .fireflies-layer {
+    /* ================= BAMBOO LANTERNS & CASCADE FIREFLIES ================= */
+    .lantern-post {
       position: absolute;
-      inset: 0;
+      transform: translate(-50%, -62%) scale(0.78);
+      z-index: 5;
       pointer-events: none;
-      z-index: 6;
-      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
-    .firefly {
+    .lantern-halo {
       position: absolute;
-      width: 9px;
-      height: 9px;
+      width: 64px;
+      height: 64px;
+      top: 8px;
       border-radius: 50%;
-      background: radial-gradient(circle, #fef9c3 0%, #fde047 45%, rgba(250, 204, 21, 0) 75%);
-      box-shadow: 0 0 12px 4px rgba(253, 224, 71, 0.72), 0 0 22px 8px rgba(163, 230, 53, 0.35);
-      opacity: 0.85;
-      animation: fireflyDrift var(--dur, 7s) ease-in-out infinite alternate, fireflyGlow var(--glow, 2.2s) ease-in-out infinite alternate;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.36) 0%, rgba(250, 204, 21, 0.11) 52%, rgba(250, 204, 21, 0) 75%);
+      animation: lanternPulse 2.8s ease-in-out infinite alternate;
     }
 
-    @keyframes fireflyDrift {
-      0% {
-        transform: translate(0px, 0px) scale(0.85);
-      }
-      35% {
-        transform: translate(var(--dx1, 38px), var(--dy1, -46px)) scale(1.15);
-      }
-      70% {
-        transform: translate(var(--dx2, -32px), var(--dy2, -88px)) scale(0.95);
-      }
-      100% {
-        transform: translate(var(--dx3, 44px), var(--dy3, -125px)) scale(1.2);
-      }
+    @keyframes lanternPulse {
+      0% { transform: scale(0.88); opacity: 0.65; }
+      100% { transform: scale(1.18); opacity: 1; }
     }
 
-    @keyframes fireflyGlow {
+    .lantern-firefly {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fef9c3 0%, #facc15 55%, rgba(250, 204, 21, 0) 80%);
+      box-shadow: 0 0 9px 2px rgba(253, 224, 71, 0.85);
+      z-index: 7;
+      pointer-events: none;
+      animation: cascadeOrbit var(--orbit-dur, 4.8s) ease-in-out infinite;
+      animation-delay: var(--orbit-delay, 0s);
+    }
+
+    @keyframes cascadeOrbit {
       0% {
-        opacity: 0.28;
-        filter: brightness(0.8);
+        transform: translate(0px, 0px) scale(0.75);
+        opacity: 0.35;
       }
-      100% {
+      25% {
+        transform: translate(var(--ox1, 16px), var(--oy1, -12px)) scale(1.15);
         opacity: 1;
-        filter: brightness(1.45);
+      }
+      50% {
+        transform: translate(var(--ox2, 4px), var(--oy2, -24px)) scale(0.95);
+        opacity: 0.7;
+      }
+      75% {
+        transform: translate(var(--ox3, -15px), var(--oy3, -10px)) scale(1.2);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(0px, 0px) scale(0.75);
+        opacity: 0.35;
       }
     }
 
+    /* ================= FIXED DAILY MISSION STRIP ================= */
     .mission-strip-fixed {
       position: absolute;
-      top: 12px;
-      left: 12px;
+      top: 8px;
+      left: 8px;
       z-index: 22;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(8, 19, 16, 0.9);
+      gap: 6px;
+      background: rgba(8, 19, 16, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: #ffffff;
       border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 0.82rem;
+      padding: 4px 10px;
+      font-size: 0.72rem;
       font-weight: 700;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.48);
       cursor: pointer;
     }
 
     .mission-strip-sub {
-      font-size: 0.72rem;
+      font-size: 0.65rem;
       color: #86efac;
       font-weight: 600;
     }
 
+    /* ================= STAGE NODES, EMBLEMS & CHESTS ================= */
     .trail-node {
       position: absolute;
-      transform: translate(-50%, -50%) scale(var(--depth-scale, 1));
+      transform: translate(-50%, -50%) scale(var(--depth-scale, 0.82));
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 1.5px;
       background: transparent;
       border: none;
       cursor: pointer;
       z-index: 10;
     }
 
+    .node-icon-float {
+      font-size: 1.04rem;
+      margin-bottom: -10px;
+      z-index: 2;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.75));
+    }
+
     .node-pad {
-      width: 64px;
-      height: 42px;
+      width: 48px;
+      height: 29px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #244b3d 0%, #10241d 75%, #08130f 100%);
-      border: 3px solid #86efac;
-      transform: perspective(220px) rotateX(46deg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 0 #091712, 0 12px 20px rgba(0, 0, 0, 0.65);
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      background: radial-gradient(circle at 35% 30%, #2b5444 0%, #10241d 72%, #07120e 100%);
+      border: 2.2px solid #86efac;
+      transform: perspective(200px) rotateX(50deg);
+      box-shadow: 0 5px 0 #081510, 0 8px 14px rgba(0, 0, 0, 0.65);
+      transition: transform 0.18s ease, border-color 0.18s ease;
     }
 
     .trail-node:active .node-pad {
-      transform: perspective(220px) rotateX(46deg) translateY(3px);
+      transform: perspective(200px) rotateX(50deg) translateY(2px);
     }
 
     .trail-node.completed .node-pad {
       border-color: var(--gold);
-      background: radial-gradient(circle at 35% 30%, #4d3f12 0%, #231d08 80%);
-      box-shadow: 0 8px 0 #1c1605, 0 0 18px rgba(250, 204, 21, 0.5);
+      background: radial-gradient(circle at 35% 30%, #785b12 0%, #2b2107 82%);
+      box-shadow: 0 5px 0 #1f1704, 0 0 16px rgba(250, 204, 21, 0.65);
     }
 
-    .node-icon-float {
-      font-size: 1.35rem;
-      margin-bottom: -14px;
-      z-index: 2;
-      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.65));
+    .node-emblem-tag {
+      display: none;
+      background: linear-gradient(90deg, #facc15 0%, #f59e0b 100%);
+      color: #1c1402;
+      font-size: 0.58rem;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-bottom: -2px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+    }
+
+    .trail-node.completed .node-emblem-tag {
+      display: inline-block;
     }
 
     .node-label {
-      background: rgba(7, 16, 13, 0.9);
+      background: rgba(7, 16, 13, 0.92);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 999px;
-      padding: 2px 9px;
-      font-size: 0.74rem;
+      padding: 1px 7px;
+      font-size: 0.63rem;
       font-weight: 700;
       white-space: nowrap;
-      margin-top: -2px;
+      margin-top: -1px;
+    }
+
+    .trail-node.completed .node-label {
+      border-color: rgba(250, 204, 21, 0.75);
+      color: #fef08a;
     }
 
     .node-progress {
-      font-size: 0.68rem;
+      font-size: 0.59rem;
       font-weight: 800;
       color: #fde047;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.76);
       border-radius: 999px;
-      padding: 1px 7px;
+      padding: 0.5px 6px;
     }
 
     .chest-btn {
       position: absolute;
-      transform: translate(-50%, -50%) perspective(240px) rotateX(22deg);
+      transform: translate(-50%, -50%) perspective(220px) rotateX(24deg) scale(0.82);
       background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%);
       color: #fef2f2;
-      border: 2px solid #fca5a5;
-      border-radius: 12px;
-      padding: 5px 9px;
-      font-size: 0.72rem;
+      border: 1.5px solid #fca5a5;
+      border-radius: 9px;
+      padding: 3.5px 6.5px;
+      font-size: 0.62rem;
       font-weight: 800;
       cursor: pointer;
       z-index: 12;
-      box-shadow: 0 6px 0 #450a0a, 0 10px 16px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 4px 0 #450a0a, 0 6px 10px rgba(0, 0, 0, 0.5);
     }
 
     .chest-btn.opened {
-      background: rgba(20, 83, 45, 0.88);
+      background: rgba(20, 83, 45, 0.9);
       border-color: #86efac;
-      box-shadow: 0 4px 0 #052e16;
+      box-shadow: 0 3px 0 #052e16;
       opacity: 0.88;
     }
 
+    /* ================= FULL-BODY PANDINHA MASCOT ================= */
     .panda-walker {
       position: absolute;
-      transform: translate(-50%, -86%);
+      transform: translate(-50%, -88%);
       z-index: 16;
       pointer-events: none;
-      transition: left 0.48s cubic-bezier(0.22, 1, 0.36, 1), top 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1), top 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -364,34 +411,48 @@
     .panda-speech {
       background: #ffffff;
       color: #0b1815;
-      font-size: 0.72rem;
+      font-size: 0.6rem;
       font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 12px;
-      margin-bottom: 2px;
+      padding: 2px 7px;
+      border-radius: 9px;
+      margin-bottom: 1px;
       white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 3px 9px rgba(0, 0, 0, 0.45);
     }
 
     .panda-body-bob {
       animation: pandaIdleBounce 2.2s ease-in-out infinite;
-      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.55));
+      filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.6));
+    }
+
+    .panda-photo-fallback {
+      width: 48px;
+      height: 58px;
+      object-fit: contain;
+      border-radius: 10px;
     }
 
     @keyframes pandaIdleBounce {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
+      50% { transform: translateY(-3px); }
     }
 
+    /* ================= FLOATING STAGE DRAWER & GRAMMAR TIP ================= */
     .stage-drawer {
-      margin: 12px 14px 0;
-      padding: 14px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      z-index: 25;
+      padding: 11px;
+      background: rgba(12, 26, 21, 0.97);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      border-radius: 13px;
       display: none;
       flex-direction: column;
-      gap: 10px;
+      gap: 7px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
     }
 
     .stage-drawer.open {
@@ -402,35 +463,34 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .grammar-tip-box {
-      background: rgba(34, 197, 94, 0.09);
-      border: 1px solid rgba(34, 197, 94, 0.28);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.82rem;
-      line-height: 1.45;
+      background: rgba(34, 197, 94, 0.11);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 0.73rem;
+      line-height: 1.35;
       color: #dcfce7;
     }
 
     .grammar-tip-title {
       font-weight: 800;
       color: #4ade80;
-      margin-bottom: 4px;
-      font-size: 0.8rem;
+      margin-bottom: 2px;
+      font-size: 0.72rem;
     }
 
     .primary-btn {
       background: var(--accent);
       color: #052e16;
       border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
+      border-radius: 9px;
+      padding: 7px 11px;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.76rem;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -439,31 +499,37 @@
       background: var(--bg-card-2);
       color: var(--text-main);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
+      border-radius: 9px;
+      padding: 6px 10px;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.75rem;
       cursor: pointer;
     }
 
-    /* CONVERSA & CHAMADA AO VIVO */
+    .secondary-btn.active {
+      border-color: var(--accent);
+      background: rgba(34, 197, 94, 0.2);
+      color: #bbf7d0;
+    }
+
+    /* ================= CHAT & LIVE CALL ================= */
     .chat-container {
       flex: 1;
       display: flex;
       flex-direction: column;
-      padding: 12px 14px;
-      gap: 12px;
+      padding: 10px 12px;
+      gap: 10px;
     }
 
     .live-stage {
       background: radial-gradient(circle at top, #183a30 0%, #0c1d18 100%);
       border: 1px solid rgba(34, 197, 94, 0.35);
-      border-radius: 18px;
-      padding: 18px 16px;
+      border-radius: 16px;
+      padding: 14px;
       display: none;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       text-align: center;
     }
 
@@ -476,8 +542,8 @@
     }
 
     .panda-anim-wrap {
-      width: 112px;
-      height: 124px;
+      width: 96px;
+      height: 108px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -489,13 +555,13 @@
     }
 
     @keyframes pandaFloat {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-5px) rotate(-1.5deg); }
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
     }
 
     @keyframes pandaTalk {
       0%, 100% { transform: scale(1) rotate(-2deg); }
-      50% { transform: scale(1.06) rotate(2deg); }
+      50% { transform: scale(1.05) rotate(2deg); }
     }
 
     .sound-bars {
@@ -503,15 +569,14 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      height: 26px;
+      height: 22px;
     }
 
     .sound-bar {
-      width: 5px;
-      height: 8px;
+      width: 4.5px;
+      height: 7px;
       border-radius: 999px;
       background: #4ade80;
-      transition: height 0.15s ease;
     }
 
     .sound-bars.active .sound-bar {
@@ -524,19 +589,19 @@
     .sound-bars.active .sound-bar:nth-child(5) { animation-delay: 0.48s; }
 
     @keyframes wavePulse {
-      0%, 100% { height: 7px; }
-      50% { height: 24px; }
+      0%, 100% { height: 6px; }
+      50% { height: 22px; }
     }
 
     .live-caption {
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: #f0fdf4;
       max-width: 520px;
     }
 
     .live-translation {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: #a7f3d0;
       max-width: 520px;
     }
@@ -544,16 +609,16 @@
     .chat-log {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       flex: 1;
     }
 
     .msg-card {
-      padding: 11px 13px;
-      border-radius: 14px;
+      padding: 10px 12px;
+      border-radius: 13px;
       border: 1px solid var(--border);
       background: var(--bg-card);
-      max-width: 88%;
+      max-width: 90%;
     }
 
     .msg-card.user {
@@ -567,9 +632,9 @@
     }
 
     .msg-meta {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
       display: flex;
       justify-content: space-between;
       gap: 8px;
@@ -578,15 +643,15 @@
     .composer-box {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding: 10px 14px;
+      gap: 6px;
+      padding: 8px 12px;
       background: #0d1d18;
       border-top: 1px solid var(--border);
     }
 
     .composer-row {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       align-items: center;
     }
 
@@ -595,26 +660,54 @@
       background: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.92rem;
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 0.88rem;
       outline: none;
     }
 
+    /* ================= INFO TABS & EMBLEM SHOWCASE ================= */
     .info-section {
-      padding: 16px 14px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .info-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 13px;
+      padding: 12px;
     }
 
+    .emblems-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .emblem-badge {
+      border-radius: 11px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-2);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .emblem-badge.unlocked {
+      border-color: rgba(250, 204, 21, 0.75);
+      background: linear-gradient(145deg, rgba(120, 91, 18, 0.34), rgba(22, 46, 38, 0.95));
+    }
+
+    .emblem-badge.locked {
+      opacity: 0.58;
+    }
+
+    /* ================= BOTTOM NAVIGATION ================= */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -637,8 +730,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      font-size: 0.74rem;
+      gap: 2px;
+      font-size: 0.68rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -649,24 +742,26 @@
 
     .toast-banner {
       position: fixed;
-      bottom: calc(var(--nav-height) + 12px);
+      bottom: calc(var(--nav-height) + 10px);
       left: 50%;
       transform: translateX(-50%);
       background: #14532d;
       color: #f0fdf4;
       border: 1px solid #4ade80;
       border-radius: 999px;
-      padding: 8px 16px;
-      font-size: 0.82rem;
+      padding: 7px 14px;
+      font-size: 0.76rem;
       font-weight: 700;
       z-index: 60;
       display: none;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      white-space: nowrap;
     }
   </style>
 </head>
 <body>
-  <div class="app-shell" id="appShell">
+  <div class="app-shell locked-trail-view" id="appShell">
+    <!-- Barra superior com sotaque, tema e contador de bambus -->
     <header class="top-header">
       <div class="brand-group">
         <span class="brand-title">HablaLibre</span>
@@ -686,7 +781,7 @@
       </div>
 
       <div class="bamboo-counter" title="Bambus acumulados">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <rect x="9" y="2" width="6" height="20" rx="2.5" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.5"/>
           <line x1="9" y1="8.5" x2="15" y2="8.5" stroke="#14532d" stroke-width="2"/>
           <line x1="9" y1="15.5" x2="15" y2="15.5" stroke="#14532d" stroke-width="2"/>
@@ -697,6 +792,7 @@
       </div>
     </header>
 
+    <!-- Faixa de voz, pronúncia, tradução, velocidade e chamada -->
     <div class="status-strip">
       <div class="status-badges">
         <span id="voiceStatus">● Voz pronta (Chile)</span>
@@ -713,105 +809,68 @@
     <section class="view-panel active" id="view-trilha">
       <div class="trail-header-bar">
         <span>🎋 Nível 1 • Floresta de Bambu</span>
-        <span style="color:#86efac; font-size:0.78rem;">Toque na missão para alternar 3 / 5</span>
+        <span id="emblemsSummaryTop" style="color:#fde047; font-size:0.71rem;">🏅 0/6 emblemas</span>
       </div>
 
       <div class="trail-world" id="trailWorld">
-        <!-- Caminho de terra em perspectiva no chão -->
+        <!-- Caminho em perspectiva no chão -->
         <svg class="trail-ground-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="earthPathGrad" x1="0" y1="1" x2="0" y2="0">
               <stop offset="0%" stop-color="#6b4f35" stop-opacity="0.72"/>
-              <stop offset="55%" stop-color="#4e3926" stop-opacity="0.58"/>
-              <stop offset="100%" stop-color="#36281b" stop-opacity="0.38"/>
+              <stop offset="55%" stop-color="#4e3926" stop-opacity="0.56"/>
+              <stop offset="100%" stop-color="#36281b" stop-opacity="0.34"/>
             </linearGradient>
           </defs>
           <path
-            d="M 52 84 C 34 78, 22 72, 28 66 C 36 59, 64 58, 58 53 C 51 47, 32 46, 38 41 C 43 36, 20 34, 25 28 C 30 23, 48 23, 54 19"
+            d="M 52 84 C 34 78, 22 72, 27 67 C 36 59, 64 58, 58 55 C 51 48, 29 46, 34 41 C 41 34, 70 30, 64 25 C 57 20, 32 20, 36 16"
             fill="none"
             stroke="url(#earthPathGrad)"
-            stroke-width="6.5"
+            stroke-width="5.2"
             stroke-linecap="round"
           />
           <path
-            d="M 52 84 C 34 78, 22 72, 28 66 C 36 59, 64 58, 58 53 C 51 47, 32 46, 38 41 C 43 36, 20 34, 25 28 C 30 23, 48 23, 54 19"
+            d="M 52 84 C 34 78, 22 72, 27 67 C 36 59, 64 58, 58 55 C 51 48, 29 46, 34 41 C 41 34, 70 30, 64 25 C 57 20, 32 20, 36 16"
             fill="none"
             stroke="#d9f99d"
-            stroke-opacity="0.35"
-            stroke-width="0.9"
-            stroke-dasharray="2.2 2.2"
+            stroke-opacity="0.32"
+            stroke-width="0.75"
+            stroke-dasharray="2 2.2"
             stroke-linecap="round"
           />
         </svg>
 
-        <!-- Camada de vaga-lumes flutuando -->
-        <div class="fireflies-layer" id="firefliesLayer"></div>
+        <!-- Luminárias de bambu e vaga-lumes em cascata -->
+        <div id="lanternsAndFirefliesLayer"></div>
 
+        <!-- Tirinha fixa de missões diárias -->
         <button type="button" class="mission-strip-fixed" id="missionStripBtn" title="Toque para alternar entre meta de 3 ou 5 missões diárias">
           <span>🎯 Missões diárias: <strong id="missionProgressText">0/3</strong></span>
           <span class="mission-strip-sub" id="missionGoalLabel">(meta 3 • trocar)</span>
         </button>
 
         <!-- Pandinha de corpo inteiro caminhando na trilha -->
-        <div class="panda-walker" id="pandaWalker" style="left: 52%; top: 80%;">
+        <div class="panda-walker" id="pandaWalker" style="left: 52%; top: 81%;">
           <div class="panda-speech" id="pandaSpeech">¡Hola! ¿Listo?</div>
-          <svg class="panda-body-bob" width="64" height="76" viewBox="0 0 90 108" aria-hidden="true">
-            <!-- Sombra no chão -->
-            <ellipse cx="45" cy="100" rx="22" ry="5.5" fill="rgba(0,0,0,0.45)"/>
-            <!-- Perninhas -->
-            <rect x="27" y="78" width="13" height="19" rx="6.5" fill="#18222f"/>
-            <rect x="50" y="78" width="13" height="19" rx="6.5" fill="#18222f"/>
-            <ellipse cx="33.5" cy="95" rx="6.5" ry="3.5" fill="#334155"/>
-            <ellipse cx="56.5" cy="95" rx="6.5" ry="3.5" fill="#334155"/>
-            <!-- Bracinhos -->
-            <ellipse cx="21" cy="64" rx="7" ry="13" transform="rotate(18 21 64)" fill="#18222f"/>
-            <ellipse cx="69" cy="64" rx="7" ry="13" transform="rotate(-18 69 64)" fill="#18222f"/>
-            <!-- Tronco / barriguinha -->
-            <ellipse cx="45" cy="67" rx="22" ry="21" fill="#ffffff" stroke="#18222f" stroke-width="2.5"/>
-            <path d="M25 56 Q45 64 65 56" stroke="#18222f" stroke-width="7" fill="none" stroke-linecap="round"/>
-            <ellipse cx="45" cy="70" rx="13" ry="12" fill="#f1f5f9"/>
-            <!-- Orelhas -->
-            <circle cx="23" cy="20" r="10" fill="#18222f"/>
-            <circle cx="67" cy="20" r="10" fill="#18222f"/>
-            <circle cx="24" cy="21" r="4.5" fill="#334155"/>
-            <circle cx="66" cy="21" r="4.5" fill="#334155"/>
-            <!-- Cabeça -->
-            <ellipse cx="45" cy="36" rx="25" ry="21" fill="#ffffff" stroke="#18222f" stroke-width="2.5"/>
-            <!-- Manchas dos olhos -->
-            <ellipse cx="35" cy="35" rx="6.5" ry="8.5" transform="rotate(-14 35 35)" fill="#18222f"/>
-            <ellipse cx="55" cy="35" rx="6.5" ry="8.5" transform="rotate(14 55 35)" fill="#18222f"/>
-            <!-- Olhos -->
-            <circle cx="36" cy="34" r="2.6" fill="#ffffff"/>
-            <circle cx="54" cy="34" r="2.6" fill="#ffffff"/>
-            <circle cx="36.8" cy="33.2" r="1" fill="#38bdf8"/>
-            <circle cx="54.8" cy="33.2" r="1" fill="#38bdf8"/>
-            <!-- Bochechas -->
-            <ellipse cx="28" cy="42" rx="4" ry="2.3" fill="#fda4af" opacity="0.75"/>
-            <ellipse cx="62" cy="42" rx="4" ry="2.3" fill="#fda4af" opacity="0.75"/>
-            <!-- Nariz e sorriso -->
-            <ellipse cx="45" cy="41" rx="4" ry="2.8" fill="#18222f"/>
-            <path d="M40 46 Q45 51 50 46" stroke="#18222f" stroke-width="2.3" fill="none" stroke-linecap="round"/>
-            <!-- Broto de bambu na mão direita -->
-            <rect x="69" y="48" width="4" height="22" rx="2" transform="rotate(14 69 48)" fill="#22c55e"/>
-            <path d="M72 52 Q79 49 78 55 Q74 56 72 52 Z" fill="#4ade80"/>
-          </svg>
+          <div id="trailPandaAvatarBox"></div>
         </div>
-      </div>
 
-      <div class="stage-drawer" id="stageDrawer">
-        <div class="stage-top-row">
-          <div>
-            <div id="drawerStageTitle" style="font-weight:800; font-size:0.95rem;">Etapa</div>
-            <div id="drawerStageDesc" style="font-size:0.8rem; color:var(--text-muted);">Pratique este cenário na conversa.</div>
+        <!-- Gaveta flutuante da etapa com dica rápida antes de praticar -->
+        <div class="stage-drawer" id="stageDrawer">
+          <div class="stage-top-row">
+            <div>
+              <div id="drawerStageTitle" style="font-weight:800; font-size:0.86rem;">Etapa</div>
+              <div id="drawerStageDesc" style="font-size:0.72rem; color:var(--text-muted);">Pratique este cenário na conversa.</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="secondary-btn" id="closeDrawerBtn">Fechar</button>
+              <button type="button" class="primary-btn" id="practiceStageBtn">Praticar →</button>
+            </div>
           </div>
-          <div style="display:flex; gap:8px;">
-            <button type="button" class="secondary-btn" id="closeDrawerBtn">Fechar</button>
-            <button type="button" class="primary-btn" id="practiceStageBtn">Praticar →</button>
+          <div class="grammar-tip-box" id="drawerGrammarBox">
+            <div class="grammar-tip-title" id="drawerGrammarTitle">💡 Por que e onde usar</div>
+            <div id="drawerGrammarText"></div>
           </div>
-        </div>
-        <div class="grammar-tip-box" id="drawerGrammarBox">
-          <div class="grammar-tip-title" id="drawerGrammarTitle">💡 Por que e onde usar</div>
-          <div id="drawerGrammarText"></div>
         </div>
       </div>
     </section>
@@ -820,31 +879,11 @@
     <section class="view-panel" id="view-conversa">
       <div class="chat-container">
         <div class="live-stage" id="liveStage">
-          <div style="font-size:0.78rem; font-weight:800; color:#86efac; letter-spacing:0.4px;">
+          <div style="font-size:0.74rem; font-weight:800; color:#86efac; letter-spacing:0.4px;">
             CHAMADA AO VIVO COM O PANDINHA
           </div>
           <div class="panda-anim-wrap" id="livePandaWrap">
-            <svg width="96" height="114" viewBox="0 0 90 108" aria-hidden="true">
-              <ellipse cx="45" cy="100" rx="22" ry="5.5" fill="rgba(0,0,0,0.45)"/>
-              <rect x="27" y="78" width="13" height="19" rx="6.5" fill="#18222f"/>
-              <rect x="50" y="78" width="13" height="19" rx="6.5" fill="#18222f"/>
-              <ellipse cx="21" cy="64" rx="7" ry="13" transform="rotate(18 21 64)" fill="#18222f"/>
-              <ellipse cx="69" cy="64" rx="7" ry="13" transform="rotate(-18 69 64)" fill="#18222f"/>
-              <ellipse cx="45" cy="67" rx="22" ry="21" fill="#ffffff" stroke="#18222f" stroke-width="2.5"/>
-              <path d="M25 56 Q45 64 65 56" stroke="#18222f" stroke-width="7" fill="none" stroke-linecap="round"/>
-              <ellipse cx="45" cy="70" rx="13" ry="12" fill="#f1f5f9"/>
-              <circle cx="23" cy="20" r="10" fill="#18222f"/>
-              <circle cx="67" cy="20" r="10" fill="#18222f"/>
-              <ellipse cx="45" cy="36" rx="25" ry="21" fill="#ffffff" stroke="#18222f" stroke-width="2.5"/>
-              <ellipse cx="35" cy="35" rx="6.5" ry="8.5" transform="rotate(-14 35 35)" fill="#18222f"/>
-              <ellipse cx="55" cy="35" rx="6.5" ry="8.5" transform="rotate(14 55 35)" fill="#18222f"/>
-              <circle cx="36" cy="34" r="2.6" fill="#ffffff"/>
-              <circle cx="54" cy="34" r="2.6" fill="#ffffff"/>
-              <ellipse cx="28" cy="42" rx="4" ry="2.3" fill="#fda4af" opacity="0.75"/>
-              <ellipse cx="62" cy="42" rx="4" ry="2.3" fill="#fda4af" opacity="0.75"/>
-              <ellipse cx="45" cy="41" rx="4" ry="2.8" fill="#18222f"/>
-              <path d="M40 46 Q45 51 50 46" stroke="#18222f" stroke-width="2.3" fill="none" stroke-linecap="round"/>
-            </svg>
+            <div id="livePandaAvatarBox"></div>
           </div>
           <div class="sound-bars active" id="soundBars">
             <span class="sound-bar"></span>
@@ -890,7 +929,7 @@
       <div class="info-section">
         <div class="info-card">
           <h3 style="margin:0 0 6px;">🗺️ Mapa Mental Rápido</h3>
-          <p id="mindMapText" style="margin:0; color:var(--text-muted); font-size:0.9rem;">
+          <p id="mindMapText" style="margin:0; color:var(--text-muted); font-size:0.86rem;">
             Escolha um tema no topo ou toque em uma etapa da trilha para ver expressões-chave de Chile e Argentina.
           </p>
         </div>
@@ -912,15 +951,24 @@
       <div class="info-section">
         <div class="info-card">
           <h3 style="margin:0 0 6px;">📓 Caderninho de Progresso</h3>
-          <p id="notebookSummary" style="margin:0; color:var(--text-muted); font-size:0.9rem;">
+          <p id="notebookSummary" style="margin:0; color:var(--text-muted); font-size:0.86rem;">
             Seus avanços na trilha, missões diárias e bambus ficam salvos neste navegador.
           </p>
+        </div>
+
+        <div class="info-card">
+          <h3 style="margin:0 0 4px;">🏅 Emblemas de Conquista</h3>
+          <p style="margin:0; color:var(--text-muted); font-size:0.78rem;">
+            Complete os 3 passos de cada etapa na conversa para desbloquear o emblema dourado.
+          </p>
+          <div class="emblems-grid" id="emblemsShowcase"></div>
         </div>
       </div>
     </section>
 
     <div class="toast-banner" id="toastBanner"></div>
 
+    <!-- Navegação inferior -->
     <nav class="bottom-nav" aria-label="Navegacao principal">
       <button type="button" class="nav-item" data-tab="conversa" id="nav-conversa">
         <span>💬</span>
@@ -946,6 +994,7 @@
   </div>
 
   <script>
+    /* ================= ESTADO DA APLICAÇÃO ================= */
     const state = {
       tab: 'trilha',
       dialect: 'chile',
@@ -959,14 +1008,27 @@
       liveCall: false,
       selectedStageId: null,
       usedReplyIndices: [],
+      micSession: {
+        active: false,
+        recognition: null,
+        baseText: ''
+      },
+      lanterns: [
+        { id: 'l1', x: 14, y: 74, fireflies: 3 },
+        { id: 'l2', x: 82, y: 61, fireflies: 3 },
+        { id: 'l3', x: 15, y: 44, fireflies: 3 },
+        { id: 'l4', x: 82, y: 24, fireflies: 3 }
+      ],
       stages: [
         {
           id: 'cumprimentos',
           name: 'Cumprimentos',
+          emblemTitle: 'Emblema Anfitrião',
+          emblemIcon: '🥇',
           icon: '👋',
           x: 52,
-          y: 80,
-          scale: 1.04,
+          y: 82,
+          scale: 0.88,
           done: 0,
           target: 3,
           desc: 'Cumprimentar e puxar assunto natural.',
@@ -976,10 +1038,12 @@
         {
           id: 'onibus',
           name: 'No Ônibus',
+          emblemTitle: 'Emblema Viajante',
+          emblemIcon: '🚌',
           icon: '🚌',
-          x: 28,
-          y: 66,
-          scale: 0.99,
+          x: 26,
+          y: 68,
+          scale: 0.85,
           done: 0,
           target: 3,
           desc: 'Pedir parada e falar da viagem.',
@@ -989,10 +1053,12 @@
         {
           id: 'restaurante',
           name: 'No Restaurante',
+          emblemTitle: 'Emblema Gourmet',
+          emblemIcon: '🍽️',
           icon: '🍽️',
-          x: 58,
-          y: 53,
-          scale: 0.95,
+          x: 59,
+          y: 55,
+          scale: 0.82,
           done: 0,
           target: 3,
           desc: 'Pedir comida e tirar dúvidas do cardápio.',
@@ -1002,10 +1068,12 @@
         {
           id: 'cidade',
           name: 'Na Cidade',
+          emblemTitle: 'Emblema Explorador',
+          emblemIcon: '🧭',
           icon: '🏙️',
-          x: 38,
+          x: 32,
           y: 41,
-          scale: 0.91,
+          scale: 0.8,
           done: 0,
           target: 3,
           desc: 'Pedir direções e caminhar pelo bairro.',
@@ -1015,10 +1083,12 @@
         {
           id: 'hotel',
           name: 'No Hotel',
+          emblemTitle: 'Emblema Hóspede VIP',
+          emblemIcon: '🏨',
           icon: '🏨',
-          x: 25,
-          y: 28,
-          scale: 0.87,
+          x: 64,
+          y: 26,
+          scale: 0.77,
           done: 0,
           target: 3,
           desc: 'Check-in, quarto e horários.',
@@ -1028,10 +1098,12 @@
         {
           id: 'emergencias',
           name: 'Emergências',
+          emblemTitle: 'Emblema Socorrista',
+          emblemIcon: '🛡️',
           icon: '🚨',
-          x: 54,
-          y: 19,
-          scale: 0.83,
+          x: 36,
+          y: 15,
+          scale: 0.75,
           done: 0,
           target: 3,
           desc: 'Pedir ajuda rápida com clareza.',
@@ -1040,9 +1112,9 @@
         }
       ],
       chests: [
-        { id: 'c1', label: '🎁 Abrir', x: 78, y: 71, opened: false, reward: 5 },
-        { id: 'c2', label: '🎁 Abrir', x: 18, y: 47, opened: false, reward: 5 },
-        { id: 'c3', label: '🎁 Abrir', x: 78, y: 34, opened: false, reward: 8 }
+        { id: 'c1', label: '🎁 Abrir', x: 82, y: 75, opened: false, reward: 5 },
+        { id: 'c2', label: '🎁 Abrir', x: 13, y: 55, opened: false, reward: 5 },
+        { id: 'c3', label: '🎁 Abrir', x: 82, y: 41, opened: false, reward: 8 }
       ],
       messages: [
         {
@@ -1054,6 +1126,7 @@
       ]
     };
 
+    /* ================= PACOTES DE SOTAQUE E CONVERSA ================= */
     const slangPack = {
       chile: {
         label: 'Chile',
@@ -1061,7 +1134,7 @@
         helloPt: 'Oi! Como você anda? Tá ligado que aqui a gente fala na hora?',
         replies: [
           (msg) => ({
-            es: `¡Bacán! Sobre "${msg}", acá decimos "po" para dar naturalidade. ¿Qué hiciste hoy antes de hablar conmigo?`,
+            es: `¡Bacán! Sobre "${msg}", acá decimos "po" para dar naturalidad. ¿Qué hiciste hoy antes de hablar conmigo?`,
             pt: `Legal! Sobre "${msg}", aqui dizemos "po" para dar naturalidade. O que você fez hoje antes de falar comigo?`
           }),
           (msg) => ({
@@ -1113,34 +1186,162 @@
       }
     };
 
-    function buildFireflies() {
-      const layer = document.getElementById('firefliesLayer');
-      layer.innerHTML = '';
-      const count = 18;
-      for (let i = 0; i < count; i++) {
-        const f = document.createElement('span');
-        f.className = 'firefly';
-        f.style.left = (8 + Math.random() * 84).toFixed(1) + '%';
-        f.style.top = (18 + Math.random() * 72).toFixed(1) + '%';
-        const dx1 = ((Math.random() - 0.5) * 110).toFixed(0) + 'px';
-        const dy1 = (-25 - Math.random() * 55).toFixed(0) + 'px';
-        const dx2 = ((Math.random() - 0.5) * 130).toFixed(0) + 'px';
-        const dy2 = (-55 - Math.random() * 75).toFixed(0) + 'px';
-        const dx3 = ((Math.random() - 0.5) * 140).toFixed(0) + 'px';
-        const dy3 = (-80 - Math.random() * 90).toFixed(0) + 'px';
-        f.style.setProperty('--dx1', dx1);
-        f.style.setProperty('--dy1', dy1);
-        f.style.setProperty('--dx2', dx2);
-        f.style.setProperty('--dy2', dy2);
-        f.style.setProperty('--dx3', dx3);
-        f.style.setProperty('--dy3', dy3);
-        f.style.setProperty('--dur', (5.5 + Math.random() * 4.5).toFixed(1) + 's');
-        f.style.setProperty('--glow', (1.4 + Math.random() * 1.6).toFixed(1) + 's');
-        f.style.animationDelay = (-Math.random() * 5).toFixed(1) + 's';
-        layer.appendChild(f);
+    /* ================= PANDINHA DE CORPO INTEIRO ================= */
+    function createRichPandaSvg(width = 54, height = 66) {
+      return `
+        <svg class="panda-body-bob" width="${width}" height="${height}" viewBox="0 0 96 116" aria-hidden="true">
+          <defs>
+            <radialGradient id="pandaFurWhite" cx="38%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="72%" stop-color="#f1f5f9"/>
+              <stop offset="100%" stop-color="#cbd5e1"/>
+            </radialGradient>
+            <radialGradient id="pandaFurDark" cx="35%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#334155"/>
+              <stop offset="65%" stop-color="#18222f"/>
+              <stop offset="100%" stop-color="#090d14"/>
+            </radialGradient>
+            <radialGradient id="pandaBelly" cx="50%" cy="40%" r="65%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#e2e8f0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Sombra no chão -->
+          <ellipse cx="48" cy="108" rx="24" ry="5.5" fill="rgba(0,0,0,0.52)"/>
+
+          <!-- Perninhas -->
+          <rect x="28" y="83" width="14" height="21" rx="7" fill="url(#pandaFurDark)"/>
+          <rect x="54" y="83" width="14" height="21" rx="7" fill="url(#pandaFurDark)"/>
+          <ellipse cx="35" cy="102" rx="7.5" ry="3.8" fill="#475569" opacity="0.55"/>
+          <ellipse cx="61" cy="102" rx="7.5" ry="3.8" fill="#475569" opacity="0.55"/>
+
+          <!-- Bracinhos -->
+          <ellipse cx="21" cy="68" rx="7.5" ry="14" transform="rotate(20 21 68)" fill="url(#pandaFurDark)"/>
+          <ellipse cx="75" cy="67" rx="7.5" ry="14" transform="rotate(-22 75 67)" fill="url(#pandaFurDark)"/>
+
+          <!-- Tronco e barriguinha -->
+          <ellipse cx="48" cy="71" rx="24" ry="22" fill="url(#pandaFurWhite)" stroke="#0f172a" stroke-width="2.2"/>
+          <path d="M25 59 Q48 68 71 59" stroke="url(#pandaFurDark)" stroke-width="7.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="48" cy="75" rx="14.5" ry="13" fill="url(#pandaBelly)"/>
+
+          <!-- Orelhas -->
+          <circle cx="24" cy="21" r="11" fill="url(#pandaFurDark)"/>
+          <circle cx="72" cy="21" r="11" fill="url(#pandaFurDark)"/>
+          <circle cx="25" cy="22" r="4.8" fill="#475569" opacity="0.45"/>
+          <circle cx="71" cy="22" r="4.8" fill="#475569" opacity="0.45"/>
+
+          <!-- Cabeça -->
+          <ellipse cx="48" cy="38" rx="27" ry="22.5" fill="url(#pandaFurWhite)" stroke="#0f172a" stroke-width="2.2"/>
+
+          <!-- Manchas dos olhos -->
+          <ellipse cx="37" cy="37" rx="7.2" ry="9.2" transform="rotate(-14 37 37)" fill="url(#pandaFurDark)"/>
+          <ellipse cx="59" cy="37" rx="7.2" ry="9.2" transform="rotate(14 59 37)" fill="url(#pandaFurDark)"/>
+
+          <!-- Olhos com brilho -->
+          <circle cx="38" cy="36" r="3.1" fill="#ffffff"/>
+          <circle cx="58" cy="36" r="3.1" fill="#ffffff"/>
+          <circle cx="39.2" cy="34.8" r="1.25" fill="#38bdf8"/>
+          <circle cx="59.2" cy="34.8" r="1.25" fill="#38bdf8"/>
+          <circle cx="36.8" cy="37.6" r="0.9" fill="#ffffff" opacity="0.8"/>
+          <circle cx="56.8" cy="37.6" r="0.9" fill="#ffffff" opacity="0.8"/>
+
+          <!-- Bochechas -->
+          <ellipse cx="29" cy="45" rx="4.4" ry="2.5" fill="#fb7185" opacity="0.55"/>
+          <ellipse cx="67" cy="45" rx="4.4" ry="2.5" fill="#fb7185" opacity="0.55"/>
+
+          <!-- Nariz e sorriso -->
+          <ellipse cx="48" cy="43.5" rx="4.4" ry="3" fill="#0f172a"/>
+          <ellipse cx="47" cy="42.4" rx="1.4" ry="0.8" fill="#94a3b8" opacity="0.6"/>
+          <path d="M42.5 49 Q48 54.5 53.5 49" stroke="#0f172a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+
+          <!-- Broto de bambu -->
+          <rect x="75" y="51" width="4.5" height="23" rx="2.2" transform="rotate(14 75 51)" fill="#22c55e"/>
+          <path d="M78 55 Q86 52 85 59 Q80 60 78 55 Z" fill="#4ade80"/>
+        </svg>
+      `;
+    }
+
+    function renderPandaAvatars() {
+      const trailBox = document.getElementById('trailPandaAvatarBox');
+      const liveBox = document.getElementById('livePandaAvatarBox');
+      const fallbackSvg = createRichPandaSvg(52, 63);
+      const liveSvg = createRichPandaSvg(88, 104);
+
+      if (trailBox) {
+        trailBox.innerHTML = `
+          <img
+            src="pandinha.png"
+            alt="Pandinha"
+            class="panda-photo-fallback panda-body-bob"
+            style="display:none;"
+            onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+            onerror="this.style.display='none';"
+          />
+          <div>${fallbackSvg}</div>
+        `;
+      }
+
+      if (liveBox) {
+        liveBox.innerHTML = `
+          <img
+            src="pandinha.png"
+            alt="Pandinha"
+            class="panda-photo-fallback"
+            style="width:84px; height:98px; display:none;"
+            onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+            onerror="this.style.display='none';"
+          />
+          <div>${liveSvg}</div>
+        `;
       }
     }
 
+    /* ================= LUMINÁRIAS E VAGA-LUMES EM CASCATA ================= */
+    function buildLanternsAndFireflies() {
+      const container = document.getElementById('lanternsAndFirefliesLayer');
+      container.innerHTML = '';
+
+      state.lanterns.forEach((lan, lIdx) => {
+        const post = document.createElement('div');
+        post.className = 'lantern-post';
+        post.style.left = lan.x + '%';
+        post.style.top = lan.y + '%';
+        post.innerHTML = `
+          <div class="lantern-halo"></div>
+          <svg width="32" height="46" viewBox="0 0 40 56" aria-hidden="true">
+            <line x1="20" y1="2" x2="20" y2="10" stroke="#a3e635" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M10 12 Q20 7 30 12" stroke="#166534" stroke-width="2.5" fill="none"/>
+            <rect x="12" y="13" width="16" height="22" rx="7" fill="#f59e0b" stroke="#fef08a" stroke-width="1.6"/>
+            <line x1="12" y1="20" x2="28" y2="20" stroke="#b45309" stroke-width="1.2" opacity="0.65"/>
+            <line x1="12" y1="27" x2="28" y2="27" stroke="#b45309" stroke-width="1.2" opacity="0.65"/>
+            <rect x="14" y="35" width="12" height="3" rx="1.5" fill="#78350f"/>
+            <line x1="20" y1="38" x2="20" y2="46" stroke="#fbbf24" stroke-width="1.5"/>
+          </svg>
+        `;
+        container.appendChild(post);
+
+        for (let i = 0; i < lan.fireflies; i++) {
+          const fly = document.createElement('span');
+          fly.className = 'lantern-firefly';
+          const angleOffset = (i * 120 + lIdx * 45) * (Math.PI / 180);
+          fly.style.left = (lan.x + Math.cos(angleOffset) * 3.4).toFixed(1) + '%';
+          fly.style.top = (lan.y + Math.sin(angleOffset) * 3.0 - 2).toFixed(1) + '%';
+
+          fly.style.setProperty('--ox1', (13 + i * 4).toFixed(0) + 'px');
+          fly.style.setProperty('--oy1', (-9 - i * 3).toFixed(0) + 'px');
+          fly.style.setProperty('--ox2', (3 - i * 3).toFixed(0) + 'px');
+          fly.style.setProperty('--oy2', (-20 - i * 4).toFixed(0) + 'px');
+          fly.style.setProperty('--ox3', (-14 - i * 3).toFixed(0) + 'px');
+          fly.style.setProperty('--oy3', (-8 - i * 2).toFixed(0) + 'px');
+          fly.style.setProperty('--orbit-dur', (4.2 + i * 0.8 + lIdx * 0.35).toFixed(1) + 's');
+          fly.style.setProperty('--orbit-delay', (-i * 1.15 - lIdx * 0.4).toFixed(2) + 's');
+          container.appendChild(fly);
+        }
+      });
+    }
+
+    /* ================= UTILITÁRIOS E VOZ ================= */
     function showToast(text) {
       const el = document.getElementById('toastBanner');
       el.textContent = text;
@@ -1174,6 +1375,9 @@
 
     function switchTab(tabName) {
       state.tab = tabName;
+      const shell = document.getElementById('appShell');
+      shell.classList.toggle('locked-trail-view', tabName === 'trilha');
+
       document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
       document.getElementById('view-' + tabName).classList.add('active');
       document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
@@ -1193,6 +1397,8 @@
       document.getElementById('bambooCount').textContent = state.bamboos;
       document.getElementById('missionProgressText').textContent = `${state.missionsDone}/${state.missionGoal}`;
       document.getElementById('missionGoalLabel').textContent = `(meta ${state.missionGoal} • trocar)`;
+      const unlockedCount = state.stages.filter(s => s.done >= s.target).length;
+      document.getElementById('emblemsSummaryTop').textContent = `🏅 ${unlockedCount}/${state.stages.length} emblemas`;
       const pack = slangPack[state.dialect];
       document.getElementById('voiceStatus').textContent = `● Voz pronta (${pack.label})`;
     }
@@ -1202,13 +1408,15 @@
       world.querySelectorAll('.trail-node, .chest-btn').forEach(n => n.remove());
 
       state.stages.forEach(st => {
+        const isCompleted = st.done >= st.target;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'trail-node' + (st.done >= st.target ? ' completed' : '');
+        btn.className = 'trail-node' + (isCompleted ? ' completed' : '');
         btn.style.left = st.x + '%';
         btn.style.top = st.y + '%';
-        btn.style.setProperty('--depth-scale', st.scale || 1);
+        btn.style.setProperty('--depth-scale', st.scale || 0.82);
         btn.innerHTML = `
+          <span class="node-emblem-tag">${st.emblemIcon} ${st.emblemTitle}</span>
           <span class="node-icon-float">${st.icon}</span>
           <div class="node-pad"></div>
           <span class="node-label">${st.name}</span>
@@ -1219,10 +1427,10 @@
           const walker = document.getElementById('pandaWalker');
           walker.style.left = st.x + '%';
           walker.style.top = st.y + '%';
-          document.getElementById('pandaSpeech').textContent = `${st.name}!`;
+          document.getElementById('pandaSpeech').textContent = isCompleted ? `🏅 ${st.name}!` : `${st.name}!`;
           const drawer = document.getElementById('stageDrawer');
           drawer.classList.add('open');
-          document.getElementById('drawerStageTitle').textContent = `${st.icon} ${st.name}`;
+          document.getElementById('drawerStageTitle').textContent = `${st.icon} ${st.name}${isCompleted ? ' • Concluída' : ''}`;
           document.getElementById('drawerStageDesc').textContent = st.desc;
           document.getElementById('drawerGrammarTitle').textContent = `💡 ${st.tipTitle}`;
           document.getElementById('drawerGrammarText').textContent = st.tipText;
@@ -1270,7 +1478,7 @@
 
         if (m.pron && state.showPron) {
           const pLine = document.createElement('div');
-          pLine.style.fontSize = '0.8rem';
+          pLine.style.fontSize = '0.78rem';
           pLine.style.color = '#93c5fd';
           pLine.style.marginTop = '4px';
           pLine.textContent = 'Pronúncia: ' + m.pron;
@@ -1279,7 +1487,7 @@
 
         if (m.pt && state.showTrans) {
           const tLine = document.createElement('div');
-          tLine.style.fontSize = '0.82rem';
+          tLine.style.fontSize = '0.8rem';
           tLine.style.color = '#bbf7d0';
           tLine.style.marginTop = '3px';
           tLine.textContent = 'Tradução: ' + m.pt;
@@ -1304,18 +1512,41 @@
       return pool[chosenIdx](userText);
     }
 
+    function stopDictation() {
+      state.micSession.active = false;
+      const micBtn = document.getElementById('micBtn');
+      if (micBtn) {
+        micBtn.textContent = '🎙️ Falar';
+        micBtn.classList.remove('active');
+      }
+      if (state.micSession.recognition) {
+        try {
+          state.micSession.recognition.onend = null;
+          state.micSession.recognition.stop();
+        } catch (_) {}
+        state.micSession.recognition = null;
+      }
+    }
+
     function sendUserMessage(rawText) {
       const clean = (rawText || '').trim();
       if (!clean) return;
 
+      stopDictation();
       const inputEl = document.getElementById('chatInput');
       inputEl.value = '';
+      state.micSession.baseText = '';
 
       state.messages.push({ sender: 'user', es: clean });
 
       const activeStage = state.stages.find(s => s.name === state.topic);
       if (activeStage) {
+        const wasDone = activeStage.done >= activeStage.target;
         activeStage.done = Math.min(activeStage.target, activeStage.done + 1);
+        if (!wasDone && activeStage.done >= activeStage.target) {
+          state.bamboos += 5;
+          showToast(`🏅 Você desbloqueou o ${activeStage.emblemTitle}!`);
+        }
       }
 
       state.bamboos += 1;
@@ -1350,8 +1581,7 @@
         btn.textContent = '🔴 Em Chamada';
         btn.classList.add('active');
         switchTab('conversa');
-        const currentCaption = document.getElementById('liveCaption').textContent;
-        speakText(currentCaption);
+        speakText(document.getElementById('liveCaption').textContent);
       } else {
         shell.classList.remove('in-live-call');
         stage.classList.remove('active');
@@ -1380,9 +1610,29 @@
 
       const doneStages = state.stages.filter(s => s.done >= s.target).length;
       document.getElementById('notebookSummary').textContent =
-        `Bambus: ${state.bamboos} • Missões diárias: ${state.missionsDone}/${state.missionGoal} • Etapas concluídas: ${doneStages}/${state.stages.length}.`;
+        `Bambus: ${state.bamboos} • Missões diárias: ${state.missionsDone}/${state.missionGoal} • Emblemas desbloqueados: ${doneStages}/${state.stages.length}.`;
+
+      const emblemsEl = document.getElementById('emblemsShowcase');
+      if (emblemsEl) {
+        emblemsEl.innerHTML = '';
+        state.stages.forEach(st => {
+          const unlocked = st.done >= st.target;
+          const badge = document.createElement('div');
+          badge.className = 'emblem-badge ' + (unlocked ? 'unlocked' : 'locked');
+          badge.innerHTML = `
+            <div style="font-weight:800; font-size:0.78rem; color:${unlocked ? '#fde047' : '#cbd5e1'};">
+              ${unlocked ? st.emblemIcon : '🔒'} ${st.emblemTitle}
+            </div>
+            <div style="font-size:0.7rem; color:var(--text-muted);">
+              ${st.name} • ${Math.min(st.done, st.target)}/${st.target}
+            </div>
+          `;
+          emblemsEl.appendChild(badge);
+        });
+      }
     }
 
+    /* ================= EVENTOS DE INTERAÇÃO ================= */
     document.querySelectorAll('.nav-item').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
@@ -1487,21 +1737,71 @@
         showToast('Microfone não suportado neste navegador. Digite sua frase.');
         return;
       }
-      const rec = new SpeechRec();
-      rec.lang = state.dialect === 'chile' ? 'es-CL' : 'es-AR';
-      rec.continuous = false;
-      rec.interimResults = false;
-      rec.onresult = (ev) => {
-        const transcript = ev.results[0][0].transcript;
-        const inputEl = document.getElementById('chatInput');
-        inputEl.value = (inputEl.value + ' ' + transcript).trim();
+
+      if (state.micSession.active) {
+        stopDictation();
+        showToast('Microfone pausado. Toque em Enviar quando quiser mandar.');
+        return;
+      }
+
+      const inputEl = document.getElementById('chatInput');
+      state.micSession.active = true;
+      state.micSession.baseText = inputEl.value.trim();
+
+      const micBtn = document.getElementById('micBtn');
+      micBtn.textContent = '⏹️ Parar Voz';
+      micBtn.classList.add('active');
+
+      const startRecognizer = () => {
+        if (!state.micSession.active) return;
+        const rec = new SpeechRec();
+        rec.lang = state.dialect === 'chile' ? 'es-CL' : 'es-AR';
+        rec.continuous = true;
+        rec.interimResults = true;
+
+        rec.onresult = (ev) => {
+          let finalChunk = '';
+          let interimChunk = '';
+          for (let i = ev.resultIndex; i < ev.results.length; i++) {
+            const txt = ev.results[i][0].transcript;
+            if (ev.results[i].isFinal) {
+              finalChunk += txt + ' ';
+            } else {
+              interimChunk += txt;
+            }
+          }
+          if (finalChunk.trim()) {
+            state.micSession.baseText = `${state.micSession.baseText} ${finalChunk.trim()}`.trim();
+          }
+          inputEl.value = `${state.micSession.baseText} ${interimChunk}`.trim();
+        };
+
+        rec.onerror = (ev) => {
+          if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+            stopDictation();
+            showToast('Permissão de microfone bloqueada no navegador.');
+          }
+        };
+
+        rec.onend = () => {
+          if (state.micSession.active) {
+            try { rec.start(); } catch (_) {}
+          }
+        };
+
+        state.micSession.recognition = rec;
+        try {
+          rec.start();
+        } catch (_) {}
       };
-      rec.onerror = () => showToast('Não consegui capturar a voz agora.');
-      rec.start();
-      showToast('Ouvindo... fale e depois toque em Enviar.');
+
+      startRecognizer();
+      showToast('Fale com pausas à vontade; só envia quando tocar em Enviar.');
     });
 
-    buildFireflies();
+    /* ================= INICIALIZAÇÃO ================= */
+    renderPandaAvatars();
+    buildLanternsAndFireflies();
     renderTopAndMissions();
     renderTrail();
     renderChat();
@@ -1509,3 +1809,4 @@
   </script>
 </body>
 </html>
+```
