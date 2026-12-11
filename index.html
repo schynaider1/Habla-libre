@@ -553,7 +553,7 @@
       color: #fef08a;
     }
 
-    /* Baús animados clicáveis */
+    /* Baús clicáveis e animados */
     .trail-chest {
       position: absolute;
       transform: translate(-50%, -50%);
@@ -1606,7 +1606,7 @@
         <div class="stat-pill xp" id="xpStreakBadge">⚡ 155 XP</div>
         <div class="stat-pill" id="streakBadge">🔥 7 dias</div>
         <div class="stat-pill" id="coinsBadge">🪙 150</div>
-        <div class="stat-pill bamboo" id="bambooBadge">🎋 5/5</div>
+        <div class="stat-pill bamboo" id="bambooBadge">🎋 5</div>
       </div>
     </header>
 
@@ -2022,9 +2022,6 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // =========================================================================
-    // 1. APP_CONFIG — Sotaques, Contextos e Frases de Apoio
-    // =========================================================================
     const APP_CONFIG = {
       accents: {
         chile: {
@@ -2090,9 +2087,6 @@
       ]
     };
 
-    // =========================================================================
-    // 2. StorageService & Estado Global
-    // =========================================================================
     const StorageService = {
       get(key, fallback) {
         try {
@@ -2183,9 +2177,6 @@
       playlist: { active: false, paused: false, index: 0, timer: null }
     };
 
-    // =========================================================================
-    // 3. Helpers, Mascote Pandi 3D & Pronúncia Figurada em Português
-    // =========================================================================
     function getPandi3DSvg(animated) {
       const uid = animated ? "stage" : "badge_" + Math.random().toString(36).slice(2, 6);
       const mouthAnim = animated
@@ -2370,14 +2361,14 @@
     function updateTopStats(deltaXp = 0, deltaCoins = 0, deltaBamboo = 0) {
       state.xp = Math.max(0, state.xp + deltaXp);
       state.coins = Math.max(0, state.coins + deltaCoins);
-      state.bamboo = Math.max(0, Math.min(5, state.bamboo + deltaBamboo));
+      state.bamboo = Math.max(0, state.bamboo + deltaBamboo);
       StorageService.setRaw("hl_xp", state.xp);
       StorageService.setRaw("hl_coins", state.coins);
       StorageService.setRaw("hl_bamboo", state.bamboo);
       document.getElementById("xpStreakBadge").textContent = `⚡ ${state.xp} XP`;
       document.getElementById("streakBadge").textContent = `🔥 ${state.streak} dias`;
       document.getElementById("coinsBadge").textContent = `🪙 ${state.coins}`;
-      document.getElementById("bambooBadge").textContent = `🎋 ${state.bamboo}/5`;
+      document.getElementById("bambooBadge").textContent = `🎋 ${state.bamboo}`;
     }
 
     function updateXpBadge(delta) {
@@ -2410,9 +2401,6 @@
       }
     }
 
-    // =========================================================================
-    // 4. SpeechService — Voz Acumulativa (Sem Auto-Envio) + Síntese de Fala
-    // =========================================================================
     const SpeechService = {
       recognition: null,
       voices: [],
@@ -2508,6 +2496,8 @@
         rec.maxAlternatives = 1;
 
         rec.onresult = (event) => {
+          if (!state.micActive) return;
+
           let newFinalChunk = "";
           let currentInterim = "";
 
@@ -2581,9 +2571,11 @@
         } catch {}
       },
 
-      stopAccumulatingMic() {
+      stopAccumulatingMic(discardInterim = false) {
         state.micActive = false;
-        if (state.interimDraft.trim()) {
+        if (discardInterim) {
+          state.interimDraft = "";
+        } else if (state.interimDraft.trim()) {
           const box = document.getElementById("chatInput");
           const merged = [box.value.trim(), state.interimDraft.trim()].filter(Boolean).join(" ");
           box.value = merged;
@@ -2599,9 +2591,6 @@
       }
     };
 
-    // =========================================================================
-    // 5. ConversationEngine — Gemini API + Motor Contextual Local
-    // =========================================================================
     const ConversationEngine = {
       usedKeys: new Set(),
 
@@ -2981,9 +2970,6 @@
       }
     };
 
-    // =========================================================================
-    // 6. UIController — Chat Livre, Trilha, Mapas Mentais, Frases & Caderninho
-    // =========================================================================
     const UIController = {
       currentModalMap: null,
 
@@ -3135,11 +3121,13 @@
         }
 
         if (state.micActive) {
-          SpeechService.stopAccumulatingMic();
+          SpeechService.stopAccumulatingMic(true);
         }
+        SpeechService.lastFinalSegment = "";
         state.committedDraft = "";
         state.interimDraft = "";
         ta.value = "";
+        ta.style.height = "44px";
         autoResizeTextarea();
         this.renderVoiceDraftBanner();
 
@@ -3160,7 +3148,6 @@
         this.renderChat();
         updateXpBadge(15);
 
-        // Avança contador da missão atual da Trilha
         state.trailMissionCount = Math.min(3, state.trailMissionCount + 1);
         const fill = document.getElementById("trailMissionFill");
         const titleEl = document.getElementById("trailMissionTitle");
@@ -3407,7 +3394,7 @@
         state.liveCallActive = false;
         state.liveListeningPaused = false;
         state.livePhase = "idle";
-        SpeechService.stopAccumulatingMic();
+        SpeechService.stopAccumulatingMic(true);
         SpeechService.stopSpeaking();
         this.updateLiveCallUI("idle");
       },
@@ -3951,9 +3938,6 @@
       ta.style.height = Math.min(112, Math.max(44, ta.scrollHeight)) + "px";
     }
 
-    // =========================================================================
-    // 7. Inicialização & Eventos
-    // =========================================================================
     SpeechService.warmUp();
     SpeechService.initRecognition();
     if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
@@ -4012,7 +3996,7 @@
 
     document.getElementById("chatMicBtn").onclick = () => {
       if (state.micActive) {
-        SpeechService.stopAccumulatingMic();
+        SpeechService.stopAccumulatingMic(false);
         showToast("Microfone pausado. Revise o texto e clique em Enviar.");
       } else {
         SpeechService.startAccumulatingMic();
@@ -4057,7 +4041,7 @@
       if (!state.liveCallActive) return;
       state.liveListeningPaused = !state.liveListeningPaused;
       if (state.liveListeningPaused) {
-        SpeechService.stopAccumulatingMic();
+        SpeechService.stopAccumulatingMic(false);
         UIController.updateLiveCallUI("paused");
       } else {
         UIController.updateLiveCallUI("listening");
