@@ -401,7 +401,6 @@
       overflow: visible;
     }
 
-    /* Estado: Ouvindo (anel verde pulsante e orelhas atentas) */
     .video-stage.state-listening .pandi-avatar-ring {
       border-color: #34d399;
       box-shadow: 0 0 0 8px rgba(16, 185, 129, 0.14), 0 0 24px rgba(52, 211, 153, 0.35);
@@ -409,16 +408,15 @@
     }
 
     .video-stage.state-listening .pandi-ear-l {
-      transform-origin: 28px 28px;
+      transform-origin: 30px 30px;
       animation: earWiggleL 1.5s infinite ease-in-out;
     }
 
     .video-stage.state-listening .pandi-ear-r {
-      transform-origin: 92px 28px;
+      transform-origin: 90px 30px;
       animation: earWiggleR 1.5s infinite ease-in-out;
     }
 
-    /* Estado: Pensando (partículas orbitando e inclinação suave) */
     .video-stage.state-thinking .pandi-avatar-ring {
       border-color: #fbbf24;
       box-shadow: 0 0 22px rgba(245, 158, 11, 0.3);
@@ -455,7 +453,6 @@
     .thinking-orbit span:nth-child(2) { bottom: 10px; left: 14px; background: #38bdf8; }
     .thinking-orbit span:nth-child(3) { bottom: 10px; right: 14px; background: #34d399; }
 
-    /* Estado: Falando (boca animada, balanço e ondas sonoras) */
     .video-stage.state-speaking .pandi-avatar-ring {
       border-color: #38bdf8;
       box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.16), 0 0 26px rgba(56, 189, 248, 0.42);
@@ -707,7 +704,7 @@
       font-weight: 800;
     }
 
-    /* ================= COMPOSER DOCK (EXPLICIT SEND + ACCUMULATED VOICE TEXT) ================= */
+    /* ================= COMPOSER DOCK ================= */
     .composer-dock {
       position: fixed;
       left: 50%;
@@ -854,7 +851,7 @@
       flex-shrink: 0;
     }
 
-    /* ================= SECONDARY TABS: MISSÕES, MAPAS, CADERNINHO ================= */
+    /* ================= SECONDARY TABS ================= */
     .std-card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
@@ -1235,7 +1232,6 @@
 
     <!-- ==================== TAB 1 (DEFAULT): 💬 CONVERSA LIVRE ==================== -->
     <main class="view-container active" id="view-chat">
-      <!-- Barra Rápida de Ação da Conversa Livre -->
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(17,24,39,0.9);border:1px solid rgba(167,139,250,0.28);border-radius:13px;padding:8px 11px;flex-wrap:wrap;">
         <span style="font-size:11.5px;font-weight:700;color:#e2e8f0;">💬 Papo Livre • Erros em vermelho</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -1255,11 +1251,10 @@
           <button type="button" class="live-toggle-btn" id="toggleLiveCallBtn">📹 Iniciar Vídeo</button>
         </div>
 
-        <!-- Palco de Vídeo do Pandi -->
         <div class="video-stage state-listening" id="videoStage">
           <div class="video-stage-hud">
             <span class="rec-pill"><span class="rec-pill-dot"></span> AO VIVO • HD</span>
-            <span id="videoAccentTag">🇨🇱 Pandi • Chile</span>
+            <span id="videoAccentTag">📹 Pandi • Chile</span>
             <button type="button" class="mini-pill" id="stageHistoryBtn" style="padding:3px 8px;font-size:10.5px;">📜 Histórico (<span id="callHistoryCountBadge">0</span>)</button>
           </div>
 
@@ -1323,10 +1318,10 @@
       <div class="chat-stream" id="mindmapsHistoryList"></div>
     </main>
 
-    <!-- ==================== TAB 3: 🎯 MISSÕES (APOIO SECUNDÁRIO) ==================== -->
+    <!-- ==================== TAB 3: 🎯 FRASES & MISSÕES ==================== -->
     <main class="view-container" id="view-missions">
       <div class="std-card">
-        <h3>🎯 Frases Práticas de Apoio</h3>
+        <h3>🎯 Frases Práticas &amp; Comparação</h3>
         <p>O foco principal do <strong>HablaLibre</strong> é a Conversa Livre e os Mapas Mentais, mas você também pode ouvir e testar frases rápidas aqui quando quiser.</p>
         <div id="quickMissionsList" style="display:flex;flex-direction:column;gap:8px;"></div>
       </div>
@@ -1362,7 +1357,7 @@
       <div class="chat-stream" id="notebookList"></div>
     </main>
 
-    <!-- ==================== COMPOSER DOCK (ACÚMULO DE VOZ + ENVIO MANUAL) ==================== -->
+    <!-- ==================== COMPOSER DOCK ==================== -->
     <div class="composer-dock visible" id="composerDock">
       <div class="composer-inner">
         <div class="voice-capture-banner" id="voiceCaptureBanner">
@@ -1444,7 +1439,7 @@
   <div class="modal-backdrop" id="apiModal">
     <div class="modal-card">
       <h3>🔑 Chave Gemini API (Opcional no navegador externo)</h3>
-      <p>Na prévia interativa aqui, a conversa livre com IA já funciona diretamente. Se você abrir o arquivo publicado no seu navegador externo e quiser a mesma IA conversacional profunda, cole sua chave do Google AI Studio aqui (ela fica salva só no seu navegador):</p>
+      <p>Se você abrir o arquivo publicado no seu navegador externo e quiser usar a IA conversacional com sua própria chave, cole aqui (ela fica salva apenas no seu navegador):</p>
       <input type="password" class="clean-input" id="apiKeyInput" placeholder="AIza..." />
       <div class="modal-footer">
         <button type="button" class="btn-secondary" id="removeApiBtn">Remover</button>
@@ -1604,11 +1599,9 @@
       featuredMapId: null,
       mindmapSearchQuery: "",
       mindmapAccentFilter: "all",
-      // Acúmulo de fala (nunca envia sozinho após pausas curtas)
       micActive: false,
       committedDraft: "",
       interimDraft: "",
-      // Chamada de vídeo com Pandi
       liveCallActive: false,
       liveListeningPaused: false,
       livePhase: "idle",
@@ -1618,8 +1611,11 @@
     // =========================================================================
     // 3. Helpers, Mascote Pandi 3D & Pronúncia Figurada em Português
     // =========================================================================
-    function getPandi3DSvg(animated = false) {
+    function getPandi3DSvg(animated) {
       const uid = animated ? "stage" : "badge";
+      const mouthAnim = animated
+        ? `<ellipse class="pandi-mouth-talk" cx="60" cy="79" rx="5.5" ry="3.8" fill="#FB7185" opacity="0.9"/>`
+        : "";
       return `
         <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -1648,7 +1644,6 @@
           </defs>
 
           <g class="pandi-head-group" filter="url(#pandiDrop_${uid})">
-            <!-- Orelhas 3D -->
             <g class="pandi-ear-l">
               <circle cx="30" cy="30" r="16" fill="url(#pandiEarGrad_${uid})"/>
               <circle cx="30" cy="30" r="8" fill="#334155" opacity="0.65"/>
@@ -1658,14 +1653,11 @@
               <circle cx="90" cy="30" r="8" fill="#334155" opacity="0.65"/>
             </g>
 
-            <!-- Cabeça 3D -->
             <ellipse cx="60" cy="64" rx="40" ry="36" fill="url(#pandiHeadGrad_${uid})"/>
 
-            <!-- Manchas dos olhos -->
             <ellipse cx="43" cy="58" rx="12.5" ry="15" transform="rotate(-14 43 58)" fill="url(#pandiPatchGrad_${uid})"/>
             <ellipse cx="77" cy="58" rx="12.5" ry="15" transform="rotate(14 77 58)" fill="url(#pandiPatchGrad_${uid})"/>
 
-            <!-- Olhos expressivos com brilho 3D -->
             <circle cx="44" cy="57" r="6.2" fill="#090D16"/>
             <circle cx="76" cy="57" r="6.2" fill="#090D16"/>
             <circle cx="46.2" cy="54.6" r="2.4" fill="#FFFFFF"/>
@@ -1673,20 +1665,16 @@
             <circle cx="42.5" cy="58.8" r="1.1" fill="#38BDF8"/>
             <circle cx="74.5" cy="58.8" r="1.1" fill="#38BDF8"/>
 
-            <!-- Bochechas rosadas suaves -->
             <ellipse cx="34" cy="71" rx="6" ry="3.6" fill="#FB7185" opacity="0.45"/>
             <ellipse cx="86" cy="71" rx="6" ry="3.6" fill="#FB7185" opacity="0.45"/>
 
-            <!-- Focinho & Nariz 3D -->
             <ellipse cx="60" cy="73" rx="14" ry="10.5" fill="#F8FAFC" opacity="0.88"/>
             <ellipse cx="60" cy="69" rx="6.5" ry="4.4" fill="url(#pandiNoseGrad_${uid})"/>
             <ellipse cx="58.2" cy="67.7" rx="2.1" ry="1.1" fill="#CBD5E1" opacity="0.8"/>
 
-            <!-- Boca (animada no estado speaking) -->
             <path d="M53 76.5 Q60 81.5 67 76.5" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-            ${animated ? `<ellipse class="pandi-mouth-talk" cx="60" cy="79" rx="5.5" ry="3.8" fill="#FB7185" opacity="0.9"/>` : ""}
+            ${mouthAnim}
 
-            <!-- Fone de tutor discreto -->
             <path d="M21 56 C21 31, 99 31, 99 56" stroke="#10B981" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="0.85"/>
             <rect x="16" y="51" width="7" height="14" rx="3.5" fill="#10B981"/>
             <rect x="97" y="51" width="7" height="14" rx="3.5" fill="#10B981"/>
@@ -1943,7 +1931,6 @@
             if (!transcript) continue;
 
             if (res.isFinal) {
-              // Evita duplicar exatamente o mesmo trecho final repetido pelo motor
               if (transcript.toLowerCase() !== this.lastFinalSegment.toLowerCase()) {
                 this.lastFinalSegment = transcript;
                 newFinalChunk += (newFinalChunk ? " " : "") + transcript;
@@ -1974,7 +1961,71 @@
         };
 
         rec.onend = () => {
-          // Reinicia automaticamente enquanto o usuário mantiver o microfone ligado,
+          if (state.micActive && (!state.liveCallActive || !state.liveListeningPaused)) {
+            try {
+              rec.start();
+            } catch {}
+          } else {
+            state.micActive = false;
+            state.interimDraft = "";
+            UIController.syncMicButton();
+            UIController.renderVoiceDraftBanner();
+          }
+        };
+
+        this.recognition = rec;
+      },
+
+      startAccumulatingMic() {
+        if (!this.recognition) this.initRecognition();
+        if (!this.recognition) {
+          showToast("Reconhecimento de voz não suportado neste navegador.");
+          return;
+        }
+        this.stopSpeaking();
+        this.lastFinalSegment = "";
+        state.interimDraft = "";
+        state.micActive = true;
+        UIController.syncMicButton();
+        UIController.renderVoiceDraftBanner();
+
+        try {
+          this.recognition.lang = (APP_CONFIG.accents[state.accent] || APP_CONFIG.accents.chile).lang;
+          this.recognition.start();
+        } catch {}
+      },
+
+      stopAccumulatingMic() {
+        state.micActive = false;
+        if (state.interimDraft.trim()) {
+          const box = document.getElementById("chatInput");
+          const merged = [box.value.trim(), state.interimDraft.trim()].filter(Boolean).join(" ");
+          box.value = merged;
+          state.committedDraft = merged;
+          state.interimDraft = "";
+          autoResizeTextarea();
+        }
+        try {
+          if (this.recognition) this.recognition.stop();
+        } catch {}
+        UIController.syncMicButton();
+        UIController.renderVoiceDraftBanner();
+      }
+    };
+
+    // =========================================================================
+    // 5. ConversationEngine — Gemini API + Motor Contextual Local
+    // =========================================================================
+    const ConversationEngine = {
+      usedKeys: new Set(),
+
+      setBadge(mode, text) {
+        const badge = document.getElementById("aiEngineBadge");
+        if (!badge) return;
+        badge.textContent = text;
+        badge.className = "ai-mode-badge" + (mode === "offline" ? " offline" : "");
+      },
+
       detectPortunhol(rawText, accent) {
         const original = String(rawText || "").trim();
         const lower = original.toLowerCase();
@@ -1990,8 +2041,8 @@
           {
             re: /\b(morango|morangos)\b/i,
             wrong: "morango",
-            fixPart: accent === "chile" ? "frutilla" : "frutilla / fresa",
-            es: accent === "chile" ? "Quiero jugo de frutilla, por favor." : "Quiero jugo de frutilla, por favor.",
+            fixPart: "frutilla",
+            es: "Quiero jugo de frutilla, por favor.",
             tip: "No Chile e na Argentina, morango se diz 'frutilla':"
           },
           {
@@ -2006,7 +2057,7 @@
             wrong: lower.includes("ônibus") ? "ônibus" : "onibus",
             fixPart: accent === "chile" ? "micro" : "colectivo",
             es: accent === "chile" ? "¿Dónde tomo la micro para el centro?" : "¿Dónde tomo el colectivo para el centro?",
-            tip: accent === "chile" ? "No Chile ônibus urbano é 'micro' ou 'bus':" : "Na Argentina ônibus urbano é 'colectivo':"
+            tip: accent === "chile" ? "No Chile ônibus urbano é 'micro':" : "Na Argentina ônibus urbano é 'colectivo':"
           },
           {
             re: /\b(tudo bem)\b/i,
@@ -2027,7 +2078,7 @@
             wrong: "troco",
             fixPart: "vuelto",
             es: "¿Tenés vuelto, por favor?",
-            tip: "Troco em espanhol se diz 'vuelto' ou 'cambio':"
+            tip: "Troco em espanhol se diz 'vuelto':"
           },
           {
             re: /\b(obrigado|obrigada)\b/i,
@@ -2044,25 +2095,11 @@
             tip: "Em espanhol não precisa dizer 'eu', use direto 'Quiero':"
           },
           {
-            re: /\b(bom dia|boa tarde|boa noite)\b/i,
-            wrong: lower.includes("bom dia") ? "bom dia" : lower.includes("boa tarde") ? "boa tarde" : "boa noite",
-            fixPart: lower.includes("bom dia") ? "Buenos días" : lower.includes("boa tarde") ? "Buenas tardes" : "Buenas noches",
-            es: lower.includes("bom dia") ? "¡Buenos días! ¿Cómo andás?" : lower.includes("boa tarde") ? "¡Buenas tardes! ¿Cómo andás?" : "¡Buenas noches! ¿Cómo andás?",
-            tip: "Cumprimento em espanhol:"
-          },
-          {
             re: /\b(minha mulher|minha esposa)\b/i,
             wrong: lower.includes("minha mulher") ? "minha mulher" : "minha esposa",
             fixPart: "mi esposa",
             es: "Estoy charlando con mi esposa sobre nuestro viaje.",
             tip: "Para falar 'minha esposa' em espanhol:"
-          },
-          {
-            re: /\b(você|voce|vocês|voces)\b/i,
-            wrong: lower.includes("você") ? "você" : "voce",
-            fixPart: accent === "argentina" ? "vos" : "tú / vos",
-            es: accent === "argentina" ? "¿Y vos cómo andás hoy?" : "¿Y tú cómo estás hoy?",
-            tip: "Em espanhol usamos 'tú' ou 'vos':"
           }
         ];
 
@@ -2511,7 +2548,6 @@
           return;
         }
 
-        // Encerra a escuta ativa do turno atual ao enviar explicitamente
         if (state.micActive) {
           SpeechService.stopAccumulatingMic();
         }
@@ -2576,7 +2612,6 @@
         }
       },
 
-      // -------- Chamada de Vídeo com Pandi & Histórico Escrito Persistente --------
       ensureActiveCallSession() {
         const accLabel = APP_CONFIG.accents[state.accent].label;
         const scenLabel = (APP_CONFIG.scenarios[state.scenario] || APP_CONFIG.scenarios.free).label;
@@ -2712,7 +2747,7 @@
             const box = document.createElement("div");
             box.className = "std-card";
             const turnsHtml = (sess.turns || [])
-              .map((t, tIdx) => {
+              .map((t) => {
                 const who = t.role === "user" ? "🧑 Você" : "🐼 Pandi";
                 const corrHtml = t.correction
                   ? `<div class="correction-box" style="margin-top:5px;">
@@ -2763,7 +2798,6 @@
           .join("\n\n");
       },
 
-      // -------- Mapas Mentais Gerados da Conversa Real --------
       buildMindMapFromConversation() {
         const userTurns = state.messages.filter((m) => m.role === "user").map((m) => m.es);
         const aiTurns = state.messages.filter((m) => m.role === "ai").map((m) => m.es);
@@ -2997,7 +3031,6 @@
                 </div>
               </div>
 
-              <!-- Menu de Três Pontinhos (⋮) -->
               <div class="card-menu-wrap">
                 <button type="button" class="three-dots-btn" aria-label="Opções do mapa mental" title="Mais opções">⋮</button>
                 <div class="card-dropdown-menu ${isMenuOpen ? "open" : ""}">
@@ -3067,7 +3100,6 @@
         });
       },
 
-      // -------- Frases de Apoio (Aba Secundária) --------
       renderQuickMissions() {
         const container = document.getElementById("quickMissionsList");
         container.innerHTML = "";
@@ -3101,7 +3133,6 @@
         });
       },
 
-      // -------- Caderninho & Playlist --------
       renderNotebook() {
         const list = document.getElementById("notebookList");
         document.getElementById("playlistCount").textContent = String(state.notebook.length);
@@ -3299,7 +3330,6 @@
       SpeechService.speak(last ? last.es : APP_CONFIG.accents[state.accent].greeting.es, state.accent);
     };
 
-    // Microfone acumulativo (nunca envia sozinho)
     document.getElementById("chatMicBtn").onclick = () => {
       if (state.micActive) {
         SpeechService.stopAccumulatingMic();
@@ -3321,7 +3351,6 @@
     document.getElementById("chatInput").addEventListener("input", autoResizeTextarea);
     document.getElementById("chatSendBtn").onclick = () => UIController.handleSendChat();
 
-    // Chamada ao vivo eventos
     document.getElementById("toggleLiveCallBtn").onclick = () => {
       if (state.liveCallActive) {
         UIController.stopLiveCall();
@@ -3373,7 +3402,7 @@
     document.getElementById("clearCallHistoryBtn").onclick = () => {
       state.callSessions = [];
       state.activeCallSessionId = null;
-      StorageService.set("hl_call_sessions", []);
+      StorageService.set("hl_call_sessions", state.callSessions);
       UIController.updateCallHistoryBadge();
       UIController.openCallHistoryModal();
       showToast("Histórico de chamadas limpo.");
@@ -3393,7 +3422,6 @@
     };
     document.getElementById("generateMapFromCurrentTabBtn").onclick = () => UIController.finishAndGenerateMindMap();
 
-    // Mapas Mentais filtro e modal
     document.getElementById("mindmapSearchInput").oninput = (e) => {
       state.mindmapSearchQuery = e.target.value;
       UIController.renderMindmapsHistory();
@@ -3418,7 +3446,6 @@
       UIController.switchTab("chat");
     };
 
-    // Caderninho Playlist
     document.getElementById("playlistPlayBtn").onclick = () => UIController.startPlaylist(0);
     document.getElementById("playlistPauseBtn").onclick = () => UIController.pausePlaylist();
     document.getElementById("playlistNextBtn").onclick = () => UIController.nextPlaylistItem();
@@ -3438,12 +3465,10 @@
       ptEl.value = "";
     };
 
-    // Tabs
     document.querySelectorAll(".nav-item").forEach((btn) => {
       btn.onclick = () => UIController.switchTab(btn.dataset.tab);
     });
 
-    // API Modal
     const apiModal = document.getElementById("apiModal");
     document.getElementById("apiKeyBtn").onclick = () => {
       document.getElementById("apiKeyInput").value = state.apiKey;
@@ -3464,7 +3489,6 @@
       showToast("Chave removida.");
     };
 
-    // Render Inicial
     document.getElementById("brandPandiEmblem").innerHTML = getPandi3DSvg(false);
     document.getElementById("pandiStageSvgSlot").innerHTML = getPandi3DSvg(true);
     document.getElementById("welcomePandiSlot").innerHTML = getPandi3DSvg(false);
