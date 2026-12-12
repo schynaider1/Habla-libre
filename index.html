@@ -11,19 +11,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    /* ================= DESIGN TOKENS & BASE ================= */
     :root {
       --bg-deep: #071310;
-      --bg-header: #0d1f1b;
-      --bg-pill: #152b25;
-      --border-soft: rgba(255, 255, 255, 0.12);
-      --gold-light: #fde047;
-      --gold-main: #eab308;
-      --gold-dark: #a16207;
-      --green-light: #4ade80;
-      --green-main: #22c55e;
-      --green-dark: #15803d;
-      --nav-h: 60px;
+      --border-soft: rgba(255, 255, 255, 0.13);
+      --nav-h: 58px;
     }
 
     * {
@@ -35,7 +26,7 @@
     html, body {
       margin: 0;
       padding: 0;
-      background-color: #040b09;
+      background-color: #030907;
       color: #f1f5f9;
       height: 100dvh;
       overflow-x: hidden;
@@ -49,20 +40,20 @@
       display: flex;
       flex-direction: column;
       position: relative;
-      box-shadow: 0 0 40px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 0 42px rgba(0, 0, 0, 0.9);
       border-left: 1px solid rgba(255, 255, 255, 0.06);
       border-right: 1px solid rgba(255, 255, 255, 0.06);
       overflow: hidden;
     }
 
-    /* ================= HEADER GAMIFICADO (COMPACTO) ================= */
+    /* ================= CABEÇALHO GAMIFICADO ================= */
     .top-hud {
-      background: linear-gradient(180deg, #102520 0%, #0b1b17 100%);
+      background: linear-gradient(180deg, #102620 0%, #0a1915 100%);
       border-bottom: 1px solid var(--border-soft);
-      padding: 6px 10px 6px;
+      padding: 6px 10px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
       z-index: 30;
     }
@@ -74,7 +65,6 @@
       gap: 6px;
     }
 
-    /* Avatar clicável do Perfil */
     .profile-trigger {
       display: flex;
       align-items: center;
@@ -90,22 +80,20 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #2b5446, #11261f);
+      background: radial-gradient(circle at 30% 30%, #2d5a4b, #10241e);
       border: 2px solid #4ade80;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
       flex-shrink: 0;
-      position: relative;
     }
 
-    /* Pílula dividida Moedas | Bambus */
     .currency-split-pill {
       display: inline-flex;
       align-items: center;
-      background: rgba(11, 27, 22, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(9, 24, 19, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 999px;
       padding: 3px 10px;
       gap: 8px;
@@ -124,51 +112,50 @@
     .currency-divider {
       width: 1px;
       height: 14px;
-      background: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.28);
     }
 
-    /* Pílulas linha 2 */
     .stat-pill {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: rgba(21, 43, 37, 0.95);
-      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(20, 42, 36, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 999px;
-      padding: 2.5px 8px;
-      font-size: 0.7rem;
+      padding: 2px 8px;
+      font-size: 0.69rem;
       font-weight: 700;
       white-space: nowrap;
     }
 
     .stat-pill.xp {
       color: #fde047;
-      border-color: rgba(250, 204, 21, 0.35);
+      border-color: rgba(250, 204, 21, 0.38);
     }
 
     .stat-pill.streak {
       color: #fdba74;
-      border-color: rgba(251, 146, 60, 0.35);
+      border-color: rgba(251, 146, 60, 0.38);
     }
 
     .country-pill-wrap {
       display: inline-flex;
       align-items: center;
-      background: rgba(21, 43, 37, 0.95);
+      background: rgba(20, 42, 36, 0.96);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 999px;
       padding: 2px 4px 2px 8px;
       gap: 4px;
       flex: 1;
       min-width: 0;
-      max-width: 178px;
+      max-width: 176px;
     }
 
     .country-select {
       background: transparent;
       color: #f8fafc;
       border: none;
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       font-weight: 700;
       outline: none;
       width: 100%;
@@ -202,24 +189,23 @@
       height: 24px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       color: #cbd5e1;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    /* Linha 4 Controles de Áudio/Tradução */
     .ctrl-chip {
-      background: rgba(18, 37, 32, 0.95);
+      background: rgba(17, 36, 31, 0.96);
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: #cbd5e1;
       border-radius: 999px;
-      padding: 2.5px 7px;
-      font-size: 0.65rem;
+      padding: 2px 7px;
+      font-size: 0.64rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -231,11 +217,11 @@
 
     .ctrl-chip.active {
       background: rgba(34, 197, 94, 0.22);
-      border-color: rgba(74, 222, 128, 0.58);
+      border-color: rgba(74, 222, 128, 0.6);
       color: #bbf7d0;
     }
 
-    /* ================= VIEWS CONTAINER ================= */
+    /* ================= VIEWS ================= */
     .views-wrapper {
       flex: 1;
       min-height: 0;
@@ -263,7 +249,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: radial-gradient(ellipse at 50% 18%, #183d31 0%, #0b2019 48%, #05100d 100%);
+      background: radial-gradient(ellipse at 50% 15%, #1c4c3d 0%, #0c221b 48%, #05110d 100%);
       user-select: none;
     }
 
@@ -272,42 +258,42 @@
       top: 6px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 22;
-      background: rgba(11, 28, 23, 0.88);
-      border: 1px solid rgba(74, 222, 128, 0.35);
+      z-index: 24;
+      background: rgba(10, 26, 21, 0.9);
+      border: 1px solid rgba(74, 222, 128, 0.4);
       backdrop-filter: blur(6px);
       padding: 3px 14px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 800;
       color: #ecfdf5;
       white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
     }
 
-    /* Luminárias & Vaga-lumes em cascata */
+    /* ================= LUMINÁRIAS & VAGA-LUMES EM CASCATA ================= */
     .lantern-unit {
       position: absolute;
       transform: translate(-50%, -50%);
-      z-index: 8;
+      z-index: 9;
       pointer-events: none;
     }
 
     .lantern-glow {
       position: absolute;
-      width: 68px;
-      height: 68px;
+      width: 74px;
+      height: 74px;
       left: 50%;
       top: 52%;
       transform: translate(-50%, -50%);
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(253, 224, 71, 0.42) 0%, rgba(245, 158, 11, 0.14) 50%, rgba(245, 158, 11, 0) 75%);
+      background: radial-gradient(circle, rgba(253, 224, 71, 0.48) 0%, rgba(245, 158, 11, 0.16) 52%, rgba(245, 158, 11, 0) 76%);
       animation: lanternBreath 3s ease-in-out infinite alternate;
     }
 
     @keyframes lanternBreath {
-      0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.7; }
-      100% { transform: translate(-50%, -50%) scale(1.16); opacity: 1; }
+      0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.72; }
+      100% { transform: translate(-50%, -50%) scale(1.18); opacity: 1; }
     }
 
     .cascade-firefly {
@@ -316,25 +302,25 @@
       height: 5px;
       border-radius: 50%;
       background: radial-gradient(circle, #fef9c3 0%, #facc15 65%, transparent 100%);
-      box-shadow: 0 0 8px 2px rgba(250, 204, 21, 0.85);
+      box-shadow: 0 0 8px 2px rgba(250, 204, 21, 0.9);
       pointer-events: none;
-      z-index: 9;
-      animation: fireflyCascade var(--dur, 4.5s) ease-in-out infinite;
+      z-index: 10;
+      animation: fireflyOrbit var(--dur, 4.4s) ease-in-out infinite;
       animation-delay: var(--delay, 0s);
     }
 
-    @keyframes fireflyCascade {
-      0% { transform: translate(0px, 0px) scale(0.7); opacity: 0.3; }
-      30% { transform: translate(var(--dx1, 14px), var(--dy1, -10px)) scale(1.2); opacity: 1; }
-      65% { transform: translate(var(--dx2, -8px), var(--dy2, -20px)) scale(0.9); opacity: 0.75; }
-      100% { transform: translate(0px, 0px) scale(0.7); opacity: 0.3; }
+    @keyframes fireflyOrbit {
+      0% { transform: translate(0px, 0px) scale(0.75); opacity: 0.35; }
+      30% { transform: translate(var(--dx1, 14px), var(--dy1, -10px)) scale(1.25); opacity: 1; }
+      65% { transform: translate(var(--dx2, -10px), var(--dy2, -18px)) scale(0.95); opacity: 0.8; }
+      100% { transform: translate(0px, 0px) scale(0.75); opacity: 0.35; }
     }
 
-    /* ================= DISCOS DE ETAPA EM PERSPECTIVA ================= */
+    /* ================= DISCOS DAS 6 ETAPAS EM PERSPECTIVA ================= */
     .stage-node {
       position: absolute;
       transform: translate(-50%, -50%);
-      z-index: 12;
+      z-index: 14;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -347,7 +333,7 @@
     .disc-wrapper {
       position: relative;
       width: 64px;
-      height: 40px;
+      height: 38px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -355,17 +341,17 @@
     }
 
     .stage-node:active .disc-wrapper {
-      transform: translateY(2px) scale(0.97);
+      transform: translateY(2px) scale(0.96);
     }
 
     .disc-3d {
       width: 60px;
-      height: 36px;
+      height: 35px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      transform: perspective(180px) rotateX(34deg);
+      transform: perspective(170px) rotateX(34deg);
       position: relative;
     }
 
@@ -373,19 +359,19 @@
     .stage-node.completed .disc-3d {
       background: radial-gradient(circle at 35% 30%, #4ade80 0%, #16a34a 68%, #14532d 100%);
       border: 3px solid #facc15;
-      box-shadow: 0 5px 0 #854d0e, 0 8px 14px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 5px 0 #854d0e, 0 8px 14px rgba(0, 0, 0, 0.7);
     }
 
     /* Etapa Atual Ativa */
     .stage-node.current .disc-3d {
       background: radial-gradient(circle at 35% 30%, #fef08a 0%, #eab308 65%, #a16207 100%);
       border: 3px solid #ffffff;
-      box-shadow: 0 5px 0 #713f12, 0 0 22px rgba(250, 204, 21, 0.85);
+      box-shadow: 0 5px 0 #713f12, 0 0 22px rgba(250, 204, 21, 0.9);
       animation: activeDiscPulse 2s ease-in-out infinite;
     }
 
     @keyframes activeDiscPulse {
-      0%, 100% { box-shadow: 0 5px 0 #713f12, 0 0 16px rgba(250, 204, 21, 0.7); }
+      0%, 100% { box-shadow: 0 5px 0 #713f12, 0 0 16px rgba(250, 204, 21, 0.75); }
       50% { box-shadow: 0 5px 0 #713f12, 0 0 28px rgba(253, 224, 71, 1); }
     }
 
@@ -393,8 +379,8 @@
     .stage-node.locked .disc-3d {
       background: radial-gradient(circle at 35% 30%, #64748b 0%, #334155 70%, #1e293b 100%);
       border: 2.5px solid #94a3b8;
-      box-shadow: 0 4px 0 #0f172a, 0 7px 12px rgba(0, 0, 0, 0.6);
-      opacity: 0.92;
+      box-shadow: 0 4px 0 #0f172a, 0 7px 12px rgba(0, 0, 0, 0.65);
+      opacity: 0.94;
     }
 
     /* Selo circular verde com ✓ na borda superior direita */
@@ -413,30 +399,30 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
       z-index: 4;
     }
 
     .stars-row {
       display: flex;
       gap: 1px;
-      margin-top: -5px;
+      margin-top: -4px;
       z-index: 3;
-      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8));
-      font-size: 0.66rem;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85));
+      font-size: 0.64rem;
     }
 
     .stage-pill-label {
-      background: rgba(9, 22, 18, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(8, 21, 17, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       color: #f8fafc;
-      font-size: 0.64rem;
+      font-size: 0.63rem;
       font-weight: 800;
       padding: 1.5px 8px;
       border-radius: 999px;
       white-space: nowrap;
       margin-top: 1px;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.65);
     }
 
     .stage-node.current .stage-pill-label {
@@ -446,10 +432,10 @@
     }
 
     .stage-sub-pill {
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(15, 23, 42, 0.94);
       border: 1px solid rgba(250, 204, 21, 0.45);
       color: #fde047;
-      font-size: 0.57rem;
+      font-size: 0.56rem;
       font-weight: 800;
       padding: 1px 6px;
       border-radius: 999px;
@@ -461,9 +447,9 @@
     .temple-node {
       position: absolute;
       top: 13.5%;
-      left: 58%;
+      left: 59%;
       transform: translate(-50%, -50%);
-      z-index: 11;
+      z-index: 13;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -476,14 +462,8 @@
     .temple-medal-float {
       margin-bottom: -14px;
       z-index: 4;
-      filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.85));
+      filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.9));
       animation: medalFloat 2.6s ease-in-out infinite;
-      transition: opacity 0.3s ease, filter 0.3s ease;
-    }
-
-    .temple-medal-float.pending {
-      opacity: 0.45;
-      filter: grayscale(0.65);
     }
 
     @keyframes medalFloat {
@@ -492,28 +472,28 @@
     }
 
     .temple-label {
-      background: rgba(10, 25, 20, 0.94);
-      border: 1px solid rgba(250, 204, 21, 0.55);
+      background: rgba(10, 25, 20, 0.95);
+      border: 1px solid rgba(250, 204, 21, 0.6);
       color: #fef08a;
-      font-size: 0.63rem;
+      font-size: 0.62rem;
       font-weight: 800;
       padding: 2px 9px;
       border-radius: 999px;
       white-space: nowrap;
       margin-top: -3px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
     }
 
     /* ================= BAÚS DE TESOURO ================= */
     .treasure-chest-btn {
       position: absolute;
       transform: translate(-50%, -50%);
-      z-index: 11;
+      z-index: 12;
       background: transparent;
       border: none;
       padding: 0;
       cursor: pointer;
-      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.7));
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.75));
       transition: transform 0.15s ease;
     }
 
@@ -522,7 +502,7 @@
     }
 
     .treasure-chest-btn.opened {
-      opacity: 0.55;
+      opacity: 0.52;
       filter: grayscale(0.5);
     }
 
@@ -547,7 +527,7 @@
       padding: 3px 9px;
       border-radius: 10px;
       white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
       margin-bottom: 1px;
       border: 1px solid rgba(15, 23, 42, 0.15);
     }
@@ -565,7 +545,7 @@
 
     .panda-hero-bob {
       animation: pandaHeroBob 2.2s ease-in-out infinite;
-      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.65));
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.7));
     }
 
     @keyframes pandaHeroBob {
@@ -578,14 +558,14 @@
       position: absolute;
       right: 8px;
       bottom: 24%;
-      width: 172px;
-      background: rgba(12, 28, 24, 0.93);
-      border: 1px solid rgba(148, 163, 184, 0.35);
+      width: 170px;
+      background: rgba(11, 27, 23, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.38);
       backdrop-filter: blur(8px);
       border-radius: 11px;
       padding: 7px 9px;
       z-index: 19;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.75);
     }
 
     .floating-mission-card::before {
@@ -596,14 +576,14 @@
       transform: translateY(-50%);
       border-width: 6px 6px 6px 0;
       border-style: solid;
-      border-color: transparent rgba(12, 28, 24, 0.93) transparent transparent;
+      border-color: transparent rgba(11, 27, 23, 0.94) transparent transparent;
     }
 
     /* ================= GAVETA DE DICA RÁPIDA ANTES DE PRATICAR ================= */
     .stage-tip-modal {
       position: absolute;
       inset: 0;
-      background: rgba(3, 10, 8, 0.78);
+      background: rgba(3, 10, 8, 0.8);
       backdrop-filter: blur(4px);
       z-index: 40;
       display: none;
@@ -619,20 +599,20 @@
     .stage-tip-sheet {
       width: 100%;
       background: linear-gradient(180deg, #122922 0%, #0b1b16 100%);
-      border: 1px solid rgba(74, 222, 128, 0.4);
+      border: 1px solid rgba(74, 222, 128, 0.42);
       border-radius: 16px;
       padding: 14px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.88);
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    /* ================= MODAL DE PERFIL & CONFIGURAÇÕES ================= */
+    /* ================= MODAIS DE PERFIL & CONFIGURAÇÕES ================= */
     .overlay-modal {
       position: fixed;
       inset: 0;
-      background: rgba(2, 8, 6, 0.82);
+      background: rgba(2, 8, 6, 0.84);
       backdrop-filter: blur(5px);
       z-index: 60;
       display: none;
@@ -649,10 +629,10 @@
       width: 100%;
       max-width: 420px;
       background: #0f231d;
-      border: 1px solid rgba(74, 222, 128, 0.35);
+      border: 1px solid rgba(74, 222, 128, 0.38);
       border-radius: 18px;
       padding: 16px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.88);
       max-height: 85dvh;
       overflow-y: auto;
     }
@@ -666,7 +646,7 @@
       width: 100%;
       max-width: 480px;
       height: var(--nav-h);
-      background: rgba(10, 23, 19, 0.97);
+      background: rgba(10, 23, 19, 0.98);
       border-top: 1px solid rgba(255, 255, 255, 0.12);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -683,7 +663,7 @@
       align-items: center;
       justify-content: center;
       gap: 2px;
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 700;
       cursor: pointer;
       position: relative;
@@ -717,8 +697,8 @@
 
     .correction-highlight {
       color: #fca5a5;
-      background: rgba(239, 68, 68, 0.2);
-      border: 1px solid rgba(248, 113, 113, 0.45);
+      background: rgba(239, 68, 68, 0.22);
+      border: 1px solid rgba(248, 113, 113, 0.5);
       border-radius: 8px;
       padding: 5px 8px;
       font-size: 0.74rem;
@@ -845,12 +825,12 @@
 
       <!-- Linha 3: Missões diárias: 0/3 | ● Voz pronta -->
       <div class="hud-row" style="padding: 0 2px;">
-        <button type="button" id="missionToggleBtn" style="background:transparent; border:none; padding:0; color:#e2e8f0; font-size:0.69rem; font-weight:700; display:inline-flex; align-items:center; gap:4px; cursor:pointer;">
+        <button type="button" id="missionToggleBtn" style="background:transparent; border:none; padding:0; color:#e2e8f0; font-size:0.68rem; font-weight:700; display:inline-flex; align-items:center; gap:4px; cursor:pointer;">
           <span>🎯</span>
           <span>Missões diárias: <strong id="missionCountText" style="color:#fde047;">0/3</strong></span>
         </button>
 
-        <span id="voiceReadyBadge" style="display:inline-flex; align-items:center; gap:4px; background:rgba(20,83,45,0.75); border:1px solid rgba(74,222,128,0.4); color:#bbf7d0; font-size:0.64rem; font-weight:700; padding:1.5px 8px; border-radius:999px;">
+        <span style="display:inline-flex; align-items:center; gap:4px; background:rgba(20,83,45,0.78); border:1px solid rgba(74,222,128,0.42); color:#bbf7d0; font-size:0.63rem; font-weight:700; padding:1.5px 8px; border-radius:999px;">
           <span style="width:6px; height:6px; border-radius:50%; background:#4ade80; display:inline-block;"></span>
           Voz pronta
         </span>
@@ -867,107 +847,175 @@
 
     <!-- ==================== CONTEÚDO DAS ABAS ==================== -->
     <main class="views-wrapper">
-      <!-- ABA 1: TRILHA DA FLORESTA NOTURNA -->
+      <!-- ABA 1: TRILHA DA FLORESTA NOTURNA (TODOS OS ELEMENTOS JÁ RENDERIZADOS NO HTML) -->
       <section class="view-section active" id="view-trilha">
         <div class="trail-stage" id="trailStage">
           <div class="trail-banner-pill" id="trailBannerTitle">Trilha da Floresta • Nível 1</div>
 
-          <!-- Cenário SVG ilustrado multicamadas: Bambus, Riacho, Pontes e Caminho de Pedras em S -->
+          <!-- Cenário SVG ilustrado multicamadas: Bambus, Pedras, Riacho, Pontes e Caminho em S -->
           <svg viewBox="0 0 360 560" preserveAspectRatio="none" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1;" aria-hidden="true">
             <defs>
               <linearGradient id="skyMist" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#1d4d3e" stop-opacity="0.72"/>
-                <stop offset="45%" stop-color="#0d2820" stop-opacity="0.88"/>
-                <stop offset="100%" stop-color="#061410" stop-opacity="1"/>
+                <stop offset="0%" stop-color="#225947" stop-opacity="0.78"/>
+                <stop offset="45%" stop-color="#0d2920" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#05120e" stop-opacity="1"/>
               </linearGradient>
               <linearGradient id="riverGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
-                <stop offset="50%" stop-color="#0284c7" stop-opacity="0.58"/>
-                <stop offset="100%" stop-color="#0c4a6e" stop-opacity="0.7"/>
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.5"/>
+                <stop offset="50%" stop-color="#0284c7" stop-opacity="0.65"/>
+                <stop offset="100%" stop-color="#0c4a6e" stop-opacity="0.78"/>
               </linearGradient>
               <linearGradient id="dirtTrail" x1="0" y1="1" x2="0" y2="0">
-                <stop offset="0%" stop-color="#785a3c"/>
-                <stop offset="55%" stop-color="#5c442d"/>
-                <stop offset="100%" stop-color="#433222"/>
+                <stop offset="0%" stop-color="#856544"/>
+                <stop offset="55%" stop-color="#634a31"/>
+                <stop offset="100%" stop-color="#473524"/>
               </linearGradient>
             </defs>
 
             <rect width="360" height="560" fill="url(#skyMist)"/>
-            <path d="M0 165 Q95 115 190 155 T360 140 L360 560 L0 560 Z" fill="#091d17"/>
-            <path d="M0 245 Q130 205 245 245 T360 230 L360 560 L0 560 Z" fill="#0c251d"/>
+            <!-- Colinas e vegetação em camadas -->
+            <path d="M0 155 Q95 105 190 148 T360 132 L360 560 L0 560 Z" fill="#091f18"/>
+            <path d="M0 240 Q130 198 245 240 T360 225 L360 560 L0 560 Z" fill="#0d2820"/>
+            <path d="M0 360 Q115 320 230 355 T360 340 L360 560 L0 560 Z" fill="#091d17"/>
 
-            <!-- Riacho azul noturno -->
-            <path d="M-10 215 Q85 225 135 268 T265 340 T370 390 L370 422 Q250 375 195 335 T85 255 L-10 245 Z" fill="url(#riverGrad)"/>
-            <path d="M68 205 Q78 232 72 252 M78 208 Q88 234 82 254" stroke="#bae6fd" stroke-width="2" stroke-opacity="0.55" fill="none"/>
+            <!-- Cachoeira e riacho azul noturno -->
+            <path d="M-10 212 Q85 224 138 268 T268 340 T370 392 L370 426 Q250 378 195 335 T85 256 L-10 246 Z" fill="url(#riverGrad)"/>
+            <path d="M66 202 Q76 232 70 254 M76 205 Q86 234 80 256 M85 210 Q94 236 88 258" stroke="#bae6fd" stroke-width="2" stroke-opacity="0.62" fill="none"/>
 
             <!-- Caminho sinuoso em S -->
             <path
-              d="M 152 535 C 165 495, 248 485, 246 446 C 244 405, 118 398, 115 352 C 112 308, 248 295, 245 252 C 242 212, 130 205, 132 165 C 134 132, 195 120, 208 96"
+              d="M 152 536 C 165 495, 248 485, 246 446 C 244 405, 118 398, 115 352 C 112 308, 248 295, 245 252 C 242 212, 130 205, 132 165 C 134 132, 195 120, 210 95"
               fill="none"
               stroke="url(#dirtTrail)"
-              stroke-width="34"
+              stroke-width="36"
               stroke-linecap="round"
             />
-            <!-- Pedras no caminho -->
-            <ellipse cx="164" cy="512" rx="14" ry="7" fill="#94a3b8" opacity="0.55"/>
-            <ellipse cx="205" cy="492" rx="15" ry="7" fill="#cbd5e1" opacity="0.48"/>
-            <ellipse cx="222" cy="414" rx="14" ry="6.5" fill="#94a3b8" opacity="0.5"/>
-            <ellipse cx="152" cy="322" rx="13" ry="6" fill="#cbd5e1" opacity="0.45"/>
-            <ellipse cx="212" cy="285" rx="13" ry="6" fill="#94a3b8" opacity="0.48"/>
-            <ellipse cx="174" cy="192" rx="12" ry="5.5" fill="#cbd5e1" opacity="0.42"/>
-            <ellipse cx="162" cy="134" rx="11" ry="5" fill="#94a3b8" opacity="0.45"/>
+            <!-- Lajes de pedra ao longo da trilha -->
+            <ellipse cx="164" cy="512" rx="15" ry="7.5" fill="#94a3b8" opacity="0.58"/>
+            <ellipse cx="205" cy="492" rx="16" ry="7.5" fill="#cbd5e1" opacity="0.52"/>
+            <ellipse cx="222" cy="414" rx="15" ry="7" fill="#94a3b8" opacity="0.55"/>
+            <ellipse cx="152" cy="322" rx="14" ry="6.5" fill="#cbd5e1" opacity="0.48"/>
+            <ellipse cx="212" cy="285" rx="14" ry="6.5" fill="#94a3b8" opacity="0.5"/>
+            <ellipse cx="174" cy="192" rx="13" ry="6" fill="#cbd5e1" opacity="0.45"/>
+            <ellipse cx="162" cy="134" rx="12" ry="5.5" fill="#94a3b8" opacity="0.48"/>
+
+            <!-- Rochas com musgo -->
+            <path d="M35 455 Q58 430 85 452 Q95 470 72 478 L32 476 Z" fill="#1e293b"/>
+            <path d="M40 452 Q58 434 80 449" stroke="#22c55e" stroke-width="3" stroke-opacity="0.45" fill="none"/>
+            <path d="M275 305 Q300 282 325 302 Q332 318 310 326 L272 322 Z" fill="#1e293b"/>
 
             <!-- Ponte de madeira inferior -->
             <g transform="translate(132, 376) rotate(-14)">
-              <rect x="0" y="0" width="52" height="24" rx="4" fill="#78350f" stroke="#451a03" stroke-width="1.5"/>
-              <line x1="10" y1="0" x2="10" y2="24" stroke="#451a03" stroke-width="1.5"/>
-              <line x1="21" y1="0" x2="21" y2="24" stroke="#451a03" stroke-width="1.5"/>
-              <line x1="32" y1="0" x2="32" y2="24" stroke="#451a03" stroke-width="1.5"/>
-              <line x1="43" y1="0" x2="43" y2="24" stroke="#451a03" stroke-width="1.5"/>
-              <line x1="0" y1="2" x2="52" y2="2" stroke="#b45309" stroke-width="2.5"/>
-              <line x1="0" y1="22" x2="52" y2="22" stroke="#b45309" stroke-width="2.5"/>
+              <rect x="0" y="0" width="54" height="24" rx="4" fill="#78350f" stroke="#451a03" stroke-width="1.5"/>
+              <line x1="11" y1="0" x2="11" y2="24" stroke="#451a03" stroke-width="1.5"/>
+              <line x1="22" y1="0" x2="22" y2="24" stroke="#451a03" stroke-width="1.5"/>
+              <line x1="33" y1="0" x2="33" y2="24" stroke="#451a03" stroke-width="1.5"/>
+              <line x1="44" y1="0" x2="44" y2="24" stroke="#451a03" stroke-width="1.5"/>
+              <line x1="0" y1="2" x2="54" y2="2" stroke="#d97706" stroke-width="2.5"/>
+              <line x1="0" y1="22" x2="54" y2="22" stroke="#d97706" stroke-width="2.5"/>
             </g>
 
             <!-- Ponte de madeira superior -->
             <g transform="translate(148, 232) rotate(-12)">
-              <rect x="0" y="0" width="48" height="22" rx="4" fill="#78350f" stroke="#451a03" stroke-width="1.5"/>
+              <rect x="0" y="0" width="50" height="22" rx="4" fill="#78350f" stroke="#451a03" stroke-width="1.5"/>
               <line x1="10" y1="0" x2="10" y2="22" stroke="#451a03" stroke-width="1.5"/>
               <line x1="20" y1="0" x2="20" y2="22" stroke="#451a03" stroke-width="1.5"/>
               <line x1="30" y1="0" x2="30" y2="22" stroke="#451a03" stroke-width="1.5"/>
               <line x1="40" y1="0" x2="40" y2="22" stroke="#451a03" stroke-width="1.5"/>
-              <line x1="0" y1="2" x2="48" y2="2" stroke="#b45309" stroke-width="2.2"/>
-              <line x1="0" y1="20" x2="48" y2="20" stroke="#b45309" stroke-width="2.2"/>
+              <line x1="0" y1="2" x2="50" y2="2" stroke="#d97706" stroke-width="2.2"/>
+              <line x1="0" y1="20" x2="50" y2="20" stroke="#d97706" stroke-width="2.2"/>
             </g>
 
-            <!-- Colmos de bambu laterais -->
-            <g opacity="0.88">
-              <rect x="8" y="0" width="9" height="560" fill="#14532d"/>
-              <rect x="22" y="0" width="7" height="560" fill="#166534"/>
-              <rect x="34" y="40" width="6" height="520" fill="#0f3d22"/>
-              <line x1="8" y1="90" x2="17" y2="90" stroke="#052e16" stroke-width="2"/>
-              <line x1="8" y1="210" x2="17" y2="210" stroke="#052e16" stroke-width="2"/>
-              <line x1="8" y1="340" x2="17" y2="340" stroke="#052e16" stroke-width="2"/>
-              <line x1="22" y1="145" x2="29" y2="145" stroke="#052e16" stroke-width="2"/>
-              <line x1="22" y1="285" x2="29" y2="285" stroke="#052e16" stroke-width="2"/>
+            <!-- Colmos de bambu laterais com nós e folhas -->
+            <g opacity="0.92">
+              <rect x="6" y="0" width="10" height="560" fill="#14532d"/>
+              <rect x="21" y="0" width="7" height="560" fill="#166534"/>
+              <rect x="33" y="35" width="6" height="525" fill="#0f3d22"/>
+              <line x1="6" y1="88" x2="16" y2="88" stroke="#052e16" stroke-width="2"/>
+              <line x1="6" y1="208" x2="16" y2="208" stroke="#052e16" stroke-width="2"/>
+              <line x1="6" y1="338" x2="16" y2="338" stroke="#052e16" stroke-width="2"/>
+              <line x1="21" y1="145" x2="28" y2="145" stroke="#052e16" stroke-width="2"/>
+              <line x1="21" y1="285" x2="28" y2="285" stroke="#052e16" stroke-width="2"/>
+              <path d="M16 120 Q36 112 44 124 Q30 128 16 120 Z" fill="#22c55e" opacity="0.5"/>
+              <path d="M28 240 Q48 232 56 244 Q42 248 28 240 Z" fill="#22c55e" opacity="0.45"/>
 
-              <rect x="342" y="0" width="10" height="560" fill="#14532d"/>
-              <rect x="329" y="0" width="7" height="560" fill="#166534"/>
-              <rect x="318" y="60" width="6" height="500" fill="#0f3d22"/>
-              <line x1="342" y1="110" x2="352" y2="110" stroke="#052e16" stroke-width="2"/>
-              <line x1="342" y1="245" x2="352" y2="245" stroke="#052e16" stroke-width="2"/>
-              <line x1="342" y1="380" x2="352" y2="380" stroke="#052e16" stroke-width="2"/>
-              <line x1="329" y1="175" x2="336" y2="175" stroke="#052e16" stroke-width="2"/>
+              <rect x="343" y="0" width="10" height="560" fill="#14532d"/>
+              <rect x="330" y="0" width="7" height="560" fill="#166534"/>
+              <rect x="319" y="55" width="6" height="505" fill="#0f3d22"/>
+              <line x1="343" y1="110" x2="353" y2="110" stroke="#052e16" stroke-width="2"/>
+              <line x1="343" y1="245" x2="353" y2="245" stroke="#052e16" stroke-width="2"/>
+              <line x1="343" y1="380" x2="353" y2="380" stroke="#052e16" stroke-width="2"/>
+              <line x1="330" y1="175" x2="337" y2="175" stroke="#052e16" stroke-width="2"/>
+              <path d="M343 150 Q322 142 314 154 Q328 158 343 150 Z" fill="#22c55e" opacity="0.5"/>
+              <path d="M330 295 Q310 287 302 299 Q316 303 330 295 Z" fill="#22c55e" opacity="0.45"/>
             </g>
 
-            <!-- Folhagens inferiores -->
-            <path d="M0 560 L0 480 Q45 505 75 560 Z" fill="#061a13"/>
-            <path d="M360 560 L360 475 Q310 505 280 560 Z" fill="#061a13"/>
+            <!-- Folhagens na base -->
+            <path d="M0 560 L0 475 Q48 502 80 560 Z" fill="#061a13"/>
+            <path d="M360 560 L360 472 Q308 502 276 560 Z" fill="#061a13"/>
           </svg>
 
-          <!-- Camada de Luminárias e Vaga-lumes orbitando em cascata -->
-          <div id="lanternsLayer"></div>
+          <!-- ==================== 4 LUMINÁRIAS + VAGA-LUMES EM CASCATA ==================== -->
+          <!-- Luminária 1 (Esquerda Meio) -->
+          <div class="lantern-unit" style="left: 22%; top: 48%;">
+            <div class="lantern-glow"></div>
+            <svg width="28" height="42" viewBox="0 0 36 52" aria-hidden="true">
+              <line x1="18" y1="0" x2="18" y2="9" stroke="#14532d" stroke-width="2"/>
+              <rect x="10" y="9" width="16" height="24" rx="7" fill="#fbbf24" stroke="#fef08a" stroke-width="1.5"/>
+              <line x1="10" y1="16" x2="26" y2="16" stroke="#d97706" stroke-width="1.1"/>
+              <line x1="10" y1="24" x2="26" y2="24" stroke="#d97706" stroke-width="1.1"/>
+              <rect x="13" y="33" width="10" height="3" rx="1" fill="#78350f"/>
+              <line x1="18" y1="36" x2="18" y2="43" stroke="#f59e0b" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="cascade-firefly" style="left: 25%; top: 46%; --dx1: 12px; --dy1: -9px; --dx2: -8px; --dy2: -17px; --dur: 4.1s; --delay: 0s;"></span>
+          <span class="cascade-firefly" style="left: 19%; top: 50%; --dx1: -10px; --dy1: -11px; --dx2: 9px; --dy2: -19px; --dur: 4.8s; --delay: -1.4s;"></span>
+          <span class="cascade-firefly" style="left: 23%; top: 52%; --dx1: 14px; --dy1: -6px; --dx2: -6px; --dy2: -15px; --dur: 5.2s; --delay: -2.6s;"></span>
 
-          <!-- Templo da Fluência + Medalha Dourada com Duas Fitas Verdes -->
+          <!-- Luminária 2 (Direita Meio) -->
+          <div class="lantern-unit" style="left: 78%; top: 42%;">
+            <div class="lantern-glow"></div>
+            <svg width="28" height="42" viewBox="0 0 36 52" aria-hidden="true">
+              <line x1="18" y1="0" x2="18" y2="9" stroke="#14532d" stroke-width="2"/>
+              <rect x="10" y="9" width="16" height="24" rx="7" fill="#fbbf24" stroke="#fef08a" stroke-width="1.5"/>
+              <line x1="10" y1="16" x2="26" y2="16" stroke="#d97706" stroke-width="1.1"/>
+              <line x1="10" y1="24" x2="26" y2="24" stroke="#d97706" stroke-width="1.1"/>
+              <rect x="13" y="33" width="10" height="3" rx="1" fill="#78350f"/>
+              <line x1="18" y1="36" x2="18" y2="43" stroke="#f59e0b" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="cascade-firefly" style="left: 75%; top: 40%; --dx1: -12px; --dy1: -10px; --dx2: 8px; --dy2: -18px; --dur: 4.3s; --delay: -0.6s;"></span>
+          <span class="cascade-firefly" style="left: 81%; top: 44%; --dx1: 10px; --dy1: -8px; --dx2: -9px; --dy2: -16px; --dur: 4.9s; --delay: -1.9s;"></span>
+
+          <!-- Luminária 3 (Esquerda Topo) -->
+          <div class="lantern-unit" style="left: 26%; top: 23%;">
+            <div class="lantern-glow"></div>
+            <svg width="26" height="38" viewBox="0 0 36 52" aria-hidden="true">
+              <line x1="18" y1="0" x2="18" y2="9" stroke="#14532d" stroke-width="2"/>
+              <rect x="10" y="9" width="16" height="24" rx="7" fill="#fbbf24" stroke="#fef08a" stroke-width="1.5"/>
+              <line x1="10" y1="16" x2="26" y2="16" stroke="#d97706" stroke-width="1.1"/>
+              <line x1="10" y1="24" x2="26" y2="24" stroke="#d97706" stroke-width="1.1"/>
+              <rect x="13" y="33" width="10" height="3" rx="1" fill="#78350f"/>
+            </svg>
+          </div>
+          <span class="cascade-firefly" style="left: 29%; top: 21%; --dx1: 11px; --dy1: -9px; --dx2: -7px; --dy2: -16px; --dur: 4.5s; --delay: -0.9s;"></span>
+          <span class="cascade-firefly" style="left: 23%; top: 25%; --dx1: -9px; --dy1: -11px; --dx2: 8px; --dy2: -17px; --dur: 5.1s; --delay: -2.2s;"></span>
+
+          <!-- Luminária 4 (Direita Topo) -->
+          <div class="lantern-unit" style="left: 75%; top: 19%;">
+            <div class="lantern-glow"></div>
+            <svg width="26" height="38" viewBox="0 0 36 52" aria-hidden="true">
+              <line x1="18" y1="0" x2="18" y2="9" stroke="#14532d" stroke-width="2"/>
+              <rect x="10" y="9" width="16" height="24" rx="7" fill="#fbbf24" stroke="#fef08a" stroke-width="1.5"/>
+              <line x1="10" y1="16" x2="26" y2="16" stroke="#d97706" stroke-width="1.1"/>
+              <line x1="10" y1="24" x2="26" y2="24" stroke="#d97706" stroke-width="1.1"/>
+              <rect x="13" y="33" width="10" height="3" rx="1" fill="#78350f"/>
+            </svg>
+          </div>
+          <span class="cascade-firefly" style="left: 72%; top: 18%; --dx1: -11px; --dy1: -8px; --dx2: 7px; --dy2: -15px; --dur: 4.2s; --delay: -1.1s;"></span>
+          <span class="cascade-firefly" style="left: 78%; top: 21%; --dx1: 9px; --dy1: -10px; --dx2: -8px; --dy2: -16px; --dur: 4.7s; --delay: -2.4s;"></span>
+
+          <!-- ==================== TEMPLO DA FLUÊNCIA + MEDALHA COM DUAS FITAS VERDES ==================== -->
           <button type="button" class="temple-node" id="templeNodeBtn" title="Templo da Fluência">
             <div class="temple-medal-float" id="templeMedalVisual">
               <svg width="44" height="52" viewBox="0 0 64 76" aria-hidden="true">
@@ -981,7 +1029,7 @@
             <svg width="86" height="54" viewBox="0 0 120 76" aria-hidden="true">
               <rect x="26" y="64" width="68" height="8" rx="2" fill="#475569"/>
               <rect x="34" y="36" width="52" height="28" fill="#78350f"/>
-              <rect x="46" y="42" width="28" height="22" rx="2" fill="#fde047" opacity="0.85"/>
+              <rect x="46" y="42" width="28" height="22" rx="2" fill="#fde047" opacity="0.88"/>
               <line x1="38" y1="36" x2="38" y2="64" stroke="#b91c1c" stroke-width="4"/>
               <line x1="82" y1="36" x2="82" y2="64" stroke="#b91c1c" stroke-width="4"/>
               <path d="M12 38 Q60 14 108 38 L94 42 Q60 28 26 42 Z" fill="#15803d" stroke="#86efac" stroke-width="1.2"/>
@@ -990,13 +1038,131 @@
             <span class="temple-label" id="templeLabelText">Templo da Fluência</span>
           </button>
 
-          <!-- Contêiner dinâmico dos Discos das 6 Etapas e Baús -->
-          <div id="nodesAndChestsLayer"></div>
+          <!-- ==================== BAÚS DE TESOURO ==================== -->
+          <button type="button" class="treasure-chest-btn" id="chestBtn1" data-chest="chest1" style="left: 59%; top: 41%;" title="Abrir Baú">
+            <svg width="34" height="28" viewBox="0 0 44 36" aria-hidden="true">
+              <rect x="4" y="12" width="36" height="20" rx="4" fill="#b45309" stroke="#451a03" stroke-width="2"/>
+              <path d="M4 14 Q22 4 40 14 Z" fill="#d97706" stroke="#451a03" stroke-width="2"/>
+              <rect x="18" y="13" width="8" height="9" rx="2" fill="#fde047" stroke="#78350f" stroke-width="1.4"/>
+            </svg>
+          </button>
 
-          <!-- Pandinha Explorador de Corpo Inteiro (Mochila + Bússola + Balão) -->
+          <button type="button" class="treasure-chest-btn" id="chestBtn2" data-chest="chest2" style="left: 54%; top: 27%;" title="Abrir Baú">
+            <svg width="34" height="28" viewBox="0 0 44 36" aria-hidden="true">
+              <rect x="4" y="12" width="36" height="20" rx="4" fill="#b45309" stroke="#451a03" stroke-width="2"/>
+              <path d="M4 14 Q22 4 40 14 Z" fill="#d97706" stroke="#451a03" stroke-width="2"/>
+              <rect x="18" y="13" width="8" height="9" rx="2" fill="#fde047" stroke="#78350f" stroke-width="1.4"/>
+            </svg>
+          </button>
+
+          <!-- ==================== TODAS AS 6 ETAPAS EM PERSPECTIVA NO CHÃO ==================== -->
+          <!-- Etapa 1: Saudações (Concluída) -->
+          <button type="button" class="stage-node completed" id="stageBtn-saudacoes" data-stage="saudacoes" style="left: 42%; top: 88%;">
+            <div class="disc-wrapper">
+              <span class="check-badge" id="check-saudacoes">✓</span>
+              <div class="disc-3d">
+                <svg width="26" height="22" viewBox="0 0 36 32" aria-hidden="true">
+                  <path d="M11 16 V7 a2 2 0 0 1 4 0 v7 V5 a2 2 0 0 1 4 0 v9 V6 a2 2 0 0 1 4 0 v9 V9 a2 2 0 0 1 4 0 v10 c0 6-4 10-10 10 h-3 c-5 0-8-3-9-8 l-1-5 a2 2 0 0 1 3.8-1 l1.2 3 Z" fill="#fde047" stroke="#713f12" stroke-width="1.6"/>
+                </svg>
+              </div>
+            </div>
+            <div class="stars-row" id="stars-saudacoes">⭐⭐⭐</div>
+            <span class="stage-pill-label">1. Saudações</span>
+          </button>
+
+          <!-- Etapa 2: No Restaurante (Concluída) -->
+          <button type="button" class="stage-node completed" id="stageBtn-restaurante" data-stage="restaurante" style="left: 68%; top: 75%;">
+            <div class="disc-wrapper">
+              <span class="check-badge" id="check-restaurante">✓</span>
+              <div class="disc-3d">
+                <svg width="30" height="22" viewBox="0 0 42 30" aria-hidden="true">
+                  <line x1="6" y1="5" x2="6" y2="25" stroke="#fef9c3" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M4 5 V12 M8 5 V12" stroke="#fef9c3" stroke-width="1.6" stroke-linecap="round"/>
+                  <ellipse cx="21" cy="15" rx="9" ry="8" fill="#fef9c3" stroke="#713f12" stroke-width="1.6"/>
+                  <ellipse cx="21" cy="15" rx="5" ry="4.5" fill="none" stroke="#ca8a04" stroke-width="1.3"/>
+                  <path d="M36 5 V25 M36 5 C38 8 38 13 36 15" stroke="#fef9c3" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                </svg>
+              </div>
+            </div>
+            <div class="stars-row" id="stars-restaurante">⭐⭐⭐</div>
+            <span class="stage-pill-label">2. No Restaurante</span>
+          </button>
+
+          <!-- Etapa 3: No Transporte (Ativa Atual) -->
+          <button type="button" class="stage-node current" id="stageBtn-transporte" data-stage="transporte" style="left: 33%; top: 61%;">
+            <div class="disc-wrapper">
+              <span class="check-badge" id="check-transporte" style="display:none;">✓</span>
+              <div class="disc-3d">
+                <svg width="28" height="22" viewBox="0 0 38 30" aria-hidden="true">
+                  <rect x="6" y="4" width="26" height="19" rx="4" fill="#fef3c7" stroke="#78350f" stroke-width="1.8"/>
+                  <rect x="9" y="8" width="20" height="7" rx="1.5" fill="#0284c7"/>
+                  <circle cx="11" cy="19" r="1.8" fill="#f59e0b"/>
+                  <circle cx="27" cy="19" r="1.8" fill="#f59e0b"/>
+                  <rect x="9" y="23" width="4" height="3" rx="1" fill="#1e293b"/>
+                  <rect x="25" y="23" width="4" height="3" rx="1" fill="#1e293b"/>
+                </svg>
+              </div>
+            </div>
+            <div class="stars-row" id="stars-transporte" style="display:none;">⭐⭐⭐</div>
+            <span class="stage-pill-label">3. No Transporte</span>
+            <div class="stage-sub-pill" id="subpill-transporte">🪙 2/3 Missões</div>
+          </button>
+
+          <!-- Etapa 4: Na Cidade (Bloqueada) -->
+          <button type="button" class="stage-node locked" id="stageBtn-cidade" data-stage="cidade" style="left: 68%; top: 48%;">
+            <div class="disc-wrapper">
+              <span class="check-badge" id="check-cidade" style="display:none;">✓</span>
+              <div class="disc-3d" id="disc-cidade">
+                <svg width="20" height="20" viewBox="0 0 28 28" aria-hidden="true">
+                  <path d="M9 12 V9 a5 5 0 0 1 10 0 v3" fill="none" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round"/>
+                  <rect x="6" y="12" width="16" height="12" rx="3" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
+                  <circle cx="14" cy="17" r="1.8" fill="#1e293b"/>
+                  <line x1="14" y1="18" x2="14" y2="21" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+            <div class="stars-row" id="stars-cidade" style="display:none;">⭐⭐⭐</div>
+            <span class="stage-pill-label">4. Na Cidade</span>
+          </button>
+
+          <!-- Etapa 5: No Hotel (Bloqueada) -->
+          <button type="button" class="stage-node locked" id="stageBtn-hotel" data-stage="hotel" style="left: 37%; top: 35%;">
+            <div class="disc-wrapper">
+              <span class="check-badge" id="check-hotel" style="display:none;">✓</span>
+              <div class="disc-3d" id="disc-hotel">
+                <svg width="20" height="20" viewBox="0 0 28 28" aria-hidden="true">
+                  <path d="M9 12 V9 a5 5 0 0 1 10 0 v3" fill="none" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round"/>
+                  <rect x="6" y="12" width="16" height="12" rx="3" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
+                  <circle cx="14" cy="17" r="1.8" fill="#1e293b"/>
+                  <line x1="14" y1="18" x2="14" y2="21" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+            <div class="stars-row" id="stars-hotel" style="display:none;">⭐⭐⭐</div>
+            <span class="stage-pill-label">5. No Hotel</span>
+          </button>
+
+          <!-- Etapa 6: Emergências (Bloqueada) -->
+          <button type="button" class="stage-node locked" id="stageBtn-emergencias" data-stage="emergencias" style="left: 39%; top: 22%;">
+            <div class="disc-wrapper">
+              <span class="check-badge" id="check-emergencias" style="display:none;">✓</span>
+              <div class="disc-3d" id="disc-emergencias">
+                <svg width="20" height="20" viewBox="0 0 28 28" aria-hidden="true">
+                  <path d="M9 12 V9 a5 5 0 0 1 10 0 v3" fill="none" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round"/>
+                  <rect x="6" y="12" width="16" height="12" rx="3" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
+                  <circle cx="14" cy="17" r="1.8" fill="#1e293b"/>
+                  <line x1="14" y1="18" x2="14" y2="21" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+            <div class="stars-row" id="stars-emergencias" style="display:none;">⭐⭐⭐</div>
+            <span class="stage-pill-label">6. Emergências</span>
+          </button>
+
+          <!-- ==================== PANDINHA EXPLORADOR DE CORPO INTEIRO ==================== -->
           <div class="panda-hero-anchor" id="pandaHeroAnchor" style="left: 33%; top: 61%;">
             <div class="panda-bubble" id="pandaHeroBubble">¡Hola amigo! ¿Listo?</div>
-            <svg class="panda-hero-bob" width="62" height="76" viewBox="0 0 100 122" aria-hidden="true">
+            <svg class="panda-hero-bob" width="60" height="74" viewBox="0 0 100 122" aria-hidden="true">
               <defs>
                 <radialGradient id="furW" cx="40%" cy="30%" r="70%">
                   <stop offset="0%" stop-color="#ffffff"/>
@@ -1010,7 +1176,7 @@
                 </radialGradient>
               </defs>
               <ellipse cx="50" cy="114" rx="22" ry="5" fill="rgba(0,0,0,0.45)"/>
-              <!-- Mochila de explorador marrom -->
+              <!-- Mochila de explorador -->
               <rect x="16" y="56" width="22" height="30" rx="8" fill="#92400e" stroke="#451a03" stroke-width="2"/>
               <rect x="18" y="62" width="16" height="10" rx="3" fill="#b45309"/>
               <!-- Perninhas -->
@@ -1061,7 +1227,7 @@
             </button>
           </div>
 
-          <!-- Drawer/Modal de Dica Rápida de Gramática e Prática da Etapa -->
+          <!-- Modal de Dica Rápida antes de Praticar -->
           <div class="stage-tip-modal" id="stageTipModal">
             <div class="stage-tip-sheet">
               <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
@@ -1117,7 +1283,6 @@
           </div>
         </div>
 
-        <!-- Barra de cenário ativo + botão Papo Livre -->
         <div style="padding:6px 12px; background:#0d211b; border-bottom:1px solid rgba(255,255,255,0.08); display:flex; align-items:center; justify-content:space-between; font-size:0.72rem; gap:6px;">
           <div style="display:flex; align-items:center; gap:6px; min-width:0;">
             <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Cenário: <strong id="activeChatTopicLabel" style="color:#4ade80;">No Transporte</strong></span>
@@ -1137,13 +1302,13 @@
         </div>
       </section>
 
-      <!-- ABA 3: MAPAS MENTAIS & DESTINOS (CHILE & ARGENTINA) -->
+      <!-- ABA 3: MAPAS MENTAIS & DESTINOS -->
       <section class="view-section" id="view-mapas">
         <div style="flex:1; overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:10px;">
           <div style="background:#0f241e; border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:12px;">
             <h3 style="margin:0 0 4px; font-size:0.95rem; font-weight:800;">🧠 Mapas Mentais — Chile & Argentina</h3>
             <p style="margin:0; font-size:0.76rem; color:#9eb9ae;">
-              Conecte palavras-chave do dia a dia, ouça a pronúncia e pratique por região.
+              Toque nas expressões para ouvir a pronúncia nativa ou explore cenários de viagem.
             </p>
           </div>
           <div id="mindMapsContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
@@ -1151,12 +1316,12 @@
         </div>
       </section>
 
-      <!-- ABA 4: FRASES REGIONAIS POR SITUAÇÃO -->
+      <!-- ABA 4: FRASES POR SITUAÇÃO -->
       <section class="view-section" id="view-frases">
         <div style="flex:1; overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:10px;">
           <div style="background:#0f241e; border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:12px;">
             <h3 style="margin:0 0 2px; font-size:0.95rem; font-weight:800;">💬 Frases-Chave por Situação</h3>
-            <p style="margin:0 0 8px; font-size:0.75rem; color:#9eb9ae;">Filtre por contexto, ouça o áudio ou salve no Caderninho.</p>
+            <p style="margin:0 0 8px; font-size:0.75rem; color:#9eb9ae;">Filtre por situação, ouça o áudio ou salve no Caderninho.</p>
             <div id="phraseCategoryPills" style="display:flex; gap:5px; overflow-x:auto; padding-bottom:2px;"></div>
           </div>
           <div id="phrasesContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
@@ -1166,7 +1331,6 @@
       <!-- ABA 5: CADERNINHO & MEDALHAS -->
       <section class="view-section" id="view-caderninho">
         <div style="flex:1; overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:10px;">
-          <!-- Medalha principal do Templo + Etapas -->
           <div style="background:#0f241e; border:1px solid rgba(250,204,21,0.35); border-radius:14px; padding:12px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
               <h3 style="margin:0; font-size:0.95rem; font-weight:800; color:#fde047;">🏅 Vitrine de Conquistas</h3>
@@ -1175,7 +1339,6 @@
             <div id="medalsGrid" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:8px;"></div>
           </div>
 
-          <!-- Adicionar nova frase manualmente -->
           <div style="background:#0f241e; border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:12px;">
             <h3 style="margin:0 0 6px; font-size:0.9rem; font-weight:800;">➕ Adicionar Expressão ao Caderninho</h3>
             <div style="display:flex; flex-direction:column; gap:6px;">
@@ -1187,7 +1350,6 @@
             </div>
           </div>
 
-          <!-- Busca e Lista de Vocabulário Salvo -->
           <div style="background:#0f241e; border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:12px;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
               <h3 style="margin:0; font-size:0.92rem; font-weight:800;">📒 Vocabulário Salvo</h3>
@@ -1241,7 +1403,6 @@
           </div>
         </div>
 
-        <!-- Estatísticas completas -->
         <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; text-align:center; margin-bottom:12px;">
           <div style="background:#152e27; padding:8px 4px; border-radius:10px;">
             <div style="font-size:0.84rem; font-weight:800; color:#86efac;" id="profLevel">Nível 1</div>
@@ -1269,7 +1430,6 @@
           </div>
         </div>
 
-        <!-- Seletor de Variante com explicação das gírias locais -->
         <div style="background:#152e27; padding:10px; border-radius:12px; margin-bottom:12px;">
           <div style="font-size:0.74rem; font-weight:800; color:#ffffff; margin-bottom:6px;">🌎 Variante & Gírias Locais</div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:8px;">
@@ -1277,7 +1437,7 @@
             <button type="button" id="profSelectArgentina" class="ctrl-chip" style="justify-content:center; padding:7px;">🇦🇷 Argentina</button>
           </div>
           <div id="profDialectExplain" style="font-size:0.72rem; color:#cbd5e1; line-height:1.38; background:#0b1b17; padding:8px; border-radius:8px;">
-            <strong>Chile:</strong> Usa <em>po</em> no fim das frases para dar ênfase, <em>cachái?</em> ("entendeu?"), <em>palta</em> (abacate) e <em>bacán</em> (legal).
+            <strong>🇨🇱 Chile:</strong> Usa <em>po</em> no fim das frases para dar ênfase, <em>cachái?</em> ("entendeu?"), <em>palta</em> (abacate) e <em>bacán</em> (legal).
           </div>
         </div>
 
@@ -1319,8 +1479,7 @@
   </div>
 
   <script>
-    /* ================= ESTADO INICIAL FIEL À REFERÊNCIA ================= */
-    const STORAGE_KEY = 'hablalibre_v4_state';
+    const STORAGE_KEY = 'hablalibre_v5_clean';
 
     const defaultState = {
       userName: '',
@@ -1341,13 +1500,13 @@
       selectedModalStageId: null,
       phraseCategoryFilter: 'Todas',
       usedReplyPool: [],
+      openedChests: [],
       stages: [
         {
           id: 'saudacoes',
           num: 1,
           name: 'Saudações',
           label: '1. Saudações',
-          iconType: 'hand',
           x: 42,
           y: 88,
           done: 3,
@@ -1364,7 +1523,6 @@
           num: 2,
           name: 'No Restaurante',
           label: '2. No Restaurante',
-          iconType: 'plate',
           x: 68,
           y: 75,
           done: 3,
@@ -1381,7 +1539,6 @@
           num: 3,
           name: 'No Transporte',
           label: '3. No Transporte',
-          iconType: 'bus',
           x: 33,
           y: 61,
           done: 2,
@@ -1398,7 +1555,6 @@
           num: 4,
           name: 'Na Cidade',
           label: '4. Na Cidade',
-          iconType: 'lock',
           x: 68,
           y: 48,
           done: 0,
@@ -1415,7 +1571,6 @@
           num: 5,
           name: 'No Hotel',
           label: '5. No Hotel',
-          iconType: 'lock',
           x: 37,
           y: 35,
           done: 0,
@@ -1432,7 +1587,6 @@
           num: 6,
           name: 'Emergências',
           label: '6. Emergências',
-          iconType: 'lock',
           x: 39,
           y: 22,
           done: 0,
@@ -1444,16 +1598,6 @@
           missionHint: 'Peça orientação até a farmácia mais próxima',
           quickPrompts: ['Necesito ayuda, por favor.', '¿Dónde hay una farmacia cerca?', 'No me siento muy bien.']
         }
-      ],
-      chests: [
-        { id: 'chest1', x: 60, y: 41, opened: false, coins: 30, bamboos: 2 },
-        { id: 'chest2', x: 54, y: 27, opened: false, coins: 40, bamboos: 2 }
-      ],
-      lanterns: [
-        { x: 24, y: 48 },
-        { x: 76, y: 42 },
-        { x: 27, y: 24 },
-        { x: 74, y: 20 }
       ],
       messages: [
         {
@@ -1478,6 +1622,9 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return JSON.parse(JSON.stringify(defaultState));
         const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.stages) || parsed.stages.length < 6) {
+          return JSON.parse(JSON.stringify(defaultState));
+        }
         return Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
       } catch (_) {
         return JSON.parse(JSON.stringify(defaultState));
@@ -1492,6 +1639,7 @@
 
     function showToast(msg) {
       const el = document.getElementById('toastMsg');
+      if (!el) return;
       el.textContent = msg;
       el.style.display = 'block';
       clearTimeout(showToast._timer);
@@ -1504,157 +1652,48 @@
       return Math.max(1, Math.floor(state.xp / 150));
     }
 
-    /* ================= ÍCONES DENTRO DOS DISCOS ================= */
-    function getDiscInnerSvg(iconType) {
-      if (iconType === 'hand') {
-        return `<svg width="26" height="22" viewBox="0 0 36 32" aria-hidden="true">
-          <path d="M11 16 V7 a2 2 0 0 1 4 0 v7 V5 a2 2 0 0 1 4 0 v9 V6 a2 2 0 0 1 4 0 v9 V9 a2 2 0 0 1 4 0 v10 c0 6-4 10-10 10 h-3 c-5 0-8-3-9-8 l-1-5 a2 2 0 0 1 3.8-1 l1.2 3 Z" fill="#fde047" stroke="#713f12" stroke-width="1.6"/>
-        </svg>`;
-      }
-      if (iconType === 'plate') {
-        return `<svg width="30" height="22" viewBox="0 0 42 30" aria-hidden="true">
-          <line x1="6" y1="5" x2="6" y2="25" stroke="#fef9c3" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M4 5 V12 M8 5 V12" stroke="#fef9c3" stroke-width="1.6" stroke-linecap="round"/>
-          <ellipse cx="21" cy="15" rx="9" ry="8" fill="#fef9c3" stroke="#713f12" stroke-width="1.6"/>
-          <ellipse cx="21" cy="15" rx="5" ry="4.5" fill="none" stroke="#ca8a04" stroke-width="1.3"/>
-          <path d="M36 5 V25 M36 5 C38 8 38 13 36 15" stroke="#fef9c3" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-        </svg>`;
-      }
-      if (iconType === 'bus') {
-        return `<svg width="28" height="22" viewBox="0 0 38 30" aria-hidden="true">
-          <rect x="6" y="4" width="26" height="19" rx="4" fill="#fef3c7" stroke="#78350f" stroke-width="1.8"/>
-          <rect x="9" y="8" width="20" height="7" rx="1.5" fill="#0284c7"/>
-          <circle cx="11" cy="19" r="1.8" fill="#f59e0b"/>
-          <circle cx="27" cy="19" r="1.8" fill="#f59e0b"/>
-          <rect x="9" y="23" width="4" height="3" rx="1" fill="#1e293b"/>
-          <rect x="25" y="23" width="4" height="3" rx="1" fill="#1e293b"/>
-        </svg>`;
-      }
-      return `<svg width="20" height="20" viewBox="0 0 28 28" aria-hidden="true">
-        <path d="M9 12 V9 a5 5 0 0 1 10 0 v3" fill="none" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round"/>
-        <rect x="6" y="12" width="16" height="12" rx="3" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
-        <circle cx="14" cy="17" r="1.8" fill="#1e293b"/>
-        <line x1="14" y1="18" x2="14" y2="21" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
-      </svg>`;
-    }
+    /* ================= SINCRONIZA ESTADO VISUAL DA TRILHA ================= */
+    function syncTrailState() {
+      state.stages.forEach(st => {
+        const btn = document.getElementById('stageBtn-' + st.id);
+        const chk = document.getElementById('check-' + st.id);
+        const stars = document.getElementById('stars-' + st.id);
+        const sub = document.getElementById('subpill-' + st.id);
+        if (!btn) return;
 
-    /* ================= RENDERIZAÇÃO DA TRILHA ================= */
-    function renderLanterns() {
-      const layer = document.getElementById('lanternsLayer');
-      layer.innerHTML = '';
+        btn.classList.remove('completed', 'current', 'locked');
+        btn.classList.add(st.status);
 
-      state.lanterns.forEach((lan, idx) => {
-        const unit = document.createElement('div');
-        unit.className = 'lantern-unit';
-        unit.style.left = lan.x + '%';
-        unit.style.top = lan.y + '%';
-        unit.innerHTML = `
-          <div class="lantern-glow"></div>
-          <svg width="28" height="42" viewBox="0 0 36 52" aria-hidden="true">
-            <line x1="18" y1="0" x2="18" y2="9" stroke="#14532d" stroke-width="2"/>
-            <rect x="10" y="9" width="16" height="24" rx="7" fill="#fbbf24" stroke="#fef08a" stroke-width="1.5"/>
-            <line x1="10" y1="16" x2="26" y2="16" stroke="#d97706" stroke-width="1.1"/>
-            <line x1="10" y1="24" x2="26" y2="24" stroke="#d97706" stroke-width="1.1"/>
-            <rect x="13" y="33" width="10" height="3" rx="1" fill="#78350f"/>
-            <line x1="18" y1="36" x2="18" y2="43" stroke="#f59e0b" stroke-width="1.5"/>
-          </svg>
-        `;
-        layer.appendChild(unit);
-
-        for (let f = 0; f < 3; f++) {
-          const fly = document.createElement('span');
-          fly.className = 'cascade-firefly';
-          const angle = (f * 120 + idx * 40) * (Math.PI / 180);
-          fly.style.left = (lan.x + Math.cos(angle) * 3.8).toFixed(1) + '%';
-          fly.style.top = (lan.y + Math.sin(angle) * 3.2).toFixed(1) + '%';
-          fly.style.setProperty('--dx1', (11 + f * 3) + 'px');
-          fly.style.setProperty('--dy1', (-8 - f * 3) + 'px');
-          fly.style.setProperty('--dx2', (-9 - f * 2) + 'px');
-          fly.style.setProperty('--dy2', (-16 - f * 3) + 'px');
-          fly.style.setProperty('--dur', (4.1 + f * 0.7) + 's');
-          fly.style.setProperty('--delay', (-f * 1.1 - idx * 0.4) + 's');
-          layer.appendChild(fly);
+        if (chk) chk.style.display = st.status === 'completed' ? 'flex' : 'none';
+        if (stars) stars.style.display = st.status === 'completed' ? 'flex' : 'none';
+        if (sub) {
+          sub.style.display = st.status === 'current' ? 'block' : 'none';
+          sub.textContent = `🪙 ${st.done}/${st.target} Missões`;
         }
       });
-    }
 
-    function renderTrailNodes() {
-      const container = document.getElementById('nodesAndChestsLayer');
-      container.innerHTML = '';
-
-      const allCompleted = state.stages.every(s => s.status === 'completed');
-      const medalEl = document.getElementById('templeMedalVisual');
-      medalEl.classList.toggle('pending', !allCompleted);
-      document.getElementById('templeLabelText').textContent = allCompleted
-        ? 'Templo da Fluência - Concluído!'
-        : 'Templo da Fluência';
-
-      state.stages.forEach(st => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `stage-node ${st.status}`;
-        btn.style.left = st.x + '%';
-        btn.style.top = st.y + '%';
-
-        const checkHtml = st.status === 'completed' ? `<span class="check-badge">✓</span>` : '';
-        const starsHtml = st.status === 'completed' ? `<div class="stars-row">⭐⭐⭐</div>` : '';
-        const subPillHtml = st.status === 'current'
-          ? `<div class="stage-sub-pill">🪙 ${st.done}/${st.target} Missões</div>`
-          : '';
-
-        btn.innerHTML = `
-          <div class="disc-wrapper">
-            ${checkHtml}
-            <div class="disc-3d">${getDiscInnerSvg(st.iconType)}</div>
-          </div>
-          ${starsHtml}
-          <span class="stage-pill-label">${st.label}</span>
-          ${subPillHtml}
-        `;
-
-        btn.addEventListener('click', () => handleStageTap(st));
-        container.appendChild(btn);
-      });
-
-      state.chests.forEach(ch => {
-        const cBtn = document.createElement('button');
-        cBtn.type = 'button';
-        cBtn.className = 'treasure-chest-btn' + (ch.opened ? ' opened' : '');
-        cBtn.style.left = ch.x + '%';
-        cBtn.style.top = ch.y + '%';
-        cBtn.title = ch.opened ? 'Baú aberto' : 'Abrir baú de recompensa';
-        cBtn.innerHTML = `
-          <svg width="34" height="28" viewBox="0 0 44 36" aria-hidden="true">
-            <rect x="4" y="12" width="36" height="20" rx="4" fill="#b45309" stroke="#451a03" stroke-width="2"/>
-            <path d="M4 14 Q22 4 40 14 Z" fill="#d97706" stroke="#451a03" stroke-width="2"/>
-            <rect x="18" y="13" width="8" height="9" rx="2" fill="#fde047" stroke="#78350f" stroke-width="1.4"/>
-          </svg>
-        `;
-        cBtn.addEventListener('click', () => {
-          if (ch.opened) {
-            showToast('Você já coletou este baú!');
-            return;
-          }
-          ch.opened = true;
-          state.coins += ch.coins;
-          state.bamboos += ch.bamboos;
-          saveState();
-          renderHud();
-          renderTrailNodes();
-          showToast(`Baú aberto! +${ch.coins} 🪙 e +${ch.bamboos} 🎋`);
-        });
-        container.appendChild(cBtn);
+      ['chest1', 'chest2'].forEach(cid => {
+        const cEl = document.querySelector(`[data-chest="${cid}"]`);
+        if (cEl) cEl.classList.toggle('opened', state.openedChests.includes(cid));
       });
 
       const currentStage = state.stages.find(s => s.id === state.activeStageId) || state.stages[2];
       const anchor = document.getElementById('pandaHeroAnchor');
-      anchor.style.left = currentStage.x + '%';
-      anchor.style.top = currentStage.y + '%';
+      if (anchor) {
+        anchor.style.left = currentStage.x + '%';
+        anchor.style.top = currentStage.y + '%';
+      }
       document.getElementById('missionCardTitle').textContent = currentStage.name;
       document.getElementById('missionCardBullet').textContent = `• ${currentStage.missionHint}`;
+
+      const allCompleted = state.stages.every(s => s.status === 'completed');
+      document.getElementById('templeLabelText').textContent = allCompleted
+        ? 'Templo da Fluência - Concluído!'
+        : 'Templo da Fluência';
     }
 
     function handleStageTap(stage) {
+      if (!stage) return;
       if (stage.status === 'locked') {
         showToast('Conclua a etapa atual para desbloquear esta!');
         return;
@@ -1686,17 +1725,15 @@
         state.activeStageId = state.stages[idx + 1].id;
       }
       const allDone = state.stages.every(s => s.status === 'completed');
-      if (allDone) {
-        showToast('🏆 Templo da Fluência Concluído! Medalha desbloqueada!');
-      } else {
-        showToast(`🎉 Etapa "${st.name}" concluída! +50 🪙`);
-      }
+      showToast(allDone
+        ? '🏆 Templo da Fluência Concluído! Medalha desbloqueada!'
+        : `🎉 Etapa "${st.name}" concluída! +50 🪙`);
       saveState();
       renderHud();
-      renderTrailNodes();
+      syncTrailState();
     }
 
-    /* ================= HUD & NAVEGAÇÃO ================= */
+    /* ================= HUD & ABAS ================= */
     function renderHud() {
       const lvl = computeLevel();
       document.getElementById('coinsCount').textContent = state.coins;
@@ -1734,7 +1771,7 @@
       if (tabName === 'caderninho') renderNotebookView();
     }
 
-    /* ================= VOZ (WEB SPEECH SYNTHESIS) ================= */
+    /* ================= ÁUDIO TTS ================= */
     function speakSpanish(text) {
       if (!('speechSynthesis' in window)) return;
       try {
@@ -1749,7 +1786,7 @@
       } catch (_) {}
     }
 
-    /* ================= AVALIAÇÃO COM CORREÇÃO EM VERMELHO ================= */
+    /* ================= CORREÇÃO EM VERMELHO ================= */
     function evaluateUserSpanish(text) {
       const lower = text.toLowerCase();
       if (/\byo soy en\b|\bestoy un\b|\bsoy cansado\b/.test(lower)) {
@@ -1767,7 +1804,7 @@
       return null;
     }
 
-    /* ================= ABA CONVERSA + IA CONTEXTUAL ================= */
+    /* ================= CHAT CONTEXTUAL ================= */
     const conversationalEngine = {
       chile: [
         (userMsg, topic) => ({
@@ -1834,7 +1871,6 @@
         if (m.sender === 'user' && m.correction) {
           html += `<div class="correction-highlight">⚠️ <strong>Ajuste sugerido:</strong> ${m.correction}</div>`;
         }
-
         if (m.sender === 'bot' && state.showPronunciation && m.pron) {
           html += `<div style="font-size:0.74rem; color:#7dd3fc; margin-top:4px;">🗣️ Pronúncia: ${m.pron}</div>`;
         }
@@ -1846,10 +1882,8 @@
         }
 
         bubble.innerHTML = html;
-
         const replayBtn = bubble.querySelector('.replay-msg-btn');
         if (replayBtn) replayBtn.addEventListener('click', () => speakSpanish(m.es));
-
         const saveBtn = bubble.querySelector('.save-phrase-inline');
         if (saveBtn) {
           saveBtn.addEventListener('click', () => {
@@ -1858,7 +1892,6 @@
             showToast('Expressão salva no Caderninho!');
           });
         }
-
         list.appendChild(bubble);
       });
 
@@ -1887,18 +1920,13 @@
       document.getElementById('userMessageInput').value = '';
       micSession.baseText = '';
 
-      if (state.bamboos > 0) {
-        state.bamboos = Math.max(1, state.bamboos - 1);
-      }
+      if (state.bamboos > 0) state.bamboos = Math.max(1, state.bamboos - 1);
 
       const correction = evaluateUserSpanish(text);
       state.messages.push({ sender: 'user', es: text, correction });
       state.xp += 15;
       state.coins += 10;
-
-      if (state.missionsDone < state.missionGoal) {
-        state.missionsDone += 1;
-      }
+      if (state.missionsDone < state.missionGoal) state.missionsDone += 1;
 
       const activeStage = state.stages.find(s => s.id === state.activeStageId) || state.stages[2];
       if (!state.freeChatMode && activeStage.status !== 'completed') {
@@ -1922,7 +1950,7 @@
 
       saveState();
       renderHud();
-      renderTrailNodes();
+      syncTrailState();
       renderChatView();
       speakSpanish(reply.es);
     }
@@ -2106,7 +2134,7 @@
       });
     }
 
-    /* ================= MODAL DE PERFIL DO PANDINHA ================= */
+    /* ================= PERFIL DO PANDINHA ================= */
     function openProfileModal() {
       const lvl = computeLevel();
       const completedCount = state.stages.filter(s => s.status === 'completed').length;
@@ -2133,6 +2161,30 @@
     /* ================= EVENTOS ================= */
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('[data-stage]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const st = state.stages.find(s => s.id === btn.dataset.stage);
+        handleStageTap(st);
+      });
+    });
+
+    document.querySelectorAll('[data-chest]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cid = btn.dataset.chest;
+        if (state.openedChests.includes(cid)) {
+          showToast('Você já coletou este baú!');
+          return;
+        }
+        state.openedChests.push(cid);
+        state.coins += 35;
+        state.bamboos += 2;
+        saveState();
+        renderHud();
+        syncTrailState();
+        showToast('Baú aberto! +35 🪙 e +2 🎋');
+      });
     });
 
     document.getElementById('missionCardStartBtn').addEventListener('click', () => {
@@ -2164,7 +2216,7 @@
       const introPt = `Pronto! Vamos praticar "${st.name}".`;
       state.messages.push({ sender: 'bot', es: introEs, pron: introEs.toLowerCase(), pt: introPt });
       saveState();
-      renderTrailNodes();
+      syncTrailState();
       switchTab('conversa');
       speakSpanish(introEs);
     });
@@ -2244,9 +2296,7 @@
       }
     });
 
-    /* Perfil & Configurações */
     document.getElementById('openProfileBtn').addEventListener('click', openProfileModal);
-
     document.getElementById('closeProfileBtn').addEventListener('click', () => {
       document.getElementById('profileModal').classList.remove('open');
     });
@@ -2273,4 +2323,141 @@
       showToast('Perfil do Pandinha salvo!');
     });
 
-    document.getElementById('resetProgressBtn').addEventListener
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+      state = JSON.parse(JSON.stringify(defaultState));
+      saveState();
+      renderHud();
+      syncTrailState();
+      renderChatView();
+      document.getElementById('profileModal').classList.remove('open');
+      showToast('Progresso restaurado!');
+    });
+
+    document.getElementById('openSettingsBtn').addEventListener('click', () => {
+      document.getElementById('settingsModal').classList.add('open');
+    });
+
+    document.getElementById('closeSettingsBtn').addEventListener('click', () => {
+      document.getElementById('settingsModal').classList.remove('open');
+    });
+
+    document.getElementById('jumpToProfileFromSettingsBtn').addEventListener('click', () => {
+      document.getElementById('settingsModal').classList.remove('open');
+      openProfileModal();
+    });
+
+    document.getElementById('settingsGoalToggleBtn').addEventListener('click', () => {
+      state.missionGoal = state.missionGoal === 3 ? 5 : 3;
+      saveState();
+      renderHud();
+    });
+
+    document.getElementById('missionToggleBtn').addEventListener('click', () => {
+      state.missionGoal = state.missionGoal === 3 ? 5 : 3;
+      saveState();
+      renderHud();
+      showToast(`Meta diária: ${state.missionGoal} missões`);
+    });
+
+    document.getElementById('refillBambooBtn').addEventListener('click', () => {
+      if (state.coins < 50) {
+        showToast('Moedas insuficientes (precisa de 50 🪙)');
+        return;
+      }
+      state.coins -= 50;
+      state.bamboos += 5;
+      saveState();
+      renderHud();
+      showToast('+5 🎋 de energia recarregados!');
+    });
+
+    document.getElementById('quickAddVocabBtn').addEventListener('click', () => {
+      switchTab('caderninho');
+      showToast('Adicione sua nova expressão abaixo!');
+    });
+
+    document.getElementById('addCustomWordBtn').addEventListener('click', () => {
+      const es = document.getElementById('newWordEs').value.trim();
+      const pt = document.getElementById('newWordPt').value.trim();
+      if (!es || !pt) {
+        showToast('Preencha a frase em espanhol e a tradução.');
+        return;
+      }
+      state.savedWords.unshift({ es, pt, tag: 'Personalizada' });
+      document.getElementById('newWordEs').value = '';
+      document.getElementById('newWordPt').value = '';
+      saveState();
+      renderNotebookView();
+      showToast('Expressão adicionada ao Caderninho!');
+    });
+
+    document.getElementById('searchNotebookInput').addEventListener('input', renderNotebookView);
+
+    /* Microfone com envio manual */
+    function stopMicCapture() {
+      micSession.active = false;
+      const btn = document.getElementById('micToggleBtn');
+      btn.textContent = '🎙️ Falar';
+      btn.classList.remove('active');
+      if (micSession.recognition) {
+        try {
+          micSession.recognition.onend = null;
+          micSession.recognition.stop();
+        } catch (_) {}
+        micSession.recognition = null;
+      }
+    }
+
+    document.getElementById('micToggleBtn').addEventListener('click', () => {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast('Microfone não disponível neste navegador.');
+        return;
+      }
+      if (micSession.active) {
+        stopMicCapture();
+        showToast('Áudio pausado. Toque em Enviar para mandar.');
+        return;
+      }
+      const input = document.getElementById('userMessageInput');
+      micSession.active = true;
+      micSession.baseText = input.value.trim();
+      const btn = document.getElementById('micToggleBtn');
+      btn.textContent = '⏹️ Parar';
+      btn.classList.add('active');
+
+      const rec = new SR();
+      rec.lang = state.dialect === 'chile' ? 'es-CL' : 'es-AR';
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.onresult = (ev) => {
+        let finalStr = '';
+        let interimStr = '';
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          const t = ev.results[i][0].transcript;
+          if (ev.results[i].isFinal) finalStr += t + ' ';
+          else interimStr += t;
+        }
+        if (finalStr.trim()) {
+          micSession.baseText = `${micSession.baseText} ${finalStr.trim()}`.trim();
+        }
+        input.value = `${micSession.baseText} ${interimStr}`.trim();
+      };
+      rec.onend = () => {
+        if (micSession.active) {
+          try { rec.start(); } catch (_) {}
+        }
+      };
+      micSession.recognition = rec;
+      try { rec.start(); } catch (_) {}
+      showToast('Pode falar com pausas; só envia ao tocar em Enviar.');
+    });
+
+    /* ================= INICIALIZAÇÃO ================= */
+    renderHud();
+    syncTrailState();
+    renderChatView();
+  </script>
+</body>
+</html>
+```
