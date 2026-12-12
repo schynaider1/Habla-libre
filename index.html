@@ -270,7 +270,7 @@
       display: block;
     }
 
-    /* TRILHA NOTURNA SEM ROLAGEM VERTICAL E SEM FAIXAS SOBREPOSTAS */
+    /* TRILHA NOTURNA LIMPA */
     #tab-trilha {
       padding: 0;
       overflow: hidden;
@@ -302,48 +302,10 @@
       white-space: nowrap;
     }
 
-    .lantern-wrap {
-      position: absolute;
-      z-index: 8;
-      width: 34px;
-      height: 44px;
-      pointer-events: none;
-    }
-
-    .lantern-body {
-      width: 20px;
-      height: 26px;
-      margin: 0 auto;
-      border-radius: 8px;
-      background: radial-gradient(circle at 50% 45%, #fff5c0 0%, #ffb938 55%, #d96b0c 100%);
-      border: 1.5px solid #6b3408;
-      box-shadow: 0 0 18px rgba(255, 193, 74, 0.85), 0 0 36px rgba(255, 166, 43, 0.45);
-    }
-
-    .firefly {
-      position: absolute;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: #fff394;
-      box-shadow: 0 0 8px #ffd43b, 0 0 14px #ffa94d;
-      animation: orbitFirefly 4.4s ease-in-out infinite;
-    }
-
-    .firefly.f2 { animation-delay: -1.4s; width: 3px; height: 3px; }
-    .firefly.f3 { animation-delay: -2.8s; }
-
-    @keyframes orbitFirefly {
-      0%   { transform: translate(-10px, 6px) scale(0.8); opacity: 0.35; }
-      35%  { transform: translate(14px, -4px) scale(1.25); opacity: 1; }
-      70%  { transform: translate(-8px, -12px) scale(1); opacity: 0.85; }
-      100% { transform: translate(-10px, 6px) scale(0.8); opacity: 0.35; }
-    }
-
     .temple-node {
       position: absolute;
       top: 7.5%;
-      left: 54%;
+      left: 55%;
       transform: translateX(-50%);
       z-index: 14;
       display: flex;
@@ -472,8 +434,8 @@
 
     .panda-hero {
       position: absolute;
-      left: 25%;
-      top: 63.5%;
+      left: 33%;
+      top: 55.5%;
       transform: translate(-50%, -72%);
       z-index: 16;
       pointer-events: none;
@@ -484,31 +446,6 @@
     @keyframes pandaBob {
       0%, 100% { transform: translate(-50%, -72%); }
       50% { transform: translate(-50%, -76%); }
-    }
-
-    .panda-speech {
-      position: absolute;
-      left: 40%;
-      top: 53%;
-      z-index: 17;
-      background: #f8fafc;
-      color: #0f172a;
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 5px 9px;
-      border-radius: 12px;
-      box-shadow: 0 6px 14px rgba(0,0,0,0.45);
-      white-space: nowrap;
-    }
-
-    .panda-speech::after {
-      content: "";
-      position: absolute;
-      left: -6px;
-      bottom: 8px;
-      border-width: 6px 8px 6px 0;
-      border-style: solid;
-      border-color: transparent #f8fafc transparent transparent;
     }
 
     /* CONVERSA E REVISÃO PÓS-CONVERSA */
@@ -978,26 +915,6 @@
         <div class="trail-stage">
           <div class="trail-header-pill">Trilha da Floresta • Nível 1</div>
 
-          <!-- LUMINÁRIAS COM VAGA-LUMES -->
-          <div class="lantern-wrap" style="left: 11%; top: 16%;">
-            <div class="lantern-body"></div>
-            <span class="firefly" style="left: 4px; top: 8px;"></span>
-            <span class="firefly f2" style="left: 22px; top: 18px;"></span>
-          </div>
-          <div class="lantern-wrap" style="right: 10%; top: 15%;">
-            <div class="lantern-body"></div>
-            <span class="firefly" style="left: 6px; top: 10px;"></span>
-            <span class="firefly f3" style="left: 20px; top: 22px;"></span>
-          </div>
-          <div class="lantern-wrap" style="left: 9%; top: 47%;">
-            <div class="lantern-body"></div>
-            <span class="firefly" style="left: 8px; top: 6px;"></span>
-          </div>
-          <div class="lantern-wrap" style="right: 9%; top: 45%;">
-            <div class="lantern-body"></div>
-            <span class="firefly f2" style="left: 5px; top: 12px;"></span>
-          </div>
-
           <!-- TEMPLO DA FLUÊNCIA -->
           <button class="temple-node" id="templeBtn">
             <svg width="54" height="58" viewBox="0 0 64 68" fill="none">
@@ -1011,8 +928,8 @@
             <span class="temple-label">Templo da Fluência • Concluído!</span>
           </button>
 
-          <!-- BAÚS -->
-          <button class="chest-btn" style="left: 44%; top: 32%;" data-chest="1" title="Abrir baú">
+          <!-- BAÚS NA LATERAL DA TRILHA -->
+          <button class="chest-btn" style="left: 58%; top: 31%;" data-chest="1" title="Abrir baú">
             <svg width="34" height="28" viewBox="0 0 40 32" fill="none">
               <rect x="4" y="10" width="32" height="18" rx="4" fill="#b45309" stroke="#fde047" stroke-width="2"/>
               <path d="M4 13 Q20 4 36 13" fill="#d97706" stroke="#fde047" stroke-width="2"/>
@@ -1020,7 +937,7 @@
             </svg>
           </button>
 
-          <button class="chest-btn" style="left: 63%; top: 47%;" data-chest="2" title="Abrir baú">
+          <button class="chest-btn" style="left: 26%; top: 48%;" data-chest="2" title="Abrir baú">
             <svg width="34" height="28" viewBox="0 0 40 32" fill="none">
               <rect x="4" y="10" width="32" height="18" rx="4" fill="#b45309" stroke="#fde047" stroke-width="2"/>
               <path d="M4 13 Q20 4 36 13" fill="#d97706" stroke="#fde047" stroke-width="2"/>
@@ -1028,23 +945,23 @@
             </svg>
           </button>
 
-          <!-- ETAPAS -->
-          <button class="stage-node" style="left: 34%; top: 23%;" data-stage="6">
+          <!-- ETAPAS ALINHADAS AO CAMINHO DE PEDRA -->
+          <button class="stage-node" style="left: 44%; top: 24%;" data-stage="6">
             <div class="stage-disc-wrap"><div class="stage-disc">🔒</div></div>
             <span class="stage-pill">6. Emergências</span>
           </button>
 
-          <button class="stage-node" style="left: 35%; top: 42%;" data-stage="5">
+          <button class="stage-node" style="left: 38%; top: 37%;" data-stage="5">
             <div class="stage-disc-wrap"><div class="stage-disc">🔒</div></div>
             <span class="stage-pill">5. No Hotel</span>
           </button>
 
-          <button class="stage-node" style="left: 66%; top: 56%;" data-stage="4">
+          <button class="stage-node" style="left: 64%; top: 47%;" data-stage="4">
             <div class="stage-disc-wrap"><div class="stage-disc">🔒</div></div>
             <span class="stage-pill">4. Na Cidade</span>
           </button>
 
-          <button class="stage-node current" style="left: 32%; top: 66%;" data-stage="3">
+          <button class="stage-node current" style="left: 41%; top: 58%;" data-stage="3">
             <div class="stage-disc-wrap">
               <div class="stage-disc">
                 <svg width="24" height="20" viewBox="0 0 24 24" fill="none">
@@ -1074,7 +991,7 @@
             <span class="stage-pill">2. No Restaurante</span>
           </button>
 
-          <button class="stage-node done" style="left: 38%; top: 88%;" data-stage="1">
+          <button class="stage-node done" style="left: 41%; top: 88%;" data-stage="1">
             <div class="stage-disc-wrap">
               <div class="stage-disc"><span style="font-size:16px;">👋</span></div>
               <span class="stage-check-badge">✓</span>
@@ -1083,9 +1000,9 @@
             <span class="stage-pill">1. Saudações</span>
           </button>
 
-          <!-- PANDINHA DE CORPO INTEIRO COM MOCHILA E BÚSSOLA -->
+          <!-- PANDINHA DE CORPO INTEIRO JUNTO À ETAPA ATUAL NA TRILHA -->
           <div class="panda-hero" aria-hidden="true">
-            <svg width="78" height="90" viewBox="0 0 96 110" fill="none">
+            <svg width="76" height="88" viewBox="0 0 96 110" fill="none">
               <rect x="14" y="46" width="22" height="28" rx="8" fill="#92400e" stroke="#451a03" stroke-width="2.5"/>
               <rect x="17" y="54" width="15" height="10" rx="3" fill="#b45309"/>
               <circle cx="31" cy="18" r="9" fill="#1e293b"/>
@@ -1107,8 +1024,6 @@
               <path d="M42 46 Q48 52 54 46" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
             </svg>
           </div>
-
-          <div class="panda-speech">¡Hola amigo! ¿Listo?</div>
         </div>
       </section>
 
@@ -1235,7 +1150,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "hablalibre_state_v6";
+      const STORAGE_KEY = "hablalibre_state_v8";
       const defaultState = {
         coins: 250,
         bamboo: 10,
