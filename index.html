@@ -8,16 +8,16 @@
     :root {
       --bg-deep: #091311;
       --bg-forest: #0e1d19;
-      --panel-dark: rgba(14, 28, 25, 0.94);
-      --panel-card: rgba(20, 39, 34, 0.95);
-      --border-soft: rgba(114, 189, 152, 0.22);
+      --panel-dark: rgba(14, 28, 25, 0.96);
+      --panel-card: rgba(20, 39, 34, 0.96);
+      --border-soft: rgba(114, 189, 152, 0.24);
       --gold: #f6c445;
-      --gold-deep: #c98617;
       --green-bright: #34d37a;
-      --green-dark: #145c38;
       --text-main: #f3f7f4;
       --text-muted: #9eb7ab;
       --red-fix: #ff6b6b;
+      --purple-tip: #a78bfa;
+      --purple-bg: rgba(88, 66, 145, 0.28);
     }
 
     * {
@@ -53,7 +53,7 @@
     /* TOPO GAMIFICADO */
     .top-bar {
       flex-shrink: 0;
-      background: linear-gradient(180deg, rgba(16, 33, 29, 0.98) 0%, rgba(11, 24, 21, 0.95) 100%);
+      background: linear-gradient(180deg, rgba(16, 33, 29, 0.98) 0%, rgba(11, 24, 21, 0.96) 100%);
       border-bottom: 1px solid var(--border-soft);
       padding: 8px 10px 7px;
       z-index: 30;
@@ -79,10 +79,6 @@
       border-radius: 12px;
     }
 
-    .profile-trigger:active {
-      transform: scale(0.97);
-    }
-
     .avatar-ring {
       width: 36px;
       height: 36px;
@@ -99,7 +95,6 @@
     .brand-title {
       font-size: 14px;
       font-weight: 800;
-      letter-spacing: 0.2px;
       line-height: 1.1;
     }
 
@@ -112,7 +107,7 @@
     .currency-pill {
       display: flex;
       align-items: center;
-      background: rgba(10, 20, 18, 0.9);
+      background: rgba(10, 20, 18, 0.92);
       border: 1px solid rgba(246, 196, 69, 0.35);
       border-radius: 999px;
       padding: 4px 10px;
@@ -256,7 +251,7 @@
       color: #98f7c0;
     }
 
-    /* ÁREA PRINCIPAL DAS ABAS */
+    /* ÁREA PRINCIPAL */
     .main-view {
       flex: 1;
       position: relative;
@@ -275,7 +270,7 @@
       display: block;
     }
 
-    /* TELA DA TRILHA SEM ROLAGEM VERTICAL */
+    /* TRILHA NOTURNA SEM ROLAGEM VERTICAL */
     #tab-trilha {
       padding: 0;
       overflow: hidden;
@@ -287,11 +282,10 @@
       width: 100%;
       height: 100%;
       background:
+        url("./fundo-trilha.jpg") center / cover no-repeat,
         radial-gradient(ellipse at 50% 14%, rgba(255, 200, 92, 0.22) 0%, transparent 45%),
         radial-gradient(circle at 16% 24%, rgba(255, 184, 77, 0.18) 0%, transparent 25%),
         radial-gradient(circle at 84% 22%, rgba(255, 184, 77, 0.18) 0%, transparent 25%),
-        radial-gradient(circle at 18% 58%, rgba(255, 184, 77, 0.16) 0%, transparent 24%),
-        radial-gradient(circle at 82% 56%, rgba(255, 184, 77, 0.16) 0%, transparent 24%),
         linear-gradient(180deg, #0b1c17 0%, #0f251e 48%, #091612 100%);
       overflow: hidden;
     }
@@ -302,7 +296,7 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 18;
-      background: rgba(12, 26, 22, 0.88);
+      background: rgba(12, 26, 22, 0.9);
       border: 1px solid rgba(132, 211, 169, 0.35);
       color: #eaf7f0;
       font-size: 12px;
@@ -322,7 +316,6 @@
       pointer-events: none;
     }
 
-    /* LUMINÁRIAS E VAGA-LUMES EM CASCATA */
     .lantern-wrap {
       position: absolute;
       z-index: 8;
@@ -339,22 +332,7 @@
       background: radial-gradient(circle at 50% 45%, #fff5c0 0%, #ffb938 55%, #d96b0c 100%);
       border: 1.5px solid #6b3408;
       box-shadow: 0 0 18px rgba(255, 193, 74, 0.85), 0 0 36px rgba(255, 166, 43, 0.45);
-      position: relative;
     }
-
-    .lantern-body::before,
-    .lantern-body::after {
-      content: "";
-      position: absolute;
-      left: 2px;
-      right: 2px;
-      height: 3px;
-      background: #472206;
-      border-radius: 2px;
-    }
-
-    .lantern-body::before { top: -2px; }
-    .lantern-body::after { bottom: -2px; }
 
     .firefly {
       position: absolute;
@@ -376,11 +354,10 @@
       100% { transform: translate(-10px, 6px) scale(0.8); opacity: 0.35; }
     }
 
-    /* TEMPLO DA FLUÊNCIA E MEDALHA COM FITAS VERDES */
     .temple-node {
       position: absolute;
       top: 7.5%;
-      left: 53%;
+      left: 54%;
       transform: translateX(-50%);
       z-index: 14;
       display: flex;
@@ -390,16 +367,6 @@
       background: none;
       border: none;
       color: var(--text-main);
-    }
-
-    .temple-medal {
-      position: relative;
-      width: 54px;
-      height: 58px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      filter: drop-shadow(0 4px 12px rgba(246, 196, 69, 0.55));
     }
 
     .temple-label {
@@ -414,7 +381,6 @@
       white-space: nowrap;
     }
 
-    /* BAÚS DE RECOMPENSA */
     .chest-btn {
       position: absolute;
       z-index: 12;
@@ -422,14 +388,8 @@
       border: none;
       cursor: pointer;
       transform: translate(-50%, -50%);
-      transition: transform 0.15s ease;
     }
 
-    .chest-btn:active {
-      transform: translate(-50%, -50%) scale(0.92);
-    }
-
-    /* DISCOS DAS ETAPAS EM PERSPECTIVA NO CHÃO */
     .stage-node {
       position: absolute;
       transform: translate(-50%, -50%);
@@ -441,10 +401,6 @@
       border: none;
       cursor: pointer;
       color: var(--text-main);
-    }
-
-    .stage-node:active .stage-disc {
-      transform: perspective(180px) rotateX(26deg) scale(0.94);
     }
 
     .stage-disc-wrap {
@@ -467,7 +423,6 @@
       border: 3px solid #94a3b8;
       background: radial-gradient(circle at 35% 30%, #64748b, #334155 75%, #1e293b 100%);
       box-shadow: 0 6px 0 #18222f, 0 10px 16px rgba(0,0,0,0.65);
-      transition: transform 0.15s ease;
     }
 
     .stage-node.done .stage-disc {
@@ -497,7 +452,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
     }
 
     .stage-stars {
@@ -505,19 +459,17 @@
       line-height: 1;
       margin-top: -2px;
       letter-spacing: 1px;
-      text-shadow: 0 1px 3px rgba(0,0,0,0.9);
     }
 
     .stage-pill {
       margin-top: 2px;
-      background: rgba(10, 22, 19, 0.9);
+      background: rgba(10, 22, 19, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 2px 8px;
       border-radius: 999px;
       font-size: 10px;
       font-weight: 700;
       white-space: nowrap;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.5);
     }
 
     .stage-node.current .stage-pill {
@@ -530,13 +482,11 @@
       color: #fcd34d;
       font-weight: 700;
       margin-top: 1px;
-      text-shadow: 0 1px 4px #000;
     }
 
-    /* PANDINHA DE CORPO INTEIRO COM MOCHILA E BÚSSOLA */
     .panda-hero {
       position: absolute;
-      left: 24%;
+      left: 25%;
       top: 63.5%;
       transform: translate(-50%, -72%);
       z-index: 16;
@@ -552,7 +502,7 @@
 
     .panda-speech {
       position: absolute;
-      left: 39%;
+      left: 40%;
       top: 53%;
       z-index: 17;
       background: #f8fafc;
@@ -575,56 +525,7 @@
       border-color: transparent #f8fafc transparent transparent;
     }
 
-    /* CARD DE MISSÃO ATUAL */
-    .mission-float-card {
-      position: absolute;
-      right: 10px;
-      bottom: 14px;
-      width: 196px;
-      z-index: 18;
-      background: rgba(13, 28, 24, 0.94);
-      border: 1px solid rgba(114, 189, 152, 0.38);
-      border-radius: 14px;
-      padding: 9px 10px;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.65);
-    }
-
-    .mission-tag {
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      color: #9eb7ab;
-      text-transform: uppercase;
-    }
-
-    .mission-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: #ffffff;
-      margin-top: 2px;
-    }
-
-    .mission-desc {
-      font-size: 10.5px;
-      color: #cde0d6;
-      margin-top: 3px;
-      line-height: 1.3;
-    }
-
-    .mission-start-btn {
-      margin-top: 7px;
-      width: 100%;
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #052010;
-      border: none;
-      border-radius: 9px;
-      padding: 6px 8px;
-      font-size: 11.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    /* TELAS SECUNDÁRIAS (CONVERSA, MAPAS, FRASES, CADERNINHO) */
+    /* CONVERSA E REVISÃO PÓS-CONVERSA */
     .section-card {
       background: var(--panel-card);
       border: 1px solid var(--border-soft);
@@ -649,6 +550,30 @@
       display: flex;
       flex-direction: column;
       height: 100%;
+    }
+
+    .chat-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--panel-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+    }
+
+    .finish-review-btn {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #041b29;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .chat-messages {
@@ -680,17 +605,8 @@
       border: 1px solid rgba(52, 211, 122, 0.4);
     }
 
-    .msg-es {
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .msg-pron {
-      font-size: 11px;
-      color: #93c5fd;
-      margin-top: 3px;
-    }
-
+    .msg-es { font-weight: 700; color: #ffffff; }
+    .msg-pron { font-size: 11px; color: #93c5fd; margin-top: 3px; }
     .msg-pt {
       font-size: 11.5px;
       color: #a7f3d0;
@@ -700,12 +616,13 @@
     }
 
     .msg-fix {
-      margin-top: 5px;
+      margin-top: 6px;
       font-size: 11.5px;
-      color: var(--red-fix);
-      background: rgba(255, 107, 107, 0.12);
-      padding: 5px 8px;
-      border-radius: 8px;
+      color: #e9d5ff;
+      background: var(--purple-bg);
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      padding: 6px 8px;
+      border-radius: 10px;
     }
 
     .chat-controls {
@@ -734,6 +651,164 @@
       padding: 0 14px;
       font-weight: 800;
       font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* TELA CHEIA: REVISE A CONVERSA */
+    .review-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: #0d1917;
+      z-index: 45;
+      flex-direction: column;
+      padding: 16px 14px 14px;
+    }
+
+    .review-overlay.open {
+      display: flex;
+    }
+
+    .review-title {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .concept-box {
+      background: rgba(24, 38, 35, 0.95);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .concept-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: var(--purple-tip);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .concept-text {
+      font-size: 14px;
+      line-height: 1.45;
+      color: #f1f5f9;
+    }
+
+    .review-scroll {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 2px;
+      margin-bottom: 10px;
+    }
+
+    .rev-bubble-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .rev-bubble-row.user {
+      flex-direction: row-reverse;
+    }
+
+    .rev-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #1e3a32;
+      border: 1.5px solid var(--green-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .rev-card {
+      max-width: 82%;
+      background: #142622;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .rev-card-main {
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rev-phrase {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      border-bottom: 1px dashed rgba(255,255,255,0.3);
+      padding-bottom: 2px;
+    }
+
+    .speak-mini-btn {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+      border-radius: 8px;
+      padding: 4px 7px;
+      font-size: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .rev-tip-strip {
+      background: var(--purple-bg);
+      border-top: 1px solid rgba(167, 139, 250, 0.35);
+      padding: 9px 12px;
+      font-size: 12.5px;
+      color: #ede9fe;
+      line-height: 1.4;
+    }
+
+    .rev-tip-title {
+      font-weight: 800;
+      color: #c4b5fd;
+      margin-bottom: 2px;
+    }
+
+    .review-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .save-review-btn {
+      background: rgba(52, 211, 122, 0.16);
+      border: 1px solid rgba(52, 211, 122, 0.45);
+      color: #98f7c0;
+      border-radius: 14px;
+      padding: 13px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .continue-review-btn {
+      flex: 1;
+      background: #38bdf8;
+      color: #062030;
+      border: none;
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
       cursor: pointer;
     }
 
@@ -776,7 +851,6 @@
       font-size: 11px;
     }
 
-    /* MENU INFERIOR */
     .bottom-nav {
       flex-shrink: 0;
       display: grid;
@@ -807,12 +881,11 @@
       background: rgba(52, 211, 122, 0.12);
     }
 
-    /* MODAL */
     .modal-backdrop {
       display: none;
       position: absolute;
       inset: 0;
-      background: rgba(3, 9, 8, 0.8);
+      background: rgba(3, 9, 8, 0.82);
       z-index: 50;
       align-items: center;
       justify-content: center;
@@ -830,7 +903,6 @@
       border: 1px solid rgba(132, 211, 169, 0.4);
       border-radius: 18px;
       padding: 16px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.75);
     }
 
     .modal-header {
@@ -873,7 +945,7 @@
           </div>
           <div>
             <div class="brand-title">HablaLibre</div>
-            <div class="brand-sub" id="levelSubText">Nível 1 • Floresta de Bambu</div>
+            <div class="brand-sub">Nível 1 • Floresta de Bambu</div>
           </div>
         </button>
 
@@ -920,7 +992,7 @@
         <div class="trail-stage">
           <div class="trail-header-pill">Trilha da Floresta • Nível 1</div>
 
-          <!-- CENÁRIO NOTURNO EM CAMADAS (BAMBUS, RIACHO, CAMINHO EM S, PONTES E TEMPLO) -->
+          <!-- CENÁRIO DE APOIO (CASO NÃO EXISTA fundo-trilha.jpg NA PASTA) -->
           <svg class="trail-svg-bg" viewBox="0 0 400 720" preserveAspectRatio="none">
             <defs>
               <linearGradient id="pathGrad" x1="0" y1="0" x2="0" y2="1">
@@ -934,108 +1006,46 @@
                 <stop offset="100%" stop-color="#115e59"/>
               </linearGradient>
             </defs>
-
-            <!-- Colinas da floresta escura -->
-            <ellipse cx="90" cy="180" rx="170" ry="95" fill="#112b22" opacity="0.85"/>
-            <ellipse cx="320" cy="300" rx="180" ry="110" fill="#0d241c" opacity="0.9"/>
-            <ellipse cx="100" cy="490" rx="190" ry="120" fill="#102920" opacity="0.85"/>
-
-            <!-- Bambus nas laterais -->
-            <g fill="#183f31" opacity="0.85">
-              <rect x="10" y="0" width="9" height="720" rx="4"/>
-              <rect x="26" y="0" width="6" height="720" rx="3"/>
-              <rect x="366" y="0" width="8" height="720" rx="4"/>
-              <rect x="382" y="0" width="10" height="720" rx="4"/>
-            </g>
-            <g stroke="#285e49" stroke-width="2" opacity="0.7">
-              <line x1="10" y1="110" x2="19" y2="110"/>
-              <line x1="10" y1="240" x2="19" y2="240"/>
-              <line x1="10" y1="390" x2="19" y2="390"/>
-              <line x1="382" y1="140" x2="392" y2="140"/>
-              <line x1="382" y1="290" x2="392" y2="290"/>
-              <line x1="382" y1="450" x2="392" y2="450"/>
-            </g>
-
-            <!-- Riacho azul-esmeralda -->
-            <path d="M 0 365 Q 140 345 230 395 T 400 420 L 400 446 Q 290 438 215 416 T 0 390 Z" fill="url(#riverGrad)" opacity="0.78"/>
-
-            <!-- Trilha sinuosa em S -->
+            <path d="M 0 365 Q 140 345 230 395 T 400 420 L 400 446 Q 290 438 215 416 T 0 390 Z" fill="url(#riverGrad)" opacity="0.65"/>
             <path d="M 165 685 C 155 620, 290 605, 285 555 C 280 500, 120 505, 125 445 C 130 390, 275 385, 270 330 C 265 280, 135 280, 145 225 C 155 175, 255 170, 225 112"
-                  fill="none" stroke="#36291b" stroke-width="46" stroke-linecap="round"/>
-            <path d="M 165 685 C 155 620, 290 605, 285 555 C 280 500, 120 505, 125 445 C 130 390, 275 385, 270 330 C 265 280, 135 280, 145 225 C 155 175, 255 170, 225 112"
-                  fill="none" stroke="url(#pathGrad)" stroke-width="38" stroke-linecap="round"/>
-
-            <!-- Pedras no caminho -->
-            <ellipse cx="176" cy="645" rx="13" ry="6" fill="#9ca3af" opacity="0.45"/>
-            <ellipse cx="225" cy="610" rx="14" ry="6" fill="#9ca3af" opacity="0.45"/>
-            <ellipse cx="210" cy="512" rx="13" ry="6" fill="#9ca3af" opacity="0.45"/>
-            <ellipse cx="205" cy="365" rx="13" ry="6" fill="#9ca3af" opacity="0.45"/>
-            <ellipse cx="195" cy="260" rx="12" ry="5" fill="#9ca3af" opacity="0.45"/>
-
-            <!-- Pontes de madeira sobre o riacho -->
-            <g transform="translate(178, 392) rotate(14)">
-              <rect x="0" y="0" width="46" height="24" rx="4" fill="#92400e" stroke="#451a03" stroke-width="2"/>
-              <line x1="11" y1="0" x2="11" y2="24" stroke="#451a03" stroke-width="2"/>
-              <line x1="23" y1="0" x2="23" y2="24" stroke="#451a03" stroke-width="2"/>
-              <line x1="35" y1="0" x2="35" y2="24" stroke="#451a03" stroke-width="2"/>
-            </g>
-
-            <!-- Templo da Fluência no topo -->
-            <g transform="translate(184, 52)">
-              <rect x="14" y="24" width="44" height="22" fill="#fde68a" opacity="0.22"/>
-              <rect x="16" y="24" width="5" height="22" fill="#b45309"/>
-              <rect x="51" y="24" width="5" height="22" fill="#b45309"/>
-              <path d="M 4 25 Q 36 10 68 25 L 60 15 Q 36 4 12 15 Z" fill="#15803d" stroke="#fde047" stroke-width="1.2"/>
-              <rect x="8" y="45" width="56" height="5" rx="2" fill="#78350f"/>
-            </g>
+                  fill="none" stroke="url(#pathGrad)" stroke-width="36" stroke-linecap="round" opacity="0.72"/>
           </svg>
 
-          <!-- LUMINÁRIAS COM VAGA-LUMES EM CASCATA -->
+          <!-- LUMINÁRIAS COM VAGA-LUMES -->
           <div class="lantern-wrap" style="left: 11%; top: 16%;">
             <div class="lantern-body"></div>
             <span class="firefly" style="left: 4px; top: 8px;"></span>
             <span class="firefly f2" style="left: 22px; top: 18px;"></span>
-            <span class="firefly f3" style="left: 12px; top: 28px;"></span>
           </div>
-
           <div class="lantern-wrap" style="right: 10%; top: 15%;">
             <div class="lantern-body"></div>
             <span class="firefly" style="left: 6px; top: 10px;"></span>
-            <span class="firefly f2" style="left: 20px; top: 22px;"></span>
+            <span class="firefly f3" style="left: 20px; top: 22px;"></span>
           </div>
-
           <div class="lantern-wrap" style="left: 9%; top: 47%;">
             <div class="lantern-body"></div>
             <span class="firefly" style="left: 8px; top: 6px;"></span>
-            <span class="firefly f3" style="left: 24px; top: 20px;"></span>
           </div>
-
           <div class="lantern-wrap" style="right: 9%; top: 45%;">
             <div class="lantern-body"></div>
             <span class="firefly f2" style="left: 5px; top: 12px;"></span>
-            <span class="firefly" style="left: 21px; top: 24px;"></span>
           </div>
 
-          <!-- TEMPLO DA FLUÊNCIA COM A MEDALHA DE ESTRELA E FITAS VERDES -->
+          <!-- TEMPLO DA FLUÊNCIA -->
           <button class="temple-node" id="templeBtn">
-            <div class="temple-medal">
-              <svg width="54" height="58" viewBox="0 0 64 68" fill="none">
-                <!-- Duas fitas verdes embaixo -->
-                <path d="M22 42 L15 64 L24 58 L30 64 L31 44 Z" fill="#16a34a" stroke="#052e16" stroke-width="2"/>
-                <path d="M42 42 L49 64 L40 58 L34 64 L33 44 Z" fill="#22c55e" stroke="#052e16" stroke-width="2"/>
-                <!-- Círculo dourado da medalha -->
-                <circle cx="32" cy="26" r="21" fill="#facc15" stroke="#b45309" stroke-width="3"/>
-                <circle cx="32" cy="26" r="16" fill="#fef08a" stroke="#eab308" stroke-width="1.5"/>
-                <!-- Estrela central -->
-                <polygon points="32,14 35.5,21.5 43.8,22.5 37.7,28.2 39.3,36.4 32,32.3 24.7,36.4 26.3,28.2 20.2,22.5 28.5,21.5"
-                         fill="#f59e0b" stroke="#92400e" stroke-width="1.2"/>
-              </svg>
-            </div>
+            <svg width="54" height="58" viewBox="0 0 64 68" fill="none">
+              <path d="M22 42 L15 64 L24 58 L30 64 L31 44 Z" fill="#16a34a" stroke="#052e16" stroke-width="2"/>
+              <path d="M42 42 L49 64 L40 58 L34 64 L33 44 Z" fill="#22c55e" stroke="#052e16" stroke-width="2"/>
+              <circle cx="32" cy="26" r="21" fill="#facc15" stroke="#b45309" stroke-width="3"/>
+              <circle cx="32" cy="26" r="16" fill="#fef08a" stroke="#eab308" stroke-width="1.5"/>
+              <polygon points="32,14 35.5,21.5 43.8,22.5 37.7,28.2 39.3,36.4 32,32.3 24.7,36.4 26.3,28.2 20.2,22.5 28.5,21.5"
+                       fill="#f59e0b" stroke="#92400e" stroke-width="1.2"/>
+            </svg>
             <span class="temple-label">Templo da Fluência • Concluído!</span>
           </button>
 
-          <!-- BAÚS INTERATIVOS -->
-          <button class="chest-btn" style="left: 53%; top: 30%;" data-chest="1" title="Abrir baú da trilha">
+          <!-- BAÚS -->
+          <button class="chest-btn" style="left: 44%; top: 32%;" data-chest="1" title="Abrir baú">
             <svg width="34" height="28" viewBox="0 0 40 32" fill="none">
               <rect x="4" y="10" width="32" height="18" rx="4" fill="#b45309" stroke="#fde047" stroke-width="2"/>
               <path d="M4 13 Q20 4 36 13" fill="#d97706" stroke="#fde047" stroke-width="2"/>
@@ -1043,7 +1053,7 @@
             </svg>
           </button>
 
-          <button class="chest-btn" style="left: 63%; top: 49%;" data-chest="2" title="Abrir baú de bônus">
+          <button class="chest-btn" style="left: 63%; top: 47%;" data-chest="2" title="Abrir baú">
             <svg width="34" height="28" viewBox="0 0 40 32" fill="none">
               <rect x="4" y="10" width="32" height="18" rx="4" fill="#b45309" stroke="#fde047" stroke-width="2"/>
               <path d="M4 13 Q20 4 36 13" fill="#d97706" stroke="#fde047" stroke-width="2"/>
@@ -1051,36 +1061,25 @@
             </svg>
           </button>
 
-          <!-- ETAPAS EM PERSPECTIVA NO CHÃO COM ÍCONES DENTRO -->
-          <!-- Etapa 6 -->
-          <button class="stage-node" style="left: 34%; top: 24%;" data-stage="6">
-            <div class="stage-disc-wrap">
-              <div class="stage-disc">🔒</div>
-            </div>
+          <!-- ETAPAS -->
+          <button class="stage-node" style="left: 34%; top: 23%;" data-stage="6">
+            <div class="stage-disc-wrap"><div class="stage-disc">🔒</div></div>
             <span class="stage-pill">6. Emergências</span>
           </button>
 
-          <!-- Etapa 5 -->
-          <button class="stage-node" style="left: 66%; top: 34%;" data-stage="5">
-            <div class="stage-disc-wrap">
-              <div class="stage-disc">🔒</div>
-            </div>
+          <button class="stage-node" style="left: 35%; top: 42%;" data-stage="5">
+            <div class="stage-disc-wrap"><div class="stage-disc">🔒</div></div>
             <span class="stage-pill">5. No Hotel</span>
           </button>
 
-          <!-- Etapa 4 -->
-          <button class="stage-node" style="left: 34%; top: 44%;" data-stage="4">
-            <div class="stage-disc-wrap">
-              <div class="stage-disc">🔒</div>
-            </div>
+          <button class="stage-node" style="left: 66%; top: 56%;" data-stage="4">
+            <div class="stage-disc-wrap"><div class="stage-disc">🔒</div></div>
             <span class="stage-pill">4. Na Cidade</span>
           </button>
 
-          <!-- Etapa 3 (Atual) -->
-          <button class="stage-node current" style="left: 32%; top: 65%;" data-stage="3">
+          <button class="stage-node current" style="left: 32%; top: 66%;" data-stage="3">
             <div class="stage-disc-wrap">
               <div class="stage-disc">
-                <!-- Ícone de ônibus dentro do disco -->
                 <svg width="24" height="20" viewBox="0 0 24 24" fill="none">
                   <rect x="4" y="3" width="16" height="14" rx="3" fill="#78350f"/>
                   <rect x="6" y="5" width="12" height="6" rx="1" fill="#fef3c7"/>
@@ -1093,7 +1092,6 @@
             <span class="stage-sub" id="stage3Progress">🪙 2/3 Missões</span>
           </button>
 
-          <!-- Etapa 2 (Concluída com prato e talheres) -->
           <button class="stage-node done" style="left: 69%; top: 75%;" data-stage="2">
             <div class="stage-disc-wrap">
               <div class="stage-disc">
@@ -1109,12 +1107,9 @@
             <span class="stage-pill">2. No Restaurante</span>
           </button>
 
-          <!-- Etapa 1 (Concluída com mãozinha) -->
-          <button class="stage-node done" style="left: 38%; top: 87%;" data-stage="1">
+          <button class="stage-node done" style="left: 38%; top: 88%;" data-stage="1">
             <div class="stage-disc-wrap">
-              <div class="stage-disc">
-                <span style="font-size:16px;">👋</span>
-              </div>
+              <div class="stage-disc"><span style="font-size:16px;">👋</span></div>
               <span class="stage-check-badge">✓</span>
             </div>
             <div class="stage-stars">⭐⭐⭐</div>
@@ -1124,70 +1119,57 @@
           <!-- PANDINHA DE CORPO INTEIRO COM MOCHILA E BÚSSOLA -->
           <div class="panda-hero" aria-hidden="true">
             <svg width="78" height="90" viewBox="0 0 96 110" fill="none">
-              <!-- Mochila marrom atrás -->
               <rect x="14" y="46" width="22" height="28" rx="8" fill="#92400e" stroke="#451a03" stroke-width="2.5"/>
               <rect x="17" y="54" width="15" height="10" rx="3" fill="#b45309"/>
-              <!-- Orelhas -->
               <circle cx="31" cy="18" r="9" fill="#1e293b"/>
               <circle cx="65" cy="18" r="9" fill="#1e293b"/>
-              <!-- Corpo e perninhas -->
               <ellipse cx="48" cy="70" rx="22" ry="23" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
               <path d="M27 64 Q48 72 69 64 L67 74 Q48 80 29 74 Z" fill="#1e293b"/>
               <ellipse cx="38" cy="93" rx="8" ry="10" fill="#1e293b"/>
               <ellipse cx="58" cy="93" rx="8" ry="10" fill="#1e293b"/>
-              <!-- Braço esquerdo acenando -->
               <path d="M68 58 Q83 46 79 34" stroke="#1e293b" stroke-width="11" stroke-linecap="round"/>
-              <!-- Braço direito segurando bússola -->
               <path d="M28 60 Q18 68 25 75" stroke="#1e293b" stroke-width="10" stroke-linecap="round"/>
               <circle cx="27" cy="76" r="8" fill="#facc15" stroke="#78350f" stroke-width="2"/>
               <polygon points="27,71 29,76 27,81 25,76" fill="#dc2626"/>
-              <!-- Cabeça -->
               <circle cx="48" cy="35" r="22" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
-              <!-- Manchas dos olhos -->
               <ellipse cx="39" cy="34" rx="6" ry="7.5" transform="rotate(-12 39 34)" fill="#1e293b"/>
               <ellipse cx="57" cy="34" rx="6" ry="7.5" transform="rotate(12 57 34)" fill="#1e293b"/>
               <circle cx="40" cy="32" r="2.3" fill="#ffffff"/>
               <circle cx="56" cy="32" r="2.3" fill="#ffffff"/>
-              <!-- Focinho e sorriso -->
               <ellipse cx="48" cy="41" rx="4.2" ry="2.8" fill="#0f172a"/>
               <path d="M42 46 Q48 52 54 46" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
             </svg>
           </div>
 
-          <div class="panda-speech" id="pandaSpeech">¡Hola amigo! ¿Listo?</div>
-
-          <!-- CARD MISSÃO ATUAL -->
-          <div class="mission-float-card">
-            <div class="mission-tag">MISSÃO ATUAL:</div>
-            <div class="mission-title" id="missionCardTitle">No Transporte</div>
-            <div class="mission-desc" id="missionCardDesc">• Pratique 3 frases sobre viagem</div>
-            <button class="mission-start-btn" id="startMissionBtn">[Começar →]</button>
-          </div>
+          <div class="panda-speech">¡Hola amigo! ¿Listo?</div>
         </div>
       </section>
 
-      <!-- ABA 2: CONVERSA -->
+      <!-- ABA 2: CONVERSA LIVRE / CHAMADA AO VIVO -->
       <section class="tab-screen" id="tab-conversa">
         <div class="chat-box">
-          <div class="section-card" style="margin-bottom: 8px; padding: 9px 11px;">
-            <h3 id="chatScenarioTitle">🚌 Cenário: No Transporte (Chile)</h3>
-            <p id="chatScenarioHint">Peça informações de ônibus ou metrô. Se errar algo, o Pandinha corrige em vermelho.</p>
+          <div class="chat-header-bar">
+            <div>
+              <div style="font-size:13px; font-weight:800;" id="chatScenarioTitle">🐼 Conversa Livre & Chamada</div>
+              <div style="font-size:11px; color:var(--text-muted);">Ao encerrar, veja o resumo com correções e áudio.</div>
+            </div>
+            <button class="finish-review-btn" id="openReviewBtn">Encerrar e Revisar ✨</button>
           </div>
 
           <div class="chat-messages" id="chatMessages"></div>
 
           <div class="chat-controls">
-            <input type="text" class="chat-input" id="chatInput" placeholder="Escreva ou dite sua resposta em espanhol..." />
+            <input type="text" class="chat-input" id="chatInput" placeholder="Escreva ou dite sua frase em espanhol..." />
             <button class="send-btn" id="sendChatBtn">Enviar</button>
           </div>
         </div>
       </section>
 
-      <!-- ABA 3: MAPAS MENTAIS -->
+      <!-- ABA 3: MAPAS -->
       <section class="tab-screen" id="tab-mapas">
         <div class="section-card">
           <h3>🗺️ Mapa Mental: Transporte & Direções</h3>
-          <p>Toque em qualquer expressão para praticar na conversa ou salvar no seu Caderninho.</p>
+          <p>Toque para salvar no Caderninho ou ouvir a pronúncia.</p>
           <div class="phrase-item">
             <div>
               <div class="msg-es">¿Dónde tomo la micro al centro?</div>
@@ -1197,35 +1179,10 @@
           </div>
           <div class="phrase-item">
             <div>
-              <div class="msg-es">¿Me deja cerca de la estación, porfa?</div>
-              <div class="msg-pt">Me deixa perto da estação, por favor?</div>
-            </div>
-            <button class="mini-btn" data-save="¿Me deja cerca de la estación, porfa?|Me deixa perto da estação, por favor?">Salvar</button>
-          </div>
-          <div class="phrase-item">
-            <div>
               <div class="msg-es">¿Cuánto sale el pasaje en colectivo?</div>
               <div class="msg-pt">Quanto custa a passagem de ônibus? (Argentina)</div>
             </div>
             <button class="mini-btn" data-save="¿Cuánto sale el pasaje en colectivo?|Quanto custa a passagem de ônibus?">Salvar</button>
-          </div>
-        </div>
-
-        <div class="section-card">
-          <h3>🍽️ Mapa Mental: No Restaurante</h3>
-          <div class="phrase-item">
-            <div>
-              <div class="msg-es">¿Me trae la carta, por favor?</div>
-              <div class="msg-pt">Pode me trazer o cardápio, por favor?</div>
-            </div>
-            <button class="mini-btn" data-save="¿Me trae la carta, por favor?|Pode me trazer o cardápio, por favor?">Salvar</button>
-          </div>
-          <div class="phrase-item">
-            <div>
-              <div class="msg-es">Quiero pedir algo típico de acá, po.</div>
-              <div class="msg-pt">Quero pedir algo típico daqui.</div>
-            </div>
-            <button class="mini-btn" data-save="Quiero pedir algo típico de acá, po.|Quero pedir algo típico daqui.">Salvar</button>
           </div>
         </div>
       </section>
@@ -1233,21 +1190,13 @@
       <!-- ABA 4: FRASES -->
       <section class="tab-screen" id="tab-frases">
         <div class="section-card">
-          <h3>💬 Expressões do Chile & Argentina</h3>
-          <p>Frases úteis para ganhar naturalidade no dia a dia.</p>
+          <h3>💬 Expressões do Dia a Dia</h3>
           <div class="phrase-item">
             <div>
               <div class="msg-es">¡Ya po, vamos altiro!</div>
               <div class="msg-pt">Bora, vamos agora mesmo! (Chile)</div>
             </div>
             <button class="mini-btn" data-practice="¡Ya po, vamos altiro!">Praticar</button>
-          </div>
-          <div class="phrase-item">
-            <div>
-              <div class="msg-es">¿Cachai cómo llegar al metro?</div>
-              <div class="msg-pt">Você sabe/entende como chegar ao metrô? (Chile)</div>
-            </div>
-            <button class="mini-btn" data-practice="¿Cachai cómo llegar al metro?">Praticar</button>
           </div>
           <div class="phrase-item">
             <div>
@@ -1262,59 +1211,50 @@
       <!-- ABA 5: CADERNINHO -->
       <section class="tab-screen" id="tab-caderninho">
         <div class="section-card">
-          <h3>🏅 Conquistas & Medalhas da Trilha</h3>
-          <p>Seus emblemas conquistados na Floresta de Bambu.</p>
+          <h3>🏅 Conquistas & Medalhas</h3>
           <div class="badges-grid">
-            <div class="badge-box">
-              <div style="font-size:22px;">👋</div>
-              <strong>Saudações</strong>
-              <div style="color:#fde047;">⭐⭐⭐</div>
-            </div>
-            <div class="badge-box">
-              <div style="font-size:22px;">🍽️</div>
-              <strong>Restaurante</strong>
-              <div style="color:#fde047;">⭐⭐⭐</div>
-            </div>
-            <div class="badge-box">
-              <div style="font-size:22px;">🎖️</div>
-              <strong>Templo</strong>
-              <div style="color:#4ade80;">Medalha Verde</div>
-            </div>
+            <div class="badge-box"><div style="font-size:20px;">👋</div><strong>Saudações</strong><div style="color:#fde047;">⭐⭐⭐</div></div>
+            <div class="badge-box"><div style="font-size:20px;">🍽️</div><strong>Restaurante</strong><div style="color:#fde047;">⭐⭐⭐</div></div>
+            <div class="badge-box"><div style="font-size:20px;">🎖️</div><strong>Templo</strong><div style="color:#4ade80;">Medalha Verde</div></div>
           </div>
         </div>
 
         <div class="section-card">
-          <h3>📒 Minhas Frases Salvas</h3>
+          <h3>📒 Revisões & Frases Salvas</h3>
           <div id="savedNotebookList"></div>
         </div>
       </section>
     </main>
 
+    <!-- TELA DE REVISÃO PÓS-CONVERSA / CHAMADA AO VIVO -->
+    <div class="review-overlay" id="reviewOverlay">
+      <div class="review-title">Revise a conversa</div>
+
+      <div class="concept-box">
+        <div class="concept-tag">✨ CONCEITO EM FOCO</div>
+        <div class="concept-text" id="reviewFocusConcept">
+          Cuidado com o gerúndio: prefira <strong>estoy aprendiendo</strong> em vez de <strong>estoy a aprender</strong>.
+        </div>
+      </div>
+
+      <div class="review-scroll" id="reviewTranscriptList"></div>
+
+      <div class="review-actions">
+        <button class="save-review-btn" id="saveReviewToNotebookBtn">📒 Salvar</button>
+        <button class="continue-review-btn" id="closeReviewBtn">CONTINUAR</button>
+      </div>
+    </div>
+
     <!-- NAVEGAÇÃO INFERIOR -->
     <nav class="bottom-nav">
-      <button class="nav-btn" data-tab="conversa">
-        <span>💬</span>
-        <span>Conversa</span>
-      </button>
-      <button class="nav-btn active" data-tab="trilha">
-        <span>🌿</span>
-        <span>Trilha</span>
-      </button>
-      <button class="nav-btn" data-tab="mapas">
-        <span>🗺️</span>
-        <span>Mapas</span>
-      </button>
-      <button class="nav-btn" data-tab="frases">
-        <span>📝</span>
-        <span>Frases</span>
-      </button>
-      <button class="nav-btn" data-tab="caderninho">
-        <span>📒</span>
-        <span>Caderninho</span>
-      </button>
+      <button class="nav-btn" data-tab="conversa"><span>💬</span><span>Conversa</span></button>
+      <button class="nav-btn active" data-tab="trilha"><span>🌿</span><span>Trilha</span></button>
+      <button class="nav-btn" data-tab="mapas"><span>🗺️</span><span>Mapas</span></button>
+      <button class="nav-btn" data-tab="frases"><span>📝</span><span>Frases</span></button>
+      <button class="nav-btn" data-tab="caderninho"><span>📒</span><span>Caderninho</span></button>
     </nav>
 
-    <!-- MODAL DE PERFIL / ETAPA -->
+    <!-- MODAL -->
     <div class="modal-backdrop" id="modalBackdrop">
       <div class="modal-card">
         <div class="modal-header">
@@ -1328,7 +1268,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "hablalibre_state_v4";
+      const STORAGE_KEY = "hablalibre_state_v5";
       const defaultState = {
         coins: 250,
         bamboo: 10,
@@ -1340,8 +1280,8 @@
         speed: "1.0x",
         stage3Done: 2,
         savedPhrases: [
-          { es: "¿Dónde tomo la micro al centro?", pt: "Onde eu pego o ônibus para o centro?" },
-          { es: "La cuenta, por favor.", pt: "A conta, por favor." }
+          { es: "Hola Pandinha, yo estoy muy bien ¿y tú?", pt: "Dica: Use ¿y tú? no final para soar mais natural." },
+          { es: "¿Dónde tomo la micro al centro?", pt: "Onde eu pego o ônibus para o centro?" }
         ]
       };
 
@@ -1354,28 +1294,43 @@
       }
 
       function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function speakSpanish(text) {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          if (!("speechSynthesis" in window)) return;
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = state.variant === "chile" ? "es-CL" : "es-AR";
+          utter.rate = state.speed === "0.8x" ? 0.8 : 1.0;
+          window.speechSynthesis.speak(utter);
         } catch (e) {}
       }
 
-      const stageData = {
-        1: { title: "1. Saudações", status: "Concluída (3/3)", desc: "Cumprimentos naturais no Chile e Argentina.", prompt: "¡Hola! ¿Cómo estás hoy?" },
-        2: { title: "2. No Restaurante", status: "Concluída (3/3)", desc: "Pedir pratos, bebidas e a conta com educação.", prompt: "Buenas noches, ¿qué vas a pedir?" },
-        3: { title: "3. No Transporte", status: "Missão Atual (2/3)", desc: "Pratique 3 frases sobre viagem, ônibus e metrô.", prompt: "¡Hola! ¿Para dónde vas en micro hoy?" },
-        4: { title: "4. Na Cidade", status: "Bloqueada", desc: "Conclua No Transporte para liberar Na Cidade.", prompt: "¿Buscas alguna dirección en el centro?" },
-        5: { title: "5. No Hotel", status: "Bloqueada", desc: "Check-in, reservas e pedidos na recepção.", prompt: "Bienvenido al hotel, ¿tiene reserva?" },
-        6: { title: "6. Emergências", status: "Bloqueada", desc: "Farmácia, ajuda rápida e situações urgentes.", prompt: "¿Te sientes bien? ¿Necesitas ayuda?" }
-      };
-
       const chatHistory = [
+        { role: "bot", es: "¡Hola!", pron: "Pronúncia: Ô-la!", pt: "Oi!" },
+        { role: "bot", es: "¿Cómo estás?", pron: "Pronúncia: Cô-mo es-tás?", pt: "Como você está?" },
         {
-          role: "bot",
-          es: "¡Hola amigo! ¿Para dónde vas hoy? ¿Necesitas tomar la micro o el metro?",
-          pron: "Pronúncia: Ô-la a-mi-go! Pa-ra dôn-de vas oi? Ne-ce-si-tas to-mar la mi-cro o el me-tro?",
-          pt: "Oi amigo! Para onde você vai hoje? Precisa pegar o ônibus ou o metrô?"
-        }
+          role: "user",
+          es: "Hola Pandinha, yo estoy muy bien y tú.",
+          tip: "Para perguntar de volta, use ¿y tú? com interrogação para soar mais natural."
+        },
+        { role: "bot", es: "Qué bueno que estás muy bien.", pron: "Pronúncia: Quê bue-no quê es-tás mui bien.", pt: "Que bom que você está muito bem." }
       ];
+
+      function analyzeTip(text) {
+        if (/estoy a /i.test(text)) {
+          return "Cuidado com o gerúndio: use estoy + gerúndio (-ando / -iendo) em vez de 'estoy a...'.";
+        }
+        if (/y tu|y tú/i.test(text) && !/¿/.test(text)) {
+          return "Para perguntar, use ¿y tú? para soar mais natural.";
+        }
+        if (/eu\s|quero|ônibus/i.test(text)) {
+          return "Troque palavras em português por 'Quiero tomar la micro' (Chile) ou 'el colectivo' (Argentina).";
+        }
+        return "";
+      }
 
       function renderTopBar() {
         document.getElementById("coinsCount").textContent = state.coins;
@@ -1404,19 +1359,59 @@
           const div = document.createElement("div");
           div.className = "msg " + item.role;
           let html = '<div class="msg-es">' + item.es + "</div>";
-          if (item.pron && state.showPronunciation) {
-            html += '<div class="msg-pron">' + item.pron + "</div>";
-          }
-          if (item.pt && state.showTranslation) {
-            html += '<div class="msg-pt">' + item.pt + "</div>";
-          }
-          if (item.fix) {
-            html += '<div class="msg-fix">' + item.fix + "</div>";
-          }
+          if (item.pron && state.showPronunciation) html += '<div class="msg-pron">' + item.pron + "</div>";
+          if (item.pt && state.showTranslation) html += '<div class="msg-pt">' + item.pt + "</div>";
+          if (item.tip) html += '<div class="msg-fix"><strong>Dica ✨:</strong> ' + item.tip + "</div>";
           div.innerHTML = html;
           box.appendChild(div);
         });
         box.scrollTop = box.scrollHeight;
+      }
+
+      function openReviewScreen() {
+        const list = document.getElementById("reviewTranscriptList");
+        list.innerHTML = "";
+        let latestTip = "Cuidado com o gerúndio: prefira estoy aprendiendo em vez de estoy a aprender.";
+
+        chatHistory.forEach(item => {
+          if (item.tip) latestTip = item.tip;
+          const row = document.createElement("div");
+          row.className = "rev-bubble-row " + item.role;
+
+          const avatar = document.createElement("div");
+          avatar.className = "rev-avatar";
+          avatar.textContent = item.role === "bot" ? "🐼" : "🧑";
+
+          const card = document.createElement("div");
+          card.className = "rev-card";
+
+          const main = document.createElement("div");
+          main.className = "rev-card-main";
+          main.innerHTML = '<span class="rev-phrase">' + item.es + "</span>";
+
+          const audioBtn = document.createElement("button");
+          audioBtn.className = "speak-mini-btn";
+          audioBtn.textContent = "🔊";
+          audioBtn.title = "Ouvir pronúncia";
+          audioBtn.addEventListener("click", () => speakSpanish(item.es));
+          main.appendChild(audioBtn);
+
+          card.appendChild(main);
+
+          if (item.tip) {
+            const tipStrip = document.createElement("div");
+            tipStrip.className = "rev-tip-strip";
+            tipStrip.innerHTML = '<div class="rev-tip-title">Dica ✨</div><div>' + item.tip + "</div>";
+            card.appendChild(tipStrip);
+          }
+
+          row.appendChild(avatar);
+          row.appendChild(card);
+          list.appendChild(row);
+        });
+
+        document.getElementById("reviewFocusConcept").textContent = latestTip;
+        document.getElementById("reviewOverlay").classList.add("open");
       }
 
       function renderNotebook() {
@@ -1427,8 +1422,17 @@
           row.className = "phrase-item";
           row.innerHTML =
             '<div><div class="msg-es">' + p.es + '</div><div class="msg-pt">' + p.pt + "</div></div>" +
-            '<button class="mini-btn" data-del="' + idx + '">Remover</button>';
+            '<div style="display:flex; gap:5px;">' +
+            '<button class="mini-btn" data-listen="' + idx + '">🔊</button>' +
+            '<button class="mini-btn" data-del="' + idx + '">✕</button></div>';
           list.appendChild(row);
+        });
+
+        list.querySelectorAll("[data-listen]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const i = Number(btn.getAttribute("data-listen"));
+            speakSpanish(state.savedPhrases[i].es);
+          });
         });
 
         list.querySelectorAll("[data-del]").forEach(btn => {
@@ -1456,20 +1460,11 @@
         document.getElementById("modalBackdrop").classList.add("open");
       }
 
-      function closeModal() {
-        document.getElementById("modalBackdrop").classList.remove("open");
-      }
-
       function handleUserMessage(text) {
         const clean = text.trim();
         if (!clean) return;
-
-        let fixMsg = "";
-        if (/eu\s|quero|ônibus|estação|por favor/i.test(clean) && !/quiero|estación|micro|colectivo/i.test(clean)) {
-          fixMsg = 'Correção: em espanhol use <strong style="color:#ff8787;">"Quiero tomar la micro / el colectivo"</strong> em vez de palavras em português.';
-        }
-
-        chatHistory.push({ role: "user", es: clean, fix: fixMsg });
+        const tip = analyzeTip(clean);
+        chatHistory.push({ role: "user", es: clean, tip });
 
         if (state.stage3Done < 3) {
           state.stage3Done += 1;
@@ -1477,19 +1472,18 @@
           state.coins += 10;
         }
 
-        const isChile = state.variant === "chile";
-        const reply = isChile
+        const reply = state.variant === "chile"
           ? {
               role: "bot",
-              es: "¡Súper bien, po! Sigue derecho dos cuadras y ahí pasa la micro al centro.",
-              pron: "Pronúncia: Sú-per bien, po! Si-gue de-re-cho dos cua-dras y a-í pa-sa la mi-cro al cen-tro.",
-              pt: "Muito bem! Siga reto duas quadras e ali passa o ônibus para o centro."
+              es: "¡Súper bien, po! ¿Para dónde vas ahora?",
+              pron: "Pronúncia: Sú-per bien, po! Pa-ra dôn-de vas a-o-ra?",
+              pt: "Muito bem! Para onde você vai agora?"
             }
           : {
               role: "bot",
-              es: "¡Bárbaro, che! Caminá dos cuadras y te tomás el colectivo en la esquina.",
-              pron: "Pronúncia: Bár-ba-ro, che! Ca-mi-ná dos cua-dras y te to-más el co-lec-ti-vo en la es-qui-na.",
-              pt: "Excelente, che! Caminhe duas quadras e pegue o ônibus na esquina."
+              es: "¡Bárbaro, che! ¿Para dónde vas ahora?",
+              pron: "Pronúncia: Bár-ba-ro, che! Pa-ra dôn-de vas a-o-ra?",
+              pt: "Excelente, che! Para onde você vai agora?"
             };
 
         chatHistory.push(reply);
@@ -1498,43 +1492,27 @@
         renderChat();
       }
 
-      // EVENTOS DE NAVEGAÇÃO
       document.querySelectorAll(".nav-btn").forEach(btn => {
         btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
       });
 
-      // EVENTOS DAS ETAPAS DA TRILHA
       document.querySelectorAll(".stage-node").forEach(node => {
         node.addEventListener("click", () => {
-          const id = Number(node.getAttribute("data-stage"));
-          const info = stageData[id];
+          const title = node.querySelector(".stage-pill").textContent;
           openModal(
-            info.title,
-            '<p style="margin-bottom:8px;"><strong>Status:</strong> ' + info.status + "</p>" +
-            '<p style="margin-bottom:12px;">' + info.desc + "</p>" +
-            '<button class="mission-start-btn" id="modalPracticeNow">Praticar esta etapa agora →</button>'
+            title,
+            '<p style="margin-bottom:12px;">Pratique diálogos desta etapa e clique em <strong>Encerrar e Revisar</strong> no topo da conversa para ouvir e rever suas correções.</p>' +
+            '<button class="continue-review-btn" style="width:100%; padding:10px;" id="goStageChat">Ir para Conversa →</button>'
           );
-          document.getElementById("modalPracticeNow").addEventListener("click", () => {
-            closeModal();
-            document.getElementById("chatScenarioTitle").textContent = "🐼 Prática: " + info.title;
-            chatHistory.push({
-              role: "bot",
-              es: info.prompt,
-              pron: "Pronúncia guiada ativa",
-              pt: "Responda em espanhol para avançar na etapa."
-            });
-            renderChat();
+          document.getElementById("goStageChat").addEventListener("click", () => {
+            document.getElementById("modalBackdrop").classList.remove("open");
             switchTab("conversa");
           });
         });
       });
 
-      // TEMPLO E BAÚS
       document.getElementById("templeBtn").addEventListener("click", () => {
-        openModal(
-          "🎖️ Templo da Fluência — Concluído!",
-          "<p>Parabéns! Você conquistou a <strong>Medalha Dourada com Fitas Verdes</strong> da Floresta de Bambu.</p>"
-        );
+        openModal("🎖️ Templo da Fluência — Concluído!", "<p>Você conquistou a medalha dourada com fitas verdes da Floresta de Bambu!</p>");
       });
 
       document.querySelectorAll(".chest-btn").forEach(chest => {
@@ -1542,31 +1520,21 @@
           state.coins += 25;
           saveState();
           renderTopBar();
-          openModal("🎁 Baú da Floresta!", "<p>Você encontrou <strong>+25 moedas</strong> escondidas entre os bambus!</p>");
+          openModal("🎁 Baú da Floresta!", "<p>Você ganhou <strong>+25 moedas</strong>!</p>");
         });
       });
 
-      // BOTÃO COMEÇAR MISSÃO ATUAL
-      document.getElementById("startMissionBtn").addEventListener("click", () => {
-        switchTab("conversa");
-      });
-
-      // PERFIL E TOPO
       document.getElementById("openProfileBtn").addEventListener("click", () => {
         openModal(
-          "🐼 Perfil do Explorador",
+          "🐼 Perfil do Pandinha",
           "<p><strong>Nível 1:</strong> Floresta de Bambu</p>" +
-          "<p><strong>XP Total:</strong> " + state.xp + " XP</p>" +
-          "<p><strong>Sequência:</strong> " + state.streak + " dias seguidos 🔥</p>" +
-          "<p><strong>Moedas:</strong> 🪙 " + state.coins + " | <strong>Energia:</strong> 🎋 " + state.bamboo + "</p>"
+          "<p><strong>XP:</strong> " + state.xp + " XP • <strong>Sequência:</strong> " + state.streak + " dias 🔥</p>" +
+          "<p><strong>Moedas:</strong> 🪙 " + state.coins + " • <strong>Bambu:</strong> 🎋 " + state.bamboo + "</p>"
         );
       });
 
       document.getElementById("openSettingsBtn").addEventListener("click", () => {
-        openModal(
-          "⚙️ Configurações Rápidas",
-          "<p>Use os botões do topo para ligar/desligar <strong>Tradução</strong>, <strong>Pronúncia</strong> e trocar entre espanhol do <strong>Chile</strong> e da <strong>Argentina</strong>.</p>"
-        );
+        openModal("⚙️ Ajustes", "<p>Use os botões do topo para alternar Tradução, Pronúncia, Velocidade de áudio e Chamada ao vivo.</p>");
       });
 
       document.getElementById("addEnergyBtn").addEventListener("click", () => {
@@ -1577,8 +1545,6 @@
 
       document.getElementById("variantSelect").addEventListener("change", (e) => {
         state.variant = e.target.value;
-        document.getElementById("chatScenarioTitle").textContent =
-          state.variant === "chile" ? "🚌 Cenário: No Transporte (Chile)" : "🚌 Cenário: No Transporte (Argentina)";
         saveState();
       });
 
@@ -1603,13 +1569,30 @@
       });
 
       document.getElementById("liveCallBtn").addEventListener("click", () => {
-        openModal(
-          "📹 Chamada ao Vivo com o Pandinha",
-          "<p>Modo conversa livre ativado! Fale ou dite suas frases na aba <strong>Conversa</strong> para treinar escuta e pronúncia sem limite.</p>"
-        );
+        switchTab("conversa");
       });
 
-      // ENVIO DE CHAT
+      document.getElementById("openReviewBtn").addEventListener("click", openReviewScreen);
+
+      document.getElementById("closeReviewBtn").addEventListener("click", () => {
+        document.getElementById("reviewOverlay").classList.remove("open");
+      });
+
+      document.getElementById("saveReviewToNotebookBtn").addEventListener("click", () => {
+        chatHistory.forEach(item => {
+          if (item.role === "user") {
+            state.savedPhrases.unshift({
+              es: item.es,
+              pt: item.tip ? "Dica: " + item.tip : "Praticado na conversa"
+            });
+          }
+        });
+        saveState();
+        renderNotebook();
+        document.getElementById("reviewOverlay").classList.remove("open");
+        switchTab("caderninho");
+      });
+
       document.getElementById("sendChatBtn").addEventListener("click", () => {
         const input = document.getElementById("chatInput");
         handleUserMessage(input.value);
@@ -1623,7 +1606,6 @@
         }
       });
 
-      // SALVAR FRASES DOS MAPAS E PRATICAR FRASES
       document.querySelectorAll("[data-save]").forEach(btn => {
         btn.addEventListener("click", () => {
           const [es, pt] = btn.getAttribute("data-save").split("|");
@@ -1636,15 +1618,13 @@
 
       document.querySelectorAll("[data-practice]").forEach(btn => {
         btn.addEventListener("click", () => {
-          const phrase = btn.getAttribute("data-practice");
-          document.getElementById("chatInput").value = phrase;
+          document.getElementById("chatInput").value = btn.getAttribute("data-practice");
           switchTab("conversa");
         });
       });
 
-      document.getElementById("closeModalBtn").addEventListener("click", closeModal);
-      document.getElementById("modalBackdrop").addEventListener("click", (e) => {
-        if (e.target.id === "modalBackdrop") closeModal();
+      document.getElementById("closeModalBtn").addEventListener("click", () => {
+        document.getElementById("modalBackdrop").classList.remove("open");
       });
 
       renderTopBar();
